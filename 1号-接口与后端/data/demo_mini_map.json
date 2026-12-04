@@ -5,24 +5,24 @@
     {
       "ipId": "adventure",
       "nameEn": "Adventure",
-      "nameZh": "ð��"
+      "nameZh": "冒险"
     },
     {
       "ipId": "space",
       "nameEn": "Space",
-      "nameZh": "̫��"
+      "nameZh": "太空"
     },
     {
       "ipId": "prehistoric",
       "nameEn": "Prehistoric",
-      "nameZh": "ʷǰ"
+      "nameZh": "史前"
     }
   ],
   "nodes": [
     {
       "nodeId": "entrance_main",
       "nameEn": "Gateway of Dreams",
-      "nameZh": "����֮��",
+      "nameZh": "梦想之门",
       "nodeType": "PUBLIC",
       "x": 0.09,
       "y": 0.31,
@@ -31,7 +31,7 @@
     {
       "nodeId": "plaza_main",
       "nameEn": "Starlight Plaza",
-      "nameZh": "�ǹ�㳡",
+      "nameZh": "星光广场",
       "nodeType": "PUBLIC",
       "x": 0.38,
       "y": 0.64,
@@ -76,7 +76,7 @@
     {
       "nodeId": "roller_coaster",
       "nameEn": "Velocity Rush",
-      "nameZh": "���ٿ��",
+      "nameZh": "极速狂飙",
       "nodeType": "ATTRACTION",
       "ipId": "adventure",
       "rideDurationMinutes": 3,
@@ -86,7 +86,7 @@
     {
       "nodeId": "space_ride",
       "nameEn": "Beyond Reality",
-      "nameZh": "��Խ��ʵ",
+      "nameZh": "超越现实",
       "nodeType": "ATTRACTION",
       "ipId": "space",
       "rideDurationMinutes": 8,
@@ -96,7 +96,7 @@
     {
       "nodeId": "prehistoric_awakening",
       "nameEn": "Prehistoric Awakening",
-      "nameZh": "ʷǰ����",
+      "nameZh": "史前觉醒",
       "nodeType": "ATTRACTION",
       "ipId": "prehistoric",
       "rideDurationMinutes": 12,

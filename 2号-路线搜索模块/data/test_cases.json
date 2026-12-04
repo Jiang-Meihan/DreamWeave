@@ -1,0 +1,339 @@
+[
+  {
+    "caseId": "normal_day",
+    "scenarioId": "normal_day",
+    "calculationStartAt": "2026-12-05T10:00:00+08:00",
+    "request": {
+      "startNodeId": "entrance_main",
+      "preferredIpIds": [
+        "space"
+      ],
+      "selectedAttractionIds": [],
+      "timeBudgetMinutes": 120,
+      "entryTime": "2026-12-05T10:00:00+08:00",
+      "mustPlayIds": [
+        "roller_coaster",
+        "space_ride"
+      ]
+    },
+    "expectedShortestTime": {
+      "totalMinutes": 65,
+      "acceptedAttractionOrders": [
+        [
+          "roller_coaster",
+          "space_ride"
+        ]
+      ]
+    },
+    "expectedWarnings": [],
+    "candidateCalculations": [
+      {
+        "attractionIds": [
+          "roller_coaster",
+          "space_ride"
+        ],
+        "totalMinutes": 65,
+        "steps": [
+          {
+            "attractionId": "roller_coaster",
+            "walkMinutes": 10,
+            "arrivalMinutesAfter0900": 70,
+            "waitMinutes": 25,
+            "rideDurationMinutes": 3,
+            "elapsedMinutes": 38,
+            "arrivalMinutesAfterStart": 10
+          },
+          {
+            "attractionId": "space_ride",
+            "walkMinutes": 4,
+            "arrivalMinutesAfter0900": 102,
+            "waitMinutes": 15,
+            "rideDurationMinutes": 8,
+            "elapsedMinutes": 65,
+            "arrivalMinutesAfterStart": 42
+          }
+        ]
+      },
+      {
+        "attractionIds": [
+          "space_ride",
+          "roller_coaster"
+        ],
+        "totalMinutes": 66,
+        "steps": [
+          {
+            "attractionId": "space_ride",
+            "walkMinutes": 11,
+            "arrivalMinutesAfter0900": 71,
+            "waitMinutes": 15,
+            "rideDurationMinutes": 8,
+            "elapsedMinutes": 34,
+            "arrivalMinutesAfterStart": 11
+          },
+          {
+            "attractionId": "roller_coaster",
+            "walkMinutes": 4,
+            "arrivalMinutesAfter0900": 98,
+            "waitMinutes": 25,
+            "rideDurationMinutes": 3,
+            "elapsedMinutes": 66,
+            "arrivalMinutesAfterStart": 38
+          }
+        ]
+      }
+    ],
+    "mapFile": "park_map.json"
+  },
+  {
+    "caseId": "peak_day",
+    "scenarioId": "peak_day",
+    "calculationStartAt": "2026-12-05T10:00:00+08:00",
+    "request": {
+      "startNodeId": "entrance_main",
+      "preferredIpIds": [
+        "space"
+      ],
+      "selectedAttractionIds": [],
+      "timeBudgetMinutes": 120,
+      "entryTime": "2026-12-05T10:00:00+08:00",
+      "mustPlayIds": [
+        "roller_coaster",
+        "space_ride"
+      ]
+    },
+    "expectedShortestTime": {
+      "totalMinutes": 100,
+      "acceptedAttractionOrders": [
+        [
+          "roller_coaster",
+          "space_ride"
+        ]
+      ]
+    },
+    "expectedWarnings": [],
+    "candidateCalculations": [
+      {
+        "attractionIds": [
+          "roller_coaster",
+          "space_ride"
+        ],
+        "totalMinutes": 100,
+        "steps": [
+          {
+            "attractionId": "roller_coaster",
+            "walkMinutes": 10,
+            "arrivalMinutesAfter0900": 70,
+            "waitMinutes": 45,
+            "rideDurationMinutes": 3,
+            "elapsedMinutes": 58,
+            "arrivalMinutesAfterStart": 10
+          },
+          {
+            "attractionId": "space_ride",
+            "walkMinutes": 4,
+            "arrivalMinutesAfter0900": 122,
+            "waitMinutes": 30,
+            "rideDurationMinutes": 8,
+            "elapsedMinutes": 100,
+            "arrivalMinutesAfterStart": 62
+          }
+        ]
+      },
+      {
+        "attractionIds": [
+          "space_ride",
+          "roller_coaster"
+        ],
+        "totalMinutes": 101,
+        "steps": [
+          {
+            "attractionId": "space_ride",
+            "walkMinutes": 11,
+            "arrivalMinutesAfter0900": 71,
+            "waitMinutes": 30,
+            "rideDurationMinutes": 8,
+            "elapsedMinutes": 49,
+            "arrivalMinutesAfterStart": 11
+          },
+          {
+            "attractionId": "roller_coaster",
+            "walkMinutes": 4,
+            "arrivalMinutesAfter0900": 113,
+            "waitMinutes": 45,
+            "rideDurationMinutes": 3,
+            "elapsedMinutes": 101,
+            "arrivalMinutesAfterStart": 53
+          }
+        ]
+      }
+    ],
+    "mapFile": "park_map.json"
+  },
+  {
+    "caseId": "ride_closure",
+    "scenarioId": "ride_closure",
+    "calculationStartAt": "2026-12-05T10:00:00+08:00",
+    "request": {
+      "startNodeId": "entrance_main",
+      "preferredIpIds": [
+        "space"
+      ],
+      "selectedAttractionIds": [
+        "roller_coaster"
+      ],
+      "timeBudgetMinutes": 120,
+      "mustPlayIds": [
+        "space_ride"
+      ],
+      "entryTime": "2026-12-05T10:00:00+08:00"
+    },
+    "expectedShortestTime": {
+      "totalMinutes": 34,
+      "acceptedAttractionOrders": [
+        [
+          "space_ride"
+        ]
+      ]
+    },
+    "expectedWarnings": [
+      {
+        "code": "ATTRACTION_CLOSED",
+        "attractionId": "roller_coaster"
+      }
+    ],
+    "candidateCalculations": [
+      {
+        "attractionIds": [
+          "space_ride"
+        ],
+        "totalMinutes": 34,
+        "steps": [
+          {
+            "attractionId": "space_ride",
+            "walkMinutes": 11,
+            "arrivalMinutesAfter0900": 71,
+            "waitMinutes": 15,
+            "rideDurationMinutes": 8,
+            "elapsedMinutes": 34,
+            "arrivalMinutesAfterStart": 11
+          }
+        ]
+      }
+    ],
+    "mapFile": "park_map.json"
+  },
+  {
+    "caseId": "no_feasible_route",
+    "scenarioId": "normal_day",
+    "calculationStartAt": "2026-12-05T10:00:00+08:00",
+    "request": {
+      "startNodeId": "entrance_main",
+      "preferredIpIds": [
+        "space"
+      ],
+      "selectedAttractionIds": [
+        "roller_coaster",
+        "space_ride"
+      ],
+      "timeBudgetMinutes": 1,
+      "entryTime": "2026-12-05T10:00:00+08:00",
+      "mustPlayIds": []
+    },
+    "expectedResponse": {
+      "routes": [],
+      "warnings": [
+        {
+          "code": "NO_FEASIBLE_ROUTE"
+        }
+      ]
+    },
+    "mapFile": "park_map.json"
+  },
+  {
+    "caseId": "must_play_closed",
+    "scenarioId": "ride_closure",
+    "calculationStartAt": "2026-12-05T10:00:00+08:00",
+    "request": {
+      "startNodeId": "entrance_main",
+      "preferredIpIds": [
+        "space"
+      ],
+      "selectedAttractionIds": [],
+      "timeBudgetMinutes": 120,
+      "entryTime": "2026-12-05T10:00:00+08:00",
+      "mustPlayIds": [
+        "roller_coaster"
+      ]
+    },
+    "expectedResponse": {
+      "routes": [],
+      "warnings": [
+        {
+          "code": "MUST_PLAY_CLOSED",
+          "attractionId": "roller_coaster"
+        },
+        {
+          "code": "NO_FEASIBLE_ROUTE"
+        }
+      ]
+    },
+    "mapFile": "park_map.json"
+  },
+  {
+    "caseId": "must_play_over_budget",
+    "scenarioId": "normal_day",
+    "calculationStartAt": "2026-12-05T10:00:00+08:00",
+    "request": {
+      "startNodeId": "entrance_main",
+      "preferredIpIds": [
+        "space"
+      ],
+      "selectedAttractionIds": [],
+      "timeBudgetMinutes": 1,
+      "entryTime": "2026-12-05T10:00:00+08:00",
+      "mustPlayIds": [
+        "space_ride"
+      ]
+    },
+    "expectedResponse": {
+      "routes": [],
+      "warnings": [
+        {
+          "code": "NO_FEASIBLE_ROUTE"
+        }
+      ]
+    },
+    "mapFile": "park_map.json"
+  },
+  {
+    "caseId": "selected_closed_without_must",
+    "scenarioId": "ride_closure",
+    "calculationStartAt": "2026-12-05T10:00:00+08:00",
+    "request": {
+      "startNodeId": "entrance_main",
+      "preferredIpIds": [
+        "space"
+      ],
+      "selectedAttractionIds": [
+        "space_ride",
+        "roller_coaster"
+      ],
+      "timeBudgetMinutes": 120,
+      "entryTime": "2026-12-05T10:00:00+08:00",
+      "mustPlayIds": []
+    },
+    "expectedResponse": {
+      "routes": [],
+      "warnings": [
+        {
+          "code": "ATTRACTION_CLOSED",
+          "attractionId": "roller_coaster"
+        },
+        {
+          "code": "NO_FEASIBLE_ROUTE"
+        }
+      ]
+    },
+    "mapFile": "park_map.json"
+  }
+]

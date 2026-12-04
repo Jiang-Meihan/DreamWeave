@@ -1,0 +1,299 @@
+{
+  "schemaVersion": "1.0",
+  "scenarioId": "normal_day",
+  "timezone": "Asia/Kuala_Lumpur",
+  "simulated": true,
+  "serviceDate": "2026-12-05",
+  "openTime": "10:00",
+  "closeTime": "20:00",
+  "slots": [
+    {
+      "startTime": "10:00",
+      "endTime": "12:00",
+      "attractions": [
+        {
+          "attractionId": "raging_rapids",
+          "status": "OPEN",
+          "waitMinutes": 20,
+          "crowdIndex": 40
+        },
+        {
+          "attractionId": "skyfall",
+          "status": "OPEN",
+          "waitMinutes": 15,
+          "crowdIndex": 30
+        },
+        {
+          "attractionId": "thunderstorm",
+          "status": "OPEN",
+          "waitMinutes": 15,
+          "crowdIndex": 35
+        },
+        {
+          "attractionId": "roller_coaster",
+          "status": "OPEN",
+          "waitMinutes": 25,
+          "crowdIndex": 55
+        },
+        {
+          "attractionId": "space_ride",
+          "status": "OPEN",
+          "waitMinutes": 15,
+          "crowdIndex": 35
+        },
+        {
+          "attractionId": "prehistoric_awakening",
+          "status": "OPEN",
+          "waitMinutes": 10,
+          "crowdIndex": 30
+        },
+        {
+          "attractionId": "parallel_universe",
+          "status": "OPEN",
+          "waitMinutes": 20,
+          "crowdIndex": 40
+        },
+        {
+          "attractionId": "valley_of_shadows",
+          "status": "OPEN",
+          "waitMinutes": 10,
+          "crowdIndex": 25
+        },
+        {
+          "attractionId": "phantom_opera",
+          "status": "OPEN",
+          "waitMinutes": 10,
+          "crowdIndex": 35
+        },
+        {
+          "attractionId": "sky_eye",
+          "status": "OPEN",
+          "waitMinutes": 10,
+          "crowdIndex": 25
+        },
+        {
+          "attractionId": "castle_of_eternity",
+          "status": "OPEN",
+          "waitMinutes": 5,
+          "crowdIndex": 20
+        }
+      ]
+    },
+    {
+      "startTime": "12:00",
+      "endTime": "15:00",
+      "attractions": [
+        {
+          "attractionId": "raging_rapids",
+          "status": "OPEN",
+          "waitMinutes": 45,
+          "crowdIndex": 75
+        },
+        {
+          "attractionId": "skyfall",
+          "status": "OPEN",
+          "waitMinutes": 30,
+          "crowdIndex": 60
+        },
+        {
+          "attractionId": "thunderstorm",
+          "status": "OPEN",
+          "waitMinutes": 35,
+          "crowdIndex": 65
+        },
+        {
+          "attractionId": "roller_coaster",
+          "status": "OPEN",
+          "waitMinutes": 50,
+          "crowdIndex": 85
+        },
+        {
+          "attractionId": "space_ride",
+          "status": "OPEN",
+          "waitMinutes": 35,
+          "crowdIndex": 70
+        },
+        {
+          "attractionId": "prehistoric_awakening",
+          "status": "OPEN",
+          "waitMinutes": 25,
+          "crowdIndex": 55
+        },
+        {
+          "attractionId": "parallel_universe",
+          "status": "OPEN",
+          "waitMinutes": 40,
+          "crowdIndex": 75
+        },
+        {
+          "attractionId": "valley_of_shadows",
+          "status": "OPEN",
+          "waitMinutes": 25,
+          "crowdIndex": 50
+        },
+        {
+          "attractionId": "phantom_opera",
+          "status": "OPEN",
+          "waitMinutes": 20,
+          "crowdIndex": 65
+        },
+        {
+          "attractionId": "sky_eye",
+          "status": "OPEN",
+          "waitMinutes": 20,
+          "crowdIndex": 45
+        },
+        {
+          "attractionId": "castle_of_eternity",
+          "status": "OPEN",
+          "waitMinutes": 15,
+          "crowdIndex": 45
+        }
+      ]
+    },
+    {
+      "startTime": "15:00",
+      "endTime": "18:00",
+      "attractions": [
+        {
+          "attractionId": "raging_rapids",
+          "status": "OPEN",
+          "waitMinutes": 35,
+          "crowdIndex": 65
+        },
+        {
+          "attractionId": "skyfall",
+          "status": "OPEN",
+          "waitMinutes": 25,
+          "crowdIndex": 55
+        },
+        {
+          "attractionId": "thunderstorm",
+          "status": "OPEN",
+          "waitMinutes": 25,
+          "crowdIndex": 50
+        },
+        {
+          "attractionId": "roller_coaster",
+          "status": "OPEN",
+          "waitMinutes": 40,
+          "crowdIndex": 75
+        },
+        {
+          "attractionId": "space_ride",
+          "status": "OPEN",
+          "waitMinutes": 25,
+          "crowdIndex": 55
+        },
+        {
+          "attractionId": "prehistoric_awakening",
+          "status": "OPEN",
+          "waitMinutes": 20,
+          "crowdIndex": 45
+        },
+        {
+          "attractionId": "parallel_universe",
+          "status": "OPEN",
+          "waitMinutes": 30,
+          "crowdIndex": 60
+        },
+        {
+          "attractionId": "valley_of_shadows",
+          "status": "OPEN",
+          "waitMinutes": 35,
+          "crowdIndex": 65
+        },
+        {
+          "attractionId": "phantom_opera",
+          "status": "OPEN",
+          "waitMinutes": 15,
+          "crowdIndex": 50
+        },
+        {
+          "attractionId": "sky_eye",
+          "status": "OPEN",
+          "waitMinutes": 25,
+          "crowdIndex": 55
+        },
+        {
+          "attractionId": "castle_of_eternity",
+          "status": "OPEN",
+          "waitMinutes": 15,
+          "crowdIndex": 40
+        }
+      ]
+    },
+    {
+      "startTime": "18:00",
+      "endTime": "20:00",
+      "attractions": [
+        {
+          "attractionId": "raging_rapids",
+          "status": "OPEN",
+          "waitMinutes": 15,
+          "crowdIndex": 30
+        },
+        {
+          "attractionId": "skyfall",
+          "status": "OPEN",
+          "waitMinutes": 10,
+          "crowdIndex": 25
+        },
+        {
+          "attractionId": "thunderstorm",
+          "status": "OPEN",
+          "waitMinutes": 10,
+          "crowdIndex": 25
+        },
+        {
+          "attractionId": "roller_coaster",
+          "status": "OPEN",
+          "waitMinutes": 20,
+          "crowdIndex": 40
+        },
+        {
+          "attractionId": "space_ride",
+          "status": "OPEN",
+          "waitMinutes": 10,
+          "crowdIndex": 25
+        },
+        {
+          "attractionId": "prehistoric_awakening",
+          "status": "OPEN",
+          "waitMinutes": 5,
+          "crowdIndex": 15
+        },
+        {
+          "attractionId": "parallel_universe",
+          "status": "OPEN",
+          "waitMinutes": 15,
+          "crowdIndex": 30
+        },
+        {
+          "attractionId": "valley_of_shadows",
+          "status": "OPEN",
+          "waitMinutes": 20,
+          "crowdIndex": 40
+        },
+        {
+          "attractionId": "phantom_opera",
+          "status": "OPEN",
+          "waitMinutes": 10,
+          "crowdIndex": 35
+        },
+        {
+          "attractionId": "sky_eye",
+          "status": "OPEN",
+          "waitMinutes": 15,
+          "crowdIndex": 35
+        },
+        {
+          "attractionId": "castle_of_eternity",
+          "status": "OPEN",
+          "waitMinutes": 5,
+          "crowdIndex": 15
+        }
+      ]
+    }
+  ]
+}

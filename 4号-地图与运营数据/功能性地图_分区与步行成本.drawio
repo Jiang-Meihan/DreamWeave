@@ -1,0 +1,130 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="Electron">
+  <diagram name="Park Zones and Walking Times" id="qvcBhbhZA-rd0nTJXMnR">
+    <mxGraphModel dx="1932" dy="1104" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="1060" math="0" shadow="0" background="#FFFFFF">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="paper" parent="1" vertex="1" value="" style="fillColor=#FFFFFF;strokeColor=none;pointerEvents=0;"><mxGeometry x="0" y="0" width="1200" height="1060" as="geometry" /></mxCell><mxCell id="road-prehistoric_awakening-valley_of_shadows" parent="1" edge="1" source="UBsCBJeiUBVxFuDpa6Wt-15" target="UBsCBJeiUBVxFuDpa6Wt-7" value="4 min" style="edgeStyle=none;html=1;endArrow=none;startArrow=none;strokeWidth=1.4;strokeColor=#758896;fontSize=13;fontStyle=1;fontColor=#2F4554;labelBackgroundColor=#FFFFFF;"><mxGeometry relative="1" as="geometry" y="-9" /></mxCell><mxCell id="road-skyfall-castle_of_eternity" parent="1" edge="1" source="UBsCBJeiUBVxFuDpa6Wt-10" target="UBsCBJeiUBVxFuDpa6Wt-18" value="5 min" style="edgeStyle=none;html=1;endArrow=none;startArrow=none;strokeWidth=1.4;strokeColor=#758896;fontSize=13;fontStyle=1;fontColor=#2F4554;labelBackgroundColor=#FFFFFF;"><mxGeometry relative="1" as="geometry" y="-9" /></mxCell><mxCell id="road-thunderstorm-sky_eye" parent="1" edge="1" source="UBsCBJeiUBVxFuDpa6Wt-12" target="UBsCBJeiUBVxFuDpa6Wt-17" value="3 min" style="edgeStyle=none;html=1;endArrow=none;startArrow=none;strokeWidth=1.4;strokeColor=#758896;fontSize=13;fontStyle=1;fontColor=#2F4554;labelBackgroundColor=#FFFFFF;"><mxGeometry relative="1" as="geometry" y="-9" /></mxCell><mxCell id="road-phantom_opera-prehistoric_awakening" parent="1" edge="1" source="UBsCBJeiUBVxFuDpa6Wt-8" target="UBsCBJeiUBVxFuDpa6Wt-15" value="2 min" style="edgeStyle=none;html=1;endArrow=none;startArrow=none;strokeWidth=1.4;strokeColor=#758896;fontSize=13;fontStyle=1;fontColor=#2F4554;labelBackgroundColor=#FFFFFF;"><mxGeometry relative="1" as="geometry" y="-9" /></mxCell><mxCell id="road-roller_coaster-phantom_opera" parent="1" edge="1" source="UBsCBJeiUBVxFuDpa6Wt-5" target="UBsCBJeiUBVxFuDpa6Wt-8" value="3 min" style="edgeStyle=none;html=1;endArrow=none;startArrow=none;strokeWidth=1.4;strokeColor=#758896;fontSize=13;fontStyle=1;fontColor=#2F4554;labelBackgroundColor=#FFFFFF;"><mxGeometry relative="1" as="geometry" y="-9" /></mxCell><mxCell id="UBsCBJeiUBVxFuDpa6Wt-58" edge="1" parent="1" source="UBsCBJeiUBVxFuDpa6Wt-10" style="edgeStyle=none;html=1;endArrow=none;startArrow=none;strokeWidth=1.4;strokeColor=#758896;fontSize=13;fontStyle=1;fontColor=#2F4554;labelBackgroundColor=#FFFFFF;" target="UBsCBJeiUBVxFuDpa6Wt-12" value="2 min">
+          <mxGeometry relative="1" y="-9" as="geometry" />
+        </mxCell>
+        <mxCell id="UBsCBJeiUBVxFuDpa6Wt-59" edge="1" parent="1" source="UBsCBJeiUBVxFuDpa6Wt-5" style="edgeStyle=none;html=1;endArrow=none;startArrow=none;strokeWidth=1.4;strokeColor=#758896;fontSize=13;fontStyle=1;fontColor=#2F4554;labelBackgroundColor=#FFFFFF;" target="UBsCBJeiUBVxFuDpa6Wt-9" value="4 min">
+          <mxGeometry relative="1" y="-9" as="geometry">
+            <mxPoint x="480" y="360" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+      <mxCell id="UBsCBJeiUBVxFuDpa6Wt-57" edge="1" parent="1" source="UBsCBJeiUBVxFuDpa6Wt-9" style="edgeStyle=none;html=1;endArrow=none;startArrow=none;strokeWidth=1.4;strokeColor=#758896;fontSize=13;fontStyle=1;fontColor=#2F4554;labelBackgroundColor=#FFFFFF;" target="UBsCBJeiUBVxFuDpa6Wt-10" value="3 min">
+          <mxGeometry relative="1" y="-9" as="geometry" />
+        </mxCell>
+        <mxCell id="UBsCBJeiUBVxFuDpa6Wt-26" edge="1" parent="1" source="UBsCBJeiUBVxFuDpa6Wt-4" style="edgeStyle=none;html=1;endArrow=none;startArrow=none;strokeWidth=1.4;strokeColor=#758896;fontSize=13;fontStyle=1;fontColor=#2F4554;labelBackgroundColor=#FFFFFF;" target="UBsCBJeiUBVxFuDpa6Wt-8" value="1 min">
+          <mxGeometry relative="1" y="-9" as="geometry" />
+        </mxCell>
+        <mxCell id="UBsCBJeiUBVxFuDpa6Wt-34" edge="1" parent="1" source="UBsCBJeiUBVxFuDpa6Wt-4" style="edgeStyle=none;html=1;endArrow=none;startArrow=none;strokeWidth=1.4;strokeColor=#758896;fontSize=13;fontStyle=1;fontColor=#2F4554;labelBackgroundColor=#FFFFFF;" target="UBsCBJeiUBVxFuDpa6Wt-15" value="4 min">
+          <mxGeometry relative="1" y="-9" as="geometry" />
+        </mxCell>
+        <mxCell id="UBsCBJeiUBVxFuDpa6Wt-24" edge="1" parent="1" source="UBsCBJeiUBVxFuDpa6Wt-4" style="edgeStyle=none;html=1;endArrow=none;startArrow=none;strokeWidth=1.4;strokeColor=#758896;fontSize=13;fontStyle=1;fontColor=#2F4554;labelBackgroundColor=#FFFFFF;" target="UBsCBJeiUBVxFuDpa6Wt-7" value="3 min">
+          <mxGeometry relative="1" y="-9" as="geometry" />
+        </mxCell>
+        <mxCell id="UBsCBJeiUBVxFuDpa6Wt-38" edge="1" parent="1" source="UBsCBJeiUBVxFuDpa6Wt-13" style="edgeStyle=none;html=1;endArrow=none;startArrow=none;strokeWidth=1.4;strokeColor=#758896;fontSize=13;fontStyle=1;fontColor=#2F4554;labelBackgroundColor=#FFFFFF;" target="UBsCBJeiUBVxFuDpa6Wt-7" value="3 min">
+          <mxGeometry relative="1" y="-9" as="geometry" />
+        </mxCell>
+        <mxCell id="UBsCBJeiUBVxFuDpa6Wt-35" edge="1" parent="1" source="UBsCBJeiUBVxFuDpa6Wt-15" style="edgeStyle=none;html=1;endArrow=none;startArrow=none;strokeWidth=1.4;strokeColor=#758896;fontSize=13;fontStyle=1;fontColor=#2F4554;labelBackgroundColor=#FFFFFF;" target="UBsCBJeiUBVxFuDpa6Wt-13" value="2 min">
+          <mxGeometry relative="1" y="-9" as="geometry" />
+        </mxCell>
+        <mxCell id="UBsCBJeiUBVxFuDpa6Wt-36" edge="1" parent="1" source="UBsCBJeiUBVxFuDpa6Wt-15" style="edgeStyle=none;html=1;endArrow=none;startArrow=none;strokeWidth=1.4;strokeColor=#758896;fontSize=13;fontStyle=1;fontColor=#2F4554;labelBackgroundColor=#FFFFFF;" target="UBsCBJeiUBVxFuDpa6Wt-6" value="2 min">
+          <mxGeometry relative="1" y="-9" as="geometry" />
+        </mxCell>
+        <mxCell id="UBsCBJeiUBVxFuDpa6Wt-39" edge="1" parent="1" source="UBsCBJeiUBVxFuDpa6Wt-5" style="edgeStyle=none;html=1;endArrow=none;startArrow=none;strokeWidth=1.4;strokeColor=#758896;fontSize=13;fontStyle=1;fontColor=#2F4554;labelBackgroundColor=#FFFFFF;" target="UBsCBJeiUBVxFuDpa6Wt-6" value="4 min">
+          <mxGeometry relative="1" y="-9" as="geometry" />
+        </mxCell>
+        <mxCell id="UBsCBJeiUBVxFuDpa6Wt-54" edge="1" parent="1" source="UBsCBJeiUBVxFuDpa6Wt-5" style="edgeStyle=none;html=1;endArrow=none;startArrow=none;strokeWidth=1.4;strokeColor=#758896;fontSize=13;fontStyle=1;fontColor=#2F4554;labelBackgroundColor=#FFFFFF;" target="UBsCBJeiUBVxFuDpa6Wt-51" value="2 min">
+          <mxGeometry relative="1" y="-9" as="geometry" />
+        </mxCell>
+        <mxCell id="UBsCBJeiUBVxFuDpa6Wt-55" edge="1" parent="1" source="UBsCBJeiUBVxFuDpa6Wt-12" style="edgeStyle=none;html=1;endArrow=none;startArrow=none;strokeWidth=1.4;strokeColor=#758896;fontSize=13;fontStyle=1;fontColor=#2F4554;labelBackgroundColor=#FFFFFF;" target="UBsCBJeiUBVxFuDpa6Wt-51" value="2 min">
+          <mxGeometry relative="1" y="-9" as="geometry" />
+        </mxCell>
+        <mxCell id="UBsCBJeiUBVxFuDpa6Wt-52" edge="1" parent="1" source="UBsCBJeiUBVxFuDpa6Wt-10" style="edgeStyle=none;html=1;endArrow=none;startArrow=none;strokeWidth=1.4;strokeColor=#758896;fontSize=13;fontStyle=1;fontColor=#2F4554;labelBackgroundColor=#FFFFFF;" target="UBsCBJeiUBVxFuDpa6Wt-51" value="3 min">
+          <mxGeometry relative="1" y="-9" as="geometry" />
+        </mxCell>
+        <mxCell id="UBsCBJeiUBVxFuDpa6Wt-53" edge="1" parent="1" source="UBsCBJeiUBVxFuDpa6Wt-9" style="edgeStyle=none;html=1;endArrow=none;startArrow=none;strokeWidth=1.4;strokeColor=#758896;fontSize=13;fontStyle=1;fontColor=#2F4554;labelBackgroundColor=#FFFFFF;" target="UBsCBJeiUBVxFuDpa6Wt-51" value="3 min">
+          <mxGeometry relative="1" y="-9" as="geometry" />
+        </mxCell>
+        <mxCell id="UBsCBJeiUBVxFuDpa6Wt-56" edge="1" parent="1" source="UBsCBJeiUBVxFuDpa6Wt-4" style="edgeStyle=none;html=1;endArrow=none;startArrow=none;strokeWidth=1.4;strokeColor=#758896;fontSize=13;fontStyle=1;fontColor=#2F4554;labelBackgroundColor=#FFFFFF;" target="UBsCBJeiUBVxFuDpa6Wt-51" value="4 min">
+          <mxGeometry relative="1" y="-9" as="geometry" />
+        </mxCell>
+        <mxCell id="UBsCBJeiUBVxFuDpa6Wt-46" edge="1" parent="1" source="UBsCBJeiUBVxFuDpa6Wt-17" style="edgeStyle=none;html=1;endArrow=none;startArrow=none;strokeWidth=1.4;strokeColor=#758896;fontSize=13;fontStyle=1;fontColor=#2F4554;labelBackgroundColor=#FFFFFF;" target="UBsCBJeiUBVxFuDpa6Wt-45" value="1 min">
+          <mxGeometry relative="1" y="-9" as="geometry" />
+        </mxCell>
+        <mxCell id="UBsCBJeiUBVxFuDpa6Wt-44" edge="1" parent="1" source="UBsCBJeiUBVxFuDpa6Wt-7" style="edgeStyle=none;html=1;endArrow=none;startArrow=none;strokeWidth=1.4;strokeColor=#758896;fontSize=13;fontStyle=1;fontColor=#2F4554;labelBackgroundColor=#FFFFFF;" target="UBsCBJeiUBVxFuDpa6Wt-49" value="2 min">
+          <mxGeometry relative="1" y="-9" as="geometry" />
+        </mxCell>
+        <mxCell id="UBsCBJeiUBVxFuDpa6Wt-48" edge="1" parent="1" source="UBsCBJeiUBVxFuDpa6Wt-18" style="edgeStyle=none;html=1;endArrow=none;startArrow=none;strokeWidth=1.4;strokeColor=#758896;fontSize=13;fontStyle=1;fontColor=#2F4554;labelBackgroundColor=#FFFFFF;" target="UBsCBJeiUBVxFuDpa6Wt-47" value="1 min">
+          <mxGeometry relative="1" y="-9" as="geometry" />
+        </mxCell>
+        <mxCell id="UBsCBJeiUBVxFuDpa6Wt-20" edge="1" parent="1" source="UBsCBJeiUBVxFuDpa6Wt-45" style="edgeStyle=none;html=1;endArrow=none;startArrow=none;strokeWidth=1.4;strokeColor=#758896;fontSize=13;fontStyle=1;fontColor=#2F4554;labelBackgroundColor=#FFFFFF;" target="UBsCBJeiUBVxFuDpa6Wt-4" value="2 min">
+          <mxGeometry relative="1" y="-9" as="geometry" />
+        </mxCell>
+        <mxCell id="UBsCBJeiUBVxFuDpa6Wt-42" edge="1" parent="1" source="UBsCBJeiUBVxFuDpa6Wt-45" style="edgeStyle=none;html=1;endArrow=none;startArrow=none;strokeWidth=1.4;strokeColor=#758896;fontSize=13;fontStyle=1;fontColor=#2F4554;labelBackgroundColor=#FFFFFF;" target="UBsCBJeiUBVxFuDpa6Wt-49" value="1 min">
+          <mxGeometry relative="1" y="-9" as="geometry" />
+        </mxCell>
+        <mxCell id="UBsCBJeiUBVxFuDpa6Wt-43" edge="1" parent="1" source="UBsCBJeiUBVxFuDpa6Wt-47" style="edgeStyle=none;html=1;endArrow=none;startArrow=none;strokeWidth=1.4;strokeColor=#758896;fontSize=13;fontStyle=1;fontColor=#2F4554;labelBackgroundColor=#FFFFFF;" target="UBsCBJeiUBVxFuDpa6Wt-49" value="1 min">
+          <mxGeometry relative="1" y="-9" as="geometry" />
+        </mxCell>
+        <mxCell id="UBsCBJeiUBVxFuDpa6Wt-50" edge="1" parent="1" source="UBsCBJeiUBVxFuDpa6Wt-3" style="edgeStyle=none;html=1;endArrow=none;startArrow=none;strokeWidth=1.4;strokeColor=#758896;fontSize=13;fontStyle=1;fontColor=#2F4554;labelBackgroundColor=#FFFFFF;" target="UBsCBJeiUBVxFuDpa6Wt-47" value="2 min">
+          <mxGeometry relative="1" y="-9" as="geometry" />
+        </mxCell>
+        <mxCell id="UBsCBJeiUBVxFuDpa6Wt-3" parent="1" style="rounded=1;arcSize=18;html=1;whiteSpace=wrap;fontFamily=Microsoft YaHei;fontSize=14;fontStyle=1;fillColor=#EEF1F3;strokeColor=#415663;fontColor=#415663;strokeWidth=1.6;" value="Gateway of Dreams" vertex="1">
+          <mxGeometry height="58" width="148" x="585.0" y="906.0" as="geometry" />
+        </mxCell>
+        <mxCell id="UBsCBJeiUBVxFuDpa6Wt-4" parent="1" style="rounded=1;arcSize=18;html=1;whiteSpace=wrap;fontFamily=Microsoft YaHei;fontSize=14;fontStyle=1;fillColor=#FFF0B7;strokeColor=#735618;fontColor=#735618;strokeWidth=1.6;" value="Starlight Plaza&lt;br&gt;&lt;span style=&quot;font-size:11px&quot;&gt;Performance Plaza&lt;/span&gt;" vertex="1">
+          <mxGeometry height="58" width="148" x="585.0" y="445.0" as="geometry" />
+        </mxCell>
+        <mxCell id="UBsCBJeiUBVxFuDpa6Wt-5" parent="1" style="rounded=1;arcSize=18;html=1;whiteSpace=wrap;fontFamily=Microsoft YaHei;fontSize=14;fontStyle=1;fillColor=#FCE6C9;strokeColor=#91480D;fontColor=#91480D;strokeWidth=1.6;" value="Velocity Rush&lt;br&gt;&lt;span style=&quot;font-size:11px&quot;&gt;IP: adventure&lt;/span&gt;" vertex="1">
+          <mxGeometry height="58" width="148" x="512.0" y="203.0" as="geometry" />
+        </mxCell>
+        <mxCell id="UBsCBJeiUBVxFuDpa6Wt-6" parent="1" style="rounded=1;arcSize=18;html=1;whiteSpace=wrap;fontFamily=Microsoft YaHei;fontSize=14;fontStyle=1;fillColor=#DCEFFD;strokeColor=#17567E;fontColor=#17567E;strokeWidth=1.6;" value="Beyond Reality&lt;br&gt;&lt;span style=&quot;font-size:11px&quot;&gt;IP: space&lt;/span&gt;" vertex="1">
+          <mxGeometry height="58" width="148" x="889.0" y="252.0" as="geometry" />
+        </mxCell>
+        <mxCell id="UBsCBJeiUBVxFuDpa6Wt-7" parent="1" style="rounded=1;arcSize=18;html=1;whiteSpace=wrap;fontFamily=Microsoft YaHei;fontSize=14;fontStyle=1;fillColor=#EEE3FB;strokeColor=#674387;fontColor=#674387;strokeWidth=1.6;" value="Valley of Shadows&lt;br&gt;&lt;span style=&quot;font-size:11px&quot;&gt;IP: horror&lt;/span&gt;" vertex="1">
+          <mxGeometry height="58" width="148" x="816.0" y="676.0" as="geometry" />
+        </mxCell>
+        <mxCell id="UBsCBJeiUBVxFuDpa6Wt-8" parent="1" style="rounded=1;arcSize=18;html=1;whiteSpace=wrap;fontFamily=Microsoft YaHei;fontSize=14;fontStyle=1;fillColor=#EEE3FB;strokeColor=#674387;fontColor=#674387;strokeWidth=1.6;" value="Phantom Opera House&lt;br&gt;&lt;span style=&quot;font-size:11px&quot;&gt;IP: performance&lt;/span&gt;" vertex="1">
+          <mxGeometry height="58" width="148" x="683.0" y="336.0" as="geometry" />
+        </mxCell>
+        <mxCell id="UBsCBJeiUBVxFuDpa6Wt-9" parent="1" style="rounded=1;arcSize=18;html=1;whiteSpace=wrap;fontFamily=Microsoft YaHei;fontSize=14;fontStyle=1;fillColor=#FCE6C9;strokeColor=#91480D;fontColor=#91480D;strokeWidth=1.6;" value="Raging Rapids&lt;br&gt;&lt;span style=&quot;font-size:11px&quot;&gt;IP: adventure&lt;/span&gt;" vertex="1">
+          <mxGeometry height="58" width="148" x="185.0" y="142.0" as="geometry" />
+        </mxCell>
+        <mxCell id="UBsCBJeiUBVxFuDpa6Wt-10" parent="1" style="rounded=1;arcSize=18;html=1;whiteSpace=wrap;fontFamily=Microsoft YaHei;fontSize=14;fontStyle=1;fillColor=#FCE6C9;strokeColor=#91480D;fontColor=#91480D;strokeWidth=1.6;" value="Skyfall&lt;br&gt;&lt;span style=&quot;font-size:11px&quot;&gt;IP: adventure&lt;/span&gt;" vertex="1">
+          <mxGeometry height="58" width="148" x="76.0" y="385.0" as="geometry" />
+        </mxCell>
+        <mxCell id="UBsCBJeiUBVxFuDpa6Wt-12" parent="1" style="rounded=1;arcSize=18;html=1;whiteSpace=wrap;fontFamily=Microsoft YaHei;fontSize=14;fontStyle=1;fillColor=#FCE6C9;strokeColor=#91480D;fontColor=#91480D;strokeWidth=1.6;" value="Thunderstorm&lt;br&gt;&lt;span style=&quot;font-size:11px&quot;&gt;IP: adventure&lt;/span&gt;" vertex="1">
+          <mxGeometry height="58" width="148" x="306.0" y="445.0" as="geometry" />
+        </mxCell>
+        <mxCell id="UBsCBJeiUBVxFuDpa6Wt-13" parent="1" style="rounded=1;arcSize=18;html=1;whiteSpace=wrap;fontFamily=Microsoft YaHei;fontSize=14;fontStyle=1;fillColor=#DCEFFD;strokeColor=#17567E;fontColor=#17567E;strokeWidth=1.6;" value="Parallel Universe&lt;br&gt;&lt;span style=&quot;font-size:11px&quot;&gt;IP: space&lt;/span&gt;" vertex="1">
+          <mxGeometry height="58" width="148" x="1010.0" y="518.0" as="geometry" />
+        </mxCell>
+        <mxCell id="UBsCBJeiUBVxFuDpa6Wt-15" parent="1" style="rounded=1;arcSize=18;html=1;whiteSpace=wrap;fontFamily=Microsoft YaHei;fontSize=14;fontStyle=1;fillColor=#DCEFFD;strokeColor=#17567E;fontColor=#17567E;strokeWidth=1.6;" value="Prehistoric Awakening&lt;br&gt;&lt;span style=&quot;font-size:11px&quot;&gt;IP: prehistoric&lt;/span&gt;" vertex="1">
+          <mxGeometry height="58" width="148" x="949.0" y="385.0" as="geometry" />
+        </mxCell>
+        <mxCell id="UBsCBJeiUBVxFuDpa6Wt-17" parent="1" style="rounded=1;arcSize=18;html=1;whiteSpace=wrap;fontFamily=Microsoft YaHei;fontSize=14;fontStyle=1;fillColor=#DCF0DC;strokeColor=#306141;fontColor=#306141;strokeWidth=1.6;" value="Sky Eye&lt;br&gt;&lt;span style=&quot;font-size:11px&quot;&gt;IP: family&lt;/span&gt;" vertex="1">
+          <mxGeometry height="58" width="148" x="391.0" y="603.0" as="geometry" />
+        </mxCell>
+        <mxCell id="UBsCBJeiUBVxFuDpa6Wt-18" parent="1" style="rounded=1;arcSize=18;html=1;whiteSpace=wrap;fontFamily=Microsoft YaHei;fontSize=14;fontStyle=1;fillColor=#DCF0DC;strokeColor=#306141;fontColor=#306141;strokeWidth=1.6;" value="Castle of Eternity&lt;br&gt;&lt;span style=&quot;font-size:11px&quot;&gt;IP: fantasy&lt;/span&gt;" vertex="1">
+          <mxGeometry height="58" width="148" x="391.0" y="749.0" as="geometry" />
+        </mxCell>
+        <mxCell id="UBsCBJeiUBVxFuDpa6Wt-45" parent="1" style="rounded=1;arcSize=18;html=1;whiteSpace=wrap;fontFamily=Microsoft YaHei;fontSize=14;fontStyle=1;fillColor=#EEF1F3;strokeColor=#415663;fontColor=#415663;strokeWidth=1.6;shape=ellipse;fillColor=#415663;labelPosition=right;align=left;spacingLeft=4;fontSize=10;" value="J3" vertex="1">
+          <mxGeometry height="13" width="13" x="652.5" y="625.5" as="geometry" />
+        </mxCell>
+        <mxCell id="UBsCBJeiUBVxFuDpa6Wt-47" parent="1" style="rounded=1;arcSize=18;html=1;whiteSpace=wrap;fontFamily=Microsoft YaHei;fontSize=14;fontStyle=1;fillColor=#EEF1F3;strokeColor=#415663;fontColor=#415663;strokeWidth=1.6;shape=ellipse;fillColor=#415663;labelPosition=right;align=left;spacingLeft=4;fontSize=10;" value="J1" vertex="1">
+          <mxGeometry height="13" width="13" x="652.5" y="771.5" as="geometry" />
+        </mxCell>
+        <mxCell id="UBsCBJeiUBVxFuDpa6Wt-49" parent="1" style="rounded=1;arcSize=18;html=1;whiteSpace=wrap;fontFamily=Microsoft YaHei;fontSize=14;fontStyle=1;fillColor=#EEF1F3;strokeColor=#415663;fontColor=#415663;strokeWidth=1.6;shape=ellipse;fillColor=#415663;labelPosition=right;align=left;spacingLeft=4;fontSize=10;" value="J2" vertex="1">
+          <mxGeometry height="13" width="13" x="652.5" y="698.5" as="geometry" />
+        </mxCell>
+        <mxCell id="UBsCBJeiUBVxFuDpa6Wt-51" parent="1" style="rounded=1;arcSize=18;html=1;whiteSpace=wrap;fontFamily=Microsoft YaHei;fontSize=14;fontStyle=1;fillColor=#EEF1F3;strokeColor=#415663;fontColor=#415663;strokeWidth=1.6;shape=ellipse;fillColor=#415663;labelPosition=right;align=left;spacingLeft=4;fontSize=10;" value="J4" vertex="1">
+          <mxGeometry height="13" width="13" x="385.5" y="322.5" as="geometry" />
+        </mxCell>
+        <mxCell id="title" parent="1" vertex="1" value="Park Zones and Walking Times" style="text;html=1;align=left;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=32;fontColor=#233847;fontStyle=1;strokeColor=none;fillColor=none;"><mxGeometry x="40" y="14" width="725" height="52" as="geometry" /></mxCell><mxCell id="open" parent="1" vertex="1" value="Park hours   10:00–20:00" style="text;html=1;align=left;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=19;fontColor=#233847;fontStyle=1;strokeColor=none;fillColor=none;"><mxGeometry x="860" y="23" width="310" height="36" as="geometry" /></mxCell><mxCell id="sub" parent="1" vertex="1" value="Zones: Orange = Thrill &amp;amp; Adventure · Blue = Time &amp;amp; Space · Purple = Immersive Theatre · Green = Family Fantasy" style="text;html=1;align=left;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=15;fontColor=#233847;fontStyle=0;strokeColor=none;fillColor=none;"><mxGeometry x="42" y="66" width="1080" height="28" as="geometry" /></mxCell><mxCell id="schedule" parent="1" vertex="1" value="Starlight Plaza Shows" style="text;html=1;align=left;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=18;fontColor=#233847;fontStyle=1;strokeColor=none;fillColor=none;"><mxGeometry x="42" y="989" width="195" height="36" as="geometry" /></mxCell><mxCell id="show0" parent="1" vertex="1" value="11:00–11:15   Starlight Welcome" style="text;html=1;align=left;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=14;fontColor=#233847;fontStyle=0;strokeColor=none;fillColor=none;"><mxGeometry x="265" y="989" width="300" height="36" as="geometry" /></mxCell><mxCell id="show1" parent="1" vertex="1" value="15:30–15:50   Parade Through Time" style="text;html=1;align=left;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=14;fontColor=#233847;fontStyle=0;strokeColor=none;fillColor=none;"><mxGeometry x="570" y="989" width="300" height="36" as="geometry" /></mxCell><mxCell id="show2" parent="1" vertex="1" value="19:15–19:40   Starlight Finale" style="text;html=1;align=left;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=14;fontColor=#233847;fontStyle=0;strokeColor=none;fillColor=none;"><mxGeometry x="875" y="989" width="300" height="36" as="geometry" /></mxCell></root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

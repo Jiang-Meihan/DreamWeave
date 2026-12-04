@@ -1,0 +1,30 @@
+{
+  "timezone": "Asia/Kuala_Lumpur",
+  "frequency": "DAILY",
+  "shows": [
+    {
+      "showId": "starlight_welcome",
+      "nameZh": "星光迎宾秀",
+      "nameEn": "Starlight Welcome",
+      "nodeId": "plaza_main",
+      "startTime": "11:00",
+      "endTime": "11:15"
+    },
+    {
+      "showId": "time_parade",
+      "nameZh": "时空巡游",
+      "nameEn": "Parade Through Time",
+      "nodeId": "plaza_main",
+      "startTime": "15:30",
+      "endTime": "15:50"
+    },
+    {
+      "showId": "starlight_finale",
+      "nameZh": "星光终章",
+      "nameEn": "Starlight Finale",
+      "nodeId": "plaza_main",
+      "startTime": "19:15",
+      "endTime": "19:40"
+    }
+  ]
+}

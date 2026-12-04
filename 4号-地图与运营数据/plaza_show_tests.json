@@ -1,0 +1,71 @@
+[
+  {
+    "showId": "starlight_welcome",
+    "arrivalTime": "10:52",
+    "expected": {
+      "waitMinutes": 8,
+      "showMinutes": 15,
+      "finishTime": "11:15"
+    }
+  },
+  {
+    "showId": "starlight_welcome",
+    "arrivalTime": "11:00",
+    "expected": {
+      "waitMinutes": 0,
+      "showMinutes": 15,
+      "finishTime": "11:15"
+    }
+  },
+  {
+    "showId": "starlight_welcome",
+    "arrivalTime": "11:01",
+    "expected": null
+  },
+  {
+    "showId": "time_parade",
+    "arrivalTime": "15:22",
+    "expected": {
+      "waitMinutes": 8,
+      "showMinutes": 20,
+      "finishTime": "15:50"
+    }
+  },
+  {
+    "showId": "time_parade",
+    "arrivalTime": "15:30",
+    "expected": {
+      "waitMinutes": 0,
+      "showMinutes": 20,
+      "finishTime": "15:50"
+    }
+  },
+  {
+    "showId": "time_parade",
+    "arrivalTime": "15:31",
+    "expected": null
+  },
+  {
+    "showId": "starlight_finale",
+    "arrivalTime": "19:07",
+    "expected": {
+      "waitMinutes": 8,
+      "showMinutes": 25,
+      "finishTime": "19:40"
+    }
+  },
+  {
+    "showId": "starlight_finale",
+    "arrivalTime": "19:15",
+    "expected": {
+      "waitMinutes": 0,
+      "showMinutes": 25,
+      "finishTime": "19:40"
+    }
+  },
+  {
+    "showId": "starlight_finale",
+    "arrivalTime": "19:16",
+    "expected": null
+  }
+]

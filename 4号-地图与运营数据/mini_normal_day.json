@@ -1,0 +1,107 @@
+{
+  "schemaVersion": "1.0",
+  "scenarioId": "normal_day",
+  "timezone": "Asia/Kuala_Lumpur",
+  "simulated": true,
+  "serviceDate": "2026-12-05",
+  "openTime": "10:00",
+  "closeTime": "20:00",
+  "slots": [
+    {
+      "startTime": "10:00",
+      "endTime": "12:00",
+      "attractions": [
+        {
+          "attractionId": "roller_coaster",
+          "status": "OPEN",
+          "waitMinutes": 25,
+          "crowdIndex": 55
+        },
+        {
+          "attractionId": "space_ride",
+          "status": "OPEN",
+          "waitMinutes": 15,
+          "crowdIndex": 35
+        },
+        {
+          "attractionId": "prehistoric_awakening",
+          "status": "OPEN",
+          "waitMinutes": 10,
+          "crowdIndex": 30
+        }
+      ]
+    },
+    {
+      "startTime": "12:00",
+      "endTime": "15:00",
+      "attractions": [
+        {
+          "attractionId": "roller_coaster",
+          "status": "OPEN",
+          "waitMinutes": 50,
+          "crowdIndex": 85
+        },
+        {
+          "attractionId": "space_ride",
+          "status": "OPEN",
+          "waitMinutes": 35,
+          "crowdIndex": 70
+        },
+        {
+          "attractionId": "prehistoric_awakening",
+          "status": "OPEN",
+          "waitMinutes": 25,
+          "crowdIndex": 55
+        }
+      ]
+    },
+    {
+      "startTime": "15:00",
+      "endTime": "18:00",
+      "attractions": [
+        {
+          "attractionId": "roller_coaster",
+          "status": "OPEN",
+          "waitMinutes": 40,
+          "crowdIndex": 75
+        },
+        {
+          "attractionId": "space_ride",
+          "status": "OPEN",
+          "waitMinutes": 25,
+          "crowdIndex": 55
+        },
+        {
+          "attractionId": "prehistoric_awakening",
+          "status": "OPEN",
+          "waitMinutes": 20,
+          "crowdIndex": 45
+        }
+      ]
+    },
+    {
+      "startTime": "18:00",
+      "endTime": "20:00",
+      "attractions": [
+        {
+          "attractionId": "roller_coaster",
+          "status": "OPEN",
+          "waitMinutes": 20,
+          "crowdIndex": 40
+        },
+        {
+          "attractionId": "space_ride",
+          "status": "OPEN",
+          "waitMinutes": 10,
+          "crowdIndex": 25
+        },
+        {
+          "attractionId": "prehistoric_awakening",
+          "status": "OPEN",
+          "waitMinutes": 5,
+          "crowdIndex": 15
+        }
+      ]
+    }
+  ]
+}

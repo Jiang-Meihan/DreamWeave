@@ -1,0 +1,154 @@
+{
+  "graphType": "UNDIRECTED",
+  "timeUnit": "minute",
+  "ipCategories": [
+    {
+      "ipId": "adventure",
+      "nameEn": "Adventure",
+      "nameZh": "ð��"
+    },
+    {
+      "ipId": "space",
+      "nameEn": "Space",
+      "nameZh": "̫��"
+    },
+    {
+      "ipId": "prehistoric",
+      "nameEn": "Prehistoric",
+      "nameZh": "ʷǰ"
+    }
+  ],
+  "nodes": [
+    {
+      "nodeId": "entrance_main",
+      "nameEn": "Gateway of Dreams",
+      "nameZh": "����֮��",
+      "nodeType": "PUBLIC",
+      "x": 0.09,
+      "y": 0.31,
+      "rideDurationMinutes": 0
+    },
+    {
+      "nodeId": "plaza_main",
+      "nameEn": "Starlight Plaza",
+      "nameZh": "�ǹ�㳡",
+      "nodeType": "PUBLIC",
+      "x": 0.38,
+      "y": 0.64,
+      "rideDurationMinutes": 0
+    },
+    {
+      "nodeId": "junction_1",
+      "nameEn": "J1",
+      "nameZh": "J1",
+      "nodeType": "JUNCTION",
+      "x": 0.2,
+      "y": 0.31,
+      "rideDurationMinutes": 0
+    },
+    {
+      "nodeId": "junction_2",
+      "nameEn": "J2",
+      "nameZh": "J2",
+      "nodeType": "JUNCTION",
+      "x": 0.29,
+      "y": 0.39,
+      "rideDurationMinutes": 0
+    },
+    {
+      "nodeId": "junction_3",
+      "nameEn": "J3",
+      "nameZh": "J3",
+      "nodeType": "JUNCTION",
+      "x": 0.34,
+      "y": 0.5,
+      "rideDurationMinutes": 0
+    },
+    {
+      "nodeId": "junction_4",
+      "nameEn": "J4",
+      "nameZh": "J4",
+      "nodeType": "JUNCTION",
+      "x": 0.57,
+      "y": 0.5,
+      "rideDurationMinutes": 0
+    },
+    {
+      "nodeId": "roller_coaster",
+      "nameEn": "Velocity Rush",
+      "nameZh": "���ٿ��",
+      "nodeType": "ATTRACTION",
+      "ipId": "adventure",
+      "rideDurationMinutes": 3,
+      "x": 0.76,
+      "y": 0.5
+    },
+    {
+      "nodeId": "space_ride",
+      "nameEn": "Beyond Reality",
+      "nameZh": "��Խ��ʵ",
+      "nodeType": "ATTRACTION",
+      "ipId": "space",
+      "rideDurationMinutes": 8,
+      "x": 0.79,
+      "y": 0.75
+    },
+    {
+      "nodeId": "prehistoric_awakening",
+      "nameEn": "Prehistoric Awakening",
+      "nameZh": "ʷǰ����",
+      "nodeType": "ATTRACTION",
+      "ipId": "prehistoric",
+      "rideDurationMinutes": 12,
+      "x": 0.54,
+      "y": 0.81
+    }
+  ],
+  "edges": [
+    {
+      "fromNodeId": "entrance_main",
+      "toNodeId": "junction_1",
+      "walkingMinutes": 2
+    },
+    {
+      "fromNodeId": "junction_1",
+      "toNodeId": "junction_2",
+      "walkingMinutes": 1
+    },
+    {
+      "fromNodeId": "junction_2",
+      "toNodeId": "junction_3",
+      "walkingMinutes": 1
+    },
+    {
+      "fromNodeId": "junction_3",
+      "toNodeId": "plaza_main",
+      "walkingMinutes": 2
+    },
+    {
+      "fromNodeId": "plaza_main",
+      "toNodeId": "junction_4",
+      "walkingMinutes": 4
+    },
+    {
+      "fromNodeId": "junction_4",
+      "toNodeId": "roller_coaster",
+      "walkingMinutes": 2
+    },
+    {
+      "fromNodeId": "roller_coaster",
+      "toNodeId": "space_ride",
+      "walkingMinutes": 4
+    },
+    {
+      "fromNodeId": "space_ride",
+      "toNodeId": "prehistoric_awakening",
+      "walkingMinutes": 2
+    },
+    {
+      "fromNodeId": "prehistoric_awakening",
+      "toNodeId": "plaza_main",
+      "walkingMinutes": 4
+    }
+  ]
+}

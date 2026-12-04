@@ -1,0 +1,28 @@
+{
+  "status": 200,
+  "body": {
+    "waitTimesUpdatedAt": "2026-12-05T09:55:00+08:00",
+    "waitTimesSimulated": true,
+    "routes": [
+      {
+        "strategy": "SHORTEST_TIME",
+        "attractionIds": [
+          "space_ride"
+        ],
+        "stops": [
+          {
+            "stopOrder": 1,
+            "attractionId": "space_ride",
+            "arrivalTime": "2026-12-05T10:12:00+08:00",
+            "departureTime": "2026-12-05T10:35:00+08:00",
+            "walkMinutes": 12,
+            "waitMinutes": 15,
+            "rideMinutes": 8
+          }
+        ],
+        "totalMinutes": 35
+      }
+    ],
+    "warnings": []
+  }
+}

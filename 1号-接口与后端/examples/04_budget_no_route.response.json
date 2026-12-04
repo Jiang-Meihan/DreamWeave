@@ -1,0 +1,13 @@
+{
+  "status": 200,
+  "body": {
+    "waitTimesUpdatedAt": "2026-12-05T09:55:00+08:00",
+    "waitTimesSimulated": true,
+    "routes": [],
+    "warnings": [
+      {
+        "code": "NO_FEASIBLE_ROUTE"
+      }
+    ]
+  }
+}

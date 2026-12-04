@@ -1,0 +1,10 @@
+{
+  "startNodeId": "entrance_main",
+  "entryTime": "2026-12-05T10:00:00+08:00",
+  "preferredIpIds": [
+    "space"
+  ],
+  "selectedAttractionIds": [],
+  "mustPlayIds": [],
+  "timeBudgetMinutes": 120
+}

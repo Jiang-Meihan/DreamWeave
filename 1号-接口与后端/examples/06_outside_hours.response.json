@@ -1,0 +1,9 @@
+{
+  "status": 400,
+  "body": {
+    "error": {
+      "code": "ENTRY_TIME_OUT_OF_RANGE",
+      "message": "The requested visit is outside the supported time range."
+    }
+  }
+}

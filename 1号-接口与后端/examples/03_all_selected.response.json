@@ -1,0 +1,38 @@
+{
+  "status": 200,
+  "body": {
+    "waitTimesUpdatedAt": "2026-12-05T09:55:00+08:00",
+    "waitTimesSimulated": true,
+    "routes": [
+      {
+        "strategy": "SHORTEST_TIME",
+        "attractionIds": [
+          "roller_coaster",
+          "space_ride"
+        ],
+        "stops": [
+          {
+            "stopOrder": 1,
+            "attractionId": "roller_coaster",
+            "arrivalTime": "2026-12-05T10:12:00+08:00",
+            "departureTime": "2026-12-05T10:40:00+08:00",
+            "walkMinutes": 12,
+            "waitMinutes": 25,
+            "rideMinutes": 3
+          },
+          {
+            "stopOrder": 2,
+            "attractionId": "space_ride",
+            "arrivalTime": "2026-12-05T10:44:00+08:00",
+            "departureTime": "2026-12-05T11:07:00+08:00",
+            "walkMinutes": 4,
+            "waitMinutes": 15,
+            "rideMinutes": 8
+          }
+        ],
+        "totalMinutes": 67
+      }
+    ],
+    "warnings": []
+  }
+}

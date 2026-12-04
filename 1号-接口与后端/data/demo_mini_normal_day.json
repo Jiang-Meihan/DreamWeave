@@ -1,0 +1,95 @@
+{
+  "scenarioId": "mini_normal_day",
+  "serviceDate": "2026-12-05",
+  "timezone": "Asia/Kuala_Lumpur",
+  "openTime": "10:00",
+  "closeTime": "20:00",
+  "updatedAt": "2026-12-05T09:55:00+08:00",
+  "simulated": true,
+  "timeSlots": [
+    {
+      "startTime": "10:00",
+      "endTime": "12:00",
+      "attractions": [
+        {
+          "attractionId": "roller_coaster",
+          "status": "OPEN",
+          "waitMinutes": 25
+        },
+        {
+          "attractionId": "space_ride",
+          "status": "OPEN",
+          "waitMinutes": 15
+        },
+        {
+          "attractionId": "prehistoric_awakening",
+          "status": "OPEN",
+          "waitMinutes": 10
+        }
+      ]
+    },
+    {
+      "startTime": "12:00",
+      "endTime": "15:00",
+      "attractions": [
+        {
+          "attractionId": "roller_coaster",
+          "status": "OPEN",
+          "waitMinutes": 50
+        },
+        {
+          "attractionId": "space_ride",
+          "status": "OPEN",
+          "waitMinutes": 35
+        },
+        {
+          "attractionId": "prehistoric_awakening",
+          "status": "OPEN",
+          "waitMinutes": 25
+        }
+      ]
+    },
+    {
+      "startTime": "15:00",
+      "endTime": "18:00",
+      "attractions": [
+        {
+          "attractionId": "roller_coaster",
+          "status": "OPEN",
+          "waitMinutes": 40
+        },
+        {
+          "attractionId": "space_ride",
+          "status": "OPEN",
+          "waitMinutes": 25
+        },
+        {
+          "attractionId": "prehistoric_awakening",
+          "status": "OPEN",
+          "waitMinutes": 20
+        }
+      ]
+    },
+    {
+      "startTime": "18:00",
+      "endTime": "20:00",
+      "attractions": [
+        {
+          "attractionId": "roller_coaster",
+          "status": "OPEN",
+          "waitMinutes": 20
+        },
+        {
+          "attractionId": "space_ride",
+          "status": "OPEN",
+          "waitMinutes": 10
+        },
+        {
+          "attractionId": "prehistoric_awakening",
+          "status": "OPEN",
+          "waitMinutes": 5
+        }
+      ]
+    }
+  ]
+}

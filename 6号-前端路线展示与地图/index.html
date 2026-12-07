@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>游乐园导览系统｜路线推荐结果与园区地图（6 号 · LI TINGYANG）</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- 顶部联调与验收场景控制条（独立预览/验收测试时使用；嵌入 5 号页面时加 ?embed=1 隐藏） -->
+  <div class="demo-bar" id="demo-bar">
+    <div class="demo-bar-left">
+      <span class="demo-pill">6 号 · 第 1–3 阶段完成版</span>
+      <label for="scenario-select">验收场景：</label>
+      <select id="scenario-select" class="demo-select"></select>
+    </div>
+    <div class="demo-bar-left">
+      <button class="demo-btn primary" id="btn-live-api" title="调用 1 号 Flask GET /api/v1/map 与 POST /api/v1/route-recommendations">
+        连接 1 号 Flask 后端联调
+      </button>
+    </div>
+  </div>
+
+  <!-- 6 号核心挂载容器（默认手机竖屏单列，电脑宽屏 >= 960px 自动双栏） -->
+  <main class="app-shell" id="result-app-root"></main>
+
+  <script src="data/maps.js"></script>
+  <script src="data/mock_scenarios.js"></script>
+  <script src="js/map_renderer.js"></script>
+  <script src="js/result_app.js"></script>
+  <script>
+    (function () {
+      const params = new URLSearchParams(window.location.search);
+      const demoBar = document.getElementById("demo-bar");
+      if (params.get("embed") === "1") {
+        demoBar.classList.add("hidden");
+      }
+
+      const selectEl = document.getElementById("scenario-select");
+      const rootEl = document.getElementById("result-app-root");
+      const scenarioKeys = Object.keys(window.MOCK_SCENARIOS);
+
+      scenarioKeys.forEach((key) => {
+        const opt = document.createElement("option");
+        opt.value = key;
+        opt.textContent = window.MOCK_SCENARIOS[key].label;
+        selectEl.appendChild(opt);
+      });
+
+      const initialKey =
+        params.get("scenario") && window.MOCK_SCENARIOS[params.get("scenario")]
+          ? params.get("scenario")
+          : "real_cross_slot_3strategies";
+      selectEl.value = initialKey;
+
+      let controller = null;
+
+      function loadScenario(key) {
+        const sc = window.MOCK_SCENARIOS[key];
+        const mapData = window.PARK_MAPS[sc.mapKey] || window.PARK_MAPS.park_map;
+        const props = {
+          requestPayload: sc.requestPayload,
+          apiResponse: sc.apiResponse,
+          httpStatus: sc.httpStatus || 200,
+          scenarioLabel: sc.scenarioLabel || "",
+          mapData,
+          plazaShows: (window.PLAZA_SHOWS && window.PLAZA_SHOWS.shows) || [],
+          uiContent: window.MEMBER9_UI_CONTENT,
+          onBackToEdit: () => {
+            alert(
+              "【5 号 ↔ 6 号联调回调】返回偏好输入页并保留上次条件：\n" +
+                JSON.stringify(sc.requestPayload, null, 2)
+            );
+          }
+        };
+        if (!controller) {
+          controller = window.ParkResultModule.mount(rootEl, props);
+        } else {
+          controller.update(props);
+        }
+        const initialStrategy = params.get("strategy");
+        if (initialStrategy) {
+          controller.setStrategy(initialStrategy);
+        }
+      }
+
+      selectEl.addEventListener("change", () => loadScenario(selectEl.value));
+
+      // 一键联调 1 号 Flask 后端（同时拉取 GET /api/v1/map 与 POST /api/v1/route-recommendations）
+      document.getElementById("btn-live-api").addEventListener("click", async () => {
+        const sc = window.MOCK_SCENARIOS[selectEl.value];
+        const defaultBase =
+          window.location.protocol === "http:" || window.location.protocol === "https:"
+            ? window.location.origin
+            : "http://127.0.0.1:5000";
+        const baseUrl = prompt(
+          "请输入 1 号 Flask 后端根地址（将请求 /api/v1/map 和 /api/v1/route-recommendations）：",
+          defaultBase
+        );
+        if (!baseUrl) return;
+        const cleanBase = baseUrl.replace(/\/+$/, "");
+        try {
+          const [liveMap, liveRes] = await Promise.all([
+            window.ParkResultModule.fetchMapFromBackend(`${cleanBase}/api/v1/map`),
+            window.ParkResultModule.fetchFromBackend(
+              `${cleanBase}/api/v1/route-recommendations`,
+              sc.requestPayload
+            )
+          ]);
+          controller.update({
+            requestPayload: sc.requestPayload,
+            apiResponse: liveRes.data,
+            httpStatus: liveRes.status,
+            scenarioLabel: "实时连接 1 号 Flask 后端",
+            mapData: liveMap
+          });
+        } catch (err) {
+          controller.update({
+            requestPayload: sc.requestPayload,
+            apiResponse: {
+              error: {
+                code: "OPERATIONS_UNAVAILABLE",
+                message: "无法连接到后端接口（若是跨域访问请将前端放入 1号-接口与后端/frontend/ 同源打开）：" + err.message
+              }
+            },
+            httpStatus: 503
+          });
+        }
+      });
+
+      loadScenario(initialKey);
+    })();
+  </script>
+</body>
+</html>

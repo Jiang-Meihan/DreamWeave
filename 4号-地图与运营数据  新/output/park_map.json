@@ -1,0 +1,2943 @@
+{
+  "schemaVersion": "1.5-uss-history-20-close",
+  "parkId": "universal_studios_singapore",
+  "graphType": "DIRECTED_WEIGHTED_PAIRWISE",
+  "timeUnit": "minute",
+  "coordinateSystem": "normalized_source_coordinates_north_up",
+  "historicalPeriod": "2023-2024",
+  "simulated": true,
+  "showScheduleDates": [
+    "2026-11-24"
+  ],
+  "showArrivalBufferMinutes": 10,
+  "showCount": 3,
+  "parkOpenTime": "10:00",
+  "parkCloseTime": "20:00",
+  "rideQueueCutoffTime": "19:30",
+  "rideQueueCutoffBufferMinutes": 30,
+  "walkingTimeSource": "https://github.com/tristontan/StatSmith",
+  "walkingTimeType": "source_route_estimate_and_show_regression_estimate",
+  "rideDurationsComplete": true,
+  "rideDurationPolicy": "ceil((Duration (s) + Additional Time in seconds) / 60); explicit overrides take precedence",
+  "rideDurationSource": "uss_ride_details.csv",
+  "nodes": [
+    {
+      "nodeId": "entrance_main",
+      "nameEn": "Main Entrance",
+      "nameZh": "主入口",
+      "nodeType": "PUBLIC",
+      "ipId": null,
+      "zoneId": null,
+      "rideDurationMinutes": 0,
+      "x": null,
+      "y": null,
+      "latitude": null,
+      "longitude": null
+    },
+    {
+      "nodeId": "revenge_of_the_mummy",
+      "nameEn": "Revenge of the Mummy",
+      "nameZh": "木乃伊复仇",
+      "nodeType": "ATTRACTION",
+      "ipId": "mummy",
+      "zoneId": "ancient_egypt",
+      "rideDurationMinutes": 4,
+      "isTheatre": false,
+      "openingTime": "10:00",
+      "closingTime": "20:00",
+      "queueCutoffTime": "19:30",
+      "rideDurationSeconds": 135,
+      "additionalTimeSeconds": 60,
+      "totalDurationSeconds": 195,
+      "rideDurationSource": "uss_ride_details.csv",
+      "latitude": 1.2535651,
+      "longitude": 103.8229439,
+      "x": 0.474947,
+      "y": 0.826915
+    },
+    {
+      "nodeId": "battlestar_human",
+      "nameEn": "Battlestar Galactica: HUMAN",
+      "nameZh": "太空堡垒：人类",
+      "nodeType": "ATTRACTION",
+      "ipId": "battlestar_galactica",
+      "zoneId": "sci_fi_city",
+      "rideDurationMinutes": 3,
+      "isTheatre": false,
+      "openingTime": "10:00",
+      "closingTime": "20:00",
+      "queueCutoffTime": "19:30",
+      "rideDurationSeconds": 105,
+      "additionalTimeSeconds": 60,
+      "totalDurationSeconds": 165,
+      "rideDurationSource": "uss_ride_details.csv",
+      "latitude": 1.2535619,
+      "longitude": 103.8221343,
+      "x": 0.274225,
+      "y": 0.82827
+    },
+    {
+      "nodeId": "battlestar_cylon",
+      "nameEn": "Battlestar Galactica: CYLON",
+      "nameZh": "太空堡垒：机械战士",
+      "nodeType": "ATTRACTION",
+      "ipId": "battlestar_galactica",
+      "zoneId": "sci_fi_city",
+      "rideDurationMinutes": 3,
+      "isTheatre": false,
+      "openingTime": "10:00",
+      "closingTime": "20:00",
+      "queueCutoffTime": "19:30",
+      "rideDurationSeconds": 105,
+      "additionalTimeSeconds": 60,
+      "totalDurationSeconds": 165,
+      "rideDurationSource": "uss_ride_details.csv",
+      "latitude": 1.2537711,
+      "longitude": 103.8218861,
+      "x": 0.21269,
+      "y": 0.739692
+    },
+    {
+      "nodeId": "accelerator",
+      "nameEn": "Accelerator",
+      "nameZh": "旋转加速器",
+      "nodeType": "ATTRACTION",
+      "ipId": "sci_fi",
+      "zoneId": "sci_fi_city",
+      "rideDurationMinutes": 3,
+      "isTheatre": false,
+      "openingTime": "10:00",
+      "closingTime": "20:00",
+      "queueCutoffTime": "19:30",
+      "rideDurationSeconds": 45,
+      "additionalTimeSeconds": 90,
+      "totalDurationSeconds": 135,
+      "rideDurationSource": "uss_ride_details.csv",
+      "latitude": 1.2538501,
+      "longitude": 103.8217441,
+      "x": 0.177484,
+      "y": 0.706243
+    },
+    {
+      "nodeId": "transformers",
+      "nameEn": "TRANSFORMERS The Ride: The Ultimate 3D Battle",
+      "nameZh": "变形金刚3D对决",
+      "nodeType": "ATTRACTION",
+      "ipId": "transformers",
+      "zoneId": "sci_fi_city",
+      "rideDurationMinutes": 6,
+      "isTheatre": false,
+      "openingTime": "10:00",
+      "closingTime": "20:00",
+      "queueCutoffTime": "19:30",
+      "rideDurationSeconds": 300,
+      "additionalTimeSeconds": 60,
+      "totalDurationSeconds": 360,
+      "rideDurationSource": "uss_ride_details.csv",
+      "latitude": 1.2542193,
+      "longitude": 103.8212299,
+      "x": 0.05,
+      "y": 0.54992
+    },
+    {
+      "nodeId": "canopy_flyer",
+      "nameEn": "Canopy Flyer",
+      "nameZh": "天幕飞行",
+      "nodeType": "ATTRACTION",
+      "ipId": "jurassic_park",
+      "zoneId": "lost_world",
+      "rideDurationMinutes": 3,
+      "isTheatre": false,
+      "openingTime": "10:00",
+      "closingTime": "20:00",
+      "queueCutoffTime": "19:30",
+      "rideDurationSeconds": 90,
+      "additionalTimeSeconds": 60,
+      "totalDurationSeconds": 150,
+      "rideDurationSource": "uss_ride_details.csv",
+      "latitude": 1.253856,
+      "longitude": 103.8243884,
+      "x": 0.833078,
+      "y": 0.703745
+    },
+    {
+      "nodeId": "dino_soarin",
+      "nameEn": "Dino-Soarin",
+      "nameZh": "恐龙飞行",
+      "nodeType": "ATTRACTION",
+      "ipId": "jurassic_park",
+      "zoneId": "lost_world",
+      "rideDurationMinutes": 3,
+      "isTheatre": false,
+      "openingTime": "10:00",
+      "closingTime": "20:00",
+      "queueCutoffTime": "19:30",
+      "rideDurationSeconds": 90,
+      "additionalTimeSeconds": 90,
+      "totalDurationSeconds": 180,
+      "rideDurationSource": "uss_ride_details.csv",
+      "latitude": 1.2535797,
+      "longitude": 103.8243396,
+      "x": 0.820979,
+      "y": 0.820733
+    },
+    {
+      "nodeId": "jurassic_park_rapids",
+      "nameEn": "Jurassic Park Rapids Adventure",
+      "nameZh": "侏罗纪河流探险",
+      "nodeType": "ATTRACTION",
+      "ipId": "jurassic_park",
+      "zoneId": "lost_world",
+      "rideDurationMinutes": 6,
+      "isTheatre": false,
+      "openingTime": "10:00",
+      "closingTime": "20:00",
+      "queueCutoffTime": "19:30",
+      "rideDurationSeconds": 300,
+      "additionalTimeSeconds": 40,
+      "totalDurationSeconds": 340,
+      "rideDurationSource": "uss_ride_details.csv",
+      "latitude": 1.2532744,
+      "longitude": 103.823845,
+      "x": 0.698354,
+      "y": 0.95
+    },
+    {
+      "nodeId": "shrek_4d",
+      "nameEn": "Shrek 4-D Adventure",
+      "nameZh": "史瑞克4D影院",
+      "nodeType": "ATTRACTION",
+      "ipId": "shrek",
+      "zoneId": "far_far_away",
+      "rideDurationMinutes": 14,
+      "isTheatre": true,
+      "openingTime": "10:00",
+      "closingTime": "20:00",
+      "queueCutoffTime": "19:30",
+      "rideDurationSeconds": 720,
+      "additionalTimeSeconds": 90,
+      "totalDurationSeconds": 810,
+      "rideDurationSource": "uss_ride_details.csv",
+      "latitude": 1.2549965,
+      "longitude": 103.8238626,
+      "x": 0.702718,
+      "y": 0.220846
+    },
+    {
+      "nodeId": "enchanted_airways",
+      "nameEn": "Enchanted Airways",
+      "nameZh": "魔法飞行",
+      "nodeType": "ATTRACTION",
+      "ipId": "shrek",
+      "zoneId": "far_far_away",
+      "rideDurationMinutes": 3,
+      "isTheatre": false,
+      "openingTime": "10:00",
+      "closingTime": "20:00",
+      "queueCutoffTime": "19:30",
+      "rideDurationSeconds": 90,
+      "additionalTimeSeconds": 60,
+      "totalDurationSeconds": 150,
+      "rideDurationSource": "uss_ride_details.csv",
+      "latitude": 1.2549183,
+      "longitude": 103.8235319,
+      "x": 0.620728,
+      "y": 0.253957
+    },
+    {
+      "nodeId": "puss_in_boots",
+      "nameEn": "Puss In Boots' Giant Journey",
+      "nameZh": "穿靴子的猫历险记",
+      "nodeType": "ATTRACTION",
+      "ipId": "puss_in_boots",
+      "zoneId": "far_far_away",
+      "rideDurationMinutes": 3,
+      "isTheatre": false,
+      "openingTime": "10:00",
+      "closingTime": "20:00",
+      "queueCutoffTime": "19:30",
+      "rideDurationSeconds": 120,
+      "additionalTimeSeconds": 60,
+      "totalDurationSeconds": 180,
+      "rideDurationSource": "uss_ride_details.csv",
+      "latitude": 1.2546338,
+      "longitude": 103.8244392,
+      "x": 0.845672,
+      "y": 0.374417
+    },
+    {
+      "nodeId": "magic_potion_spin",
+      "nameEn": "Magic Potion Spin",
+      "nameZh": "魔法药水旋转",
+      "nodeType": "ATTRACTION",
+      "ipId": "shrek",
+      "zoneId": "far_far_away",
+      "rideDurationMinutes": 3,
+      "isTheatre": false,
+      "openingTime": "10:00",
+      "closingTime": "20:00",
+      "queueCutoffTime": "19:30",
+      "rideDurationSeconds": 90,
+      "additionalTimeSeconds": 90,
+      "totalDurationSeconds": 180,
+      "rideDurationSource": "uss_ride_details.csv",
+      "latitude": 1.2548351,
+      "longitude": 103.8239722,
+      "x": 0.72989,
+      "y": 0.289184
+    },
+    {
+      "nodeId": "treasure_hunters",
+      "nameEn": "Treasure Hunters",
+      "nameZh": "寻宝奇兵",
+      "nodeType": "ATTRACTION",
+      "ipId": "mummy",
+      "zoneId": "ancient_egypt",
+      "rideDurationMinutes": 3,
+      "isTheatre": false,
+      "openingTime": "10:00",
+      "closingTime": "20:00",
+      "queueCutoffTime": "19:30",
+      "rideDurationSeconds": 120,
+      "additionalTimeSeconds": 60,
+      "totalDurationSeconds": 180,
+      "rideDurationSource": "uss_ride_details.csv",
+      "latitude": 1.2537248,
+      "longitude": 103.8233339,
+      "x": 0.571639,
+      "y": 0.759296
+    },
+    {
+      "nodeId": "lights_camera_action",
+      "nameEn": "Lights, Camera, Action! Hosted by Steven Spielberg",
+      "nameZh": "电影特效体验",
+      "nodeType": "ATTRACTION",
+      "ipId": "film",
+      "zoneId": "new_york",
+      "rideDurationMinutes": 6,
+      "isTheatre": true,
+      "openingTime": "10:00",
+      "closingTime": "20:00",
+      "queueCutoffTime": "19:30",
+      "rideDurationSeconds": 240,
+      "additionalTimeSeconds": 90,
+      "totalDurationSeconds": 330,
+      "rideDurationSource": "uss_ride_details.csv",
+      "latitude": 1.2547478,
+      "longitude": 103.8215777,
+      "x": 0.136229,
+      "y": 0.326148
+    },
+    {
+      "nodeId": "waterworld",
+      "nameEn": "WaterWorld™",
+      "nameZh": "水世界",
+      "entityId": "980ecb1a-e0ee-475d-91a5-487c9a550927",
+      "nodeType": "SHOW",
+      "zoneId": "lost_world",
+      "ipId": "waterworld",
+      "latitude": 1.25339,
+      "longitude": 103.82486,
+      "rideDurationMinutes": 20,
+      "showDurationMinutes": 20,
+      "arrivalBufferMinutes": 10,
+      "capacity": 3500,
+      "capacityLimited": true,
+      "actualAttendance": null,
+      "snapshotStatus": "CLOSED",
+      "lastUpdated": "2026-11-24T12:03:04.125Z",
+      "showtimes": [
+        {
+          "date": "2026-11-24",
+          "startMinute": 840,
+          "latestArrivalMinute": 830,
+          "endMinute": 860,
+          "startTime": "14:00",
+          "latestArrivalTime": "13:50",
+          "endTime": "14:20",
+          "sourceStartTime": "2026-11-24T14:00:00+08:00",
+          "sourceEndTime": "2026-11-24T14:00:00+08:00"
+        },
+        {
+          "date": "2026-11-24",
+          "startMinute": 960,
+          "latestArrivalMinute": 950,
+          "endMinute": 980,
+          "startTime": "16:00",
+          "latestArrivalTime": "15:50",
+          "endTime": "16:20",
+          "sourceStartTime": "2026-11-24T16:00:00+08:00",
+          "sourceEndTime": "2026-11-24T16:00:00+08:00"
+        },
+        {
+          "date": "2026-11-24",
+          "startMinute": 1080,
+          "latestArrivalMinute": 1070,
+          "endMinute": 1100,
+          "startTime": "18:00",
+          "latestArrivalTime": "17:50",
+          "endTime": "18:20",
+          "sourceStartTime": "2026-11-24T18:00:00+08:00",
+          "sourceEndTime": "2026-11-24T18:00:00+08:00"
+        }
+      ],
+      "durationSource": "https://thebettervacation.com/singapore/best-live-shows-at-universal-studios-singapore/",
+      "capacitySource": "https://www.rwsentosa.com/en/guide-to-fun/singapore-event-venues-mice-guide-resorts-world-sentosa",
+      "scheduleSource": "uss_live_data.json",
+      "coordinateSource": "uss_entities.json",
+      "x": 0.95,
+      "y": 0.901054
+    },
+    {
+      "nodeId": "trolls",
+      "nameEn": "Trolls Hug Time Jubilee!",
+      "nameZh": "魔发精灵音乐剧",
+      "entityId": "74626398-1bc1-46c0-ab7f-cbfd3addc89f",
+      "nodeType": "SHOW",
+      "zoneId": "hollywood",
+      "ipId": "trolls",
+      "latitude": 1.2554,
+      "longitude": 103.8219,
+      "rideDurationMinutes": 25,
+      "showDurationMinutes": 25,
+      "arrivalBufferMinutes": 10,
+      "capacity": 1500,
+      "capacityLimited": true,
+      "actualAttendance": null,
+      "snapshotStatus": "CLOSED",
+      "lastUpdated": "2026-11-24T12:03:03.932Z",
+      "showtimes": [
+        {
+          "date": "2026-11-24",
+          "startMinute": 780,
+          "latestArrivalMinute": 770,
+          "endMinute": 805,
+          "startTime": "13:00",
+          "latestArrivalTime": "12:50",
+          "endTime": "13:25",
+          "sourceStartTime": "2026-11-24T13:00:00+08:00",
+          "sourceEndTime": "2026-11-24T13:00:00+08:00"
+        },
+        {
+          "date": "2026-11-24",
+          "startMinute": 930,
+          "latestArrivalMinute": 920,
+          "endMinute": 955,
+          "startTime": "15:30",
+          "latestArrivalTime": "15:20",
+          "endTime": "15:55",
+          "sourceStartTime": "2026-11-24T15:30:00+08:00",
+          "sourceEndTime": "2026-11-24T15:30:00+08:00"
+        },
+        {
+          "date": "2026-11-24",
+          "startMinute": 1140,
+          "latestArrivalMinute": 1130,
+          "endMinute": 1165,
+          "startTime": "19:00",
+          "latestArrivalTime": "18:50",
+          "endTime": "19:25",
+          "sourceStartTime": "2026-11-24T19:00:00+08:00",
+          "sourceEndTime": "2026-11-24T19:00:00+08:00"
+        }
+      ],
+      "durationSource": "https://www.straitstimes.com/singapore/parenting-education/fun-with-kids-fright-free-halloween-new-trolls-musical-at-universal-studios-book-donation-drive",
+      "capacitySource": "https://www.rwsentosa.com/en/guide-to-fun/singapore-event-venues-mice-guide-resorts-world-sentosa",
+      "scheduleSource": "uss_live_data.json",
+      "coordinateSource": "uss_entities.json",
+      "x": 0.216136,
+      "y": 0.05
+    },
+    {
+      "nodeId": "donkey_live",
+      "nameEn": "Donkey LIVE",
+      "nameZh": "驴子互动剧场",
+      "entityId": "e5bd8752-b340-4b58-8da5-08b9554f04fa",
+      "nodeType": "SHOW",
+      "zoneId": "far_far_away",
+      "ipId": "shrek",
+      "latitude": 1.254713,
+      "longitude": 103.824157,
+      "rideDurationMinutes": 15,
+      "showDurationMinutes": 15,
+      "arrivalBufferMinutes": 10,
+      "capacity": null,
+      "capacityLimited": false,
+      "actualAttendance": null,
+      "snapshotStatus": "CLOSED",
+      "lastUpdated": "2026-11-24T12:03:04.033Z",
+      "showtimes": [
+        {
+          "date": "2026-11-24",
+          "startMinute": 660,
+          "latestArrivalMinute": 650,
+          "endMinute": 675,
+          "startTime": "11:00",
+          "latestArrivalTime": "10:50",
+          "endTime": "11:15",
+          "sourceStartTime": "2026-11-24T11:00:00+08:00",
+          "sourceEndTime": "2026-11-24T11:00:00+08:00"
+        },
+        {
+          "date": "2026-11-24",
+          "startMinute": 780,
+          "latestArrivalMinute": 770,
+          "endMinute": 795,
+          "startTime": "13:00",
+          "latestArrivalTime": "12:50",
+          "endTime": "13:15",
+          "sourceStartTime": "2026-11-24T13:00:00+08:00",
+          "sourceEndTime": "2026-11-24T13:00:00+08:00"
+        },
+        {
+          "date": "2026-11-24",
+          "startMinute": 840,
+          "latestArrivalMinute": 830,
+          "endMinute": 855,
+          "startTime": "14:00",
+          "latestArrivalTime": "13:50",
+          "endTime": "14:15",
+          "sourceStartTime": "2026-11-24T14:00:00+08:00",
+          "sourceEndTime": "2026-11-24T14:00:00+08:00"
+        },
+        {
+          "date": "2026-11-24",
+          "startMinute": 960,
+          "latestArrivalMinute": 950,
+          "endMinute": 975,
+          "startTime": "16:00",
+          "latestArrivalTime": "15:50",
+          "endTime": "16:15",
+          "sourceStartTime": "2026-11-24T16:00:00+08:00",
+          "sourceEndTime": "2026-11-24T16:00:00+08:00"
+        },
+        {
+          "date": "2026-11-24",
+          "startMinute": 1020,
+          "latestArrivalMinute": 1010,
+          "endMinute": 1035,
+          "startTime": "17:00",
+          "latestArrivalTime": "16:50",
+          "endTime": "17:15",
+          "sourceStartTime": "2026-11-24T17:00:00+08:00",
+          "sourceEndTime": "2026-11-24T17:00:00+08:00"
+        },
+        {
+          "date": "2026-11-24",
+          "startMinute": 1140,
+          "latestArrivalMinute": 1130,
+          "endMinute": 1155,
+          "startTime": "19:00",
+          "latestArrivalTime": "18:50",
+          "endTime": "19:15",
+          "sourceStartTime": "2026-11-24T19:00:00+08:00",
+          "sourceEndTime": "2026-11-24T19:00:00+08:00"
+        }
+      ],
+      "durationSource": "https://www.thrillspace.com/entities/donkey-live",
+      "capacitySource": "user assumption: no capacity limit",
+      "scheduleSource": "uss_live_data.json",
+      "coordinateSource": "uss_entities.json",
+      "x": 0.775707,
+      "y": 0.340883
+    }
+  ],
+  "edges": [
+    {
+      "fromNodeId": "entrance_main",
+      "toNodeId": "revenge_of_the_mummy",
+      "walkingMinutes": 7,
+      "distanceMeters": null,
+      "source": "uss_attractions_walktime.csv"
+    },
+    {
+      "fromNodeId": "entrance_main",
+      "toNodeId": "battlestar_human",
+      "walkingMinutes": 5,
+      "distanceMeters": null,
+      "source": "uss_attractions_walktime.csv"
+    },
+    {
+      "fromNodeId": "entrance_main",
+      "toNodeId": "battlestar_cylon",
+      "walkingMinutes": 5,
+      "distanceMeters": null,
+      "source": "uss_attractions_walktime.csv"
+    },
+    {
+      "fromNodeId": "entrance_main",
+      "toNodeId": "accelerator",
+      "walkingMinutes": 5,
+      "distanceMeters": null,
+      "source": "uss_attractions_walktime.csv"
+    },
+    {
+      "fromNodeId": "entrance_main",
+      "toNodeId": "transformers",
+      "walkingMinutes": 4,
+      "distanceMeters": null,
+      "source": "uss_attractions_walktime.csv"
+    },
+    {
+      "fromNodeId": "entrance_main",
+      "toNodeId": "canopy_flyer",
+      "walkingMinutes": 6,
+      "distanceMeters": null,
+      "source": "uss_attractions_walktime.csv"
+    },
+    {
+      "fromNodeId": "entrance_main",
+      "toNodeId": "dino_soarin",
+      "walkingMinutes": 7,
+      "distanceMeters": null,
+      "source": "uss_attractions_walktime.csv"
+    },
+    {
+      "fromNodeId": "entrance_main",
+      "toNodeId": "jurassic_park_rapids",
+      "walkingMinutes": 7,
+      "distanceMeters": null,
+      "source": "uss_attractions_walktime.csv"
+    },
+    {
+      "fromNodeId": "entrance_main",
+      "toNodeId": "shrek_4d",
+      "walkingMinutes": 4,
+      "distanceMeters": null,
+      "source": "uss_attractions_walktime.csv"
+    },
+    {
+      "fromNodeId": "entrance_main",
+      "toNodeId": "enchanted_airways",
+      "walkingMinutes": 4,
+      "distanceMeters": null,
+      "source": "uss_attractions_walktime.csv"
+    },
+    {
+      "fromNodeId": "entrance_main",
+      "toNodeId": "puss_in_boots",
+      "walkingMinutes": 5,
+      "distanceMeters": null,
+      "source": "uss_attractions_walktime.csv"
+    },
+    {
+      "fromNodeId": "entrance_main",
+      "toNodeId": "magic_potion_spin",
+      "walkingMinutes": 4,
+      "distanceMeters": null,
+      "source": "uss_attractions_walktime.csv"
+    },
+    {
+      "fromNodeId": "entrance_main",
+      "toNodeId": "treasure_hunters",
+      "walkingMinutes": 7,
+      "distanceMeters": null,
+      "source": "uss_attractions_walktime.csv"
+    },
+    {
+      "fromNodeId": "entrance_main",
+      "toNodeId": "lights_camera_action",
+      "walkingMinutes": 3,
+      "distanceMeters": null,
+      "source": "uss_attractions_walktime.csv"
+    },
+    {
+      "fromNodeId": "entrance_main",
+      "toNodeId": "waterworld",
+      "walkingMinutes": 7,
+      "distanceMeters": null,
+      "source": "uss_show_walktime(2).csv",
+      "straightLineDistanceMeters": null,
+      "estimatedTimeMinutes": 6.6486,
+      "dataType": "estimated"
+    },
+    {
+      "fromNodeId": "entrance_main",
+      "toNodeId": "trolls",
+      "walkingMinutes": 4,
+      "distanceMeters": null,
+      "source": "uss_show_walktime(2).csv",
+      "straightLineDistanceMeters": null,
+      "estimatedTimeMinutes": 3.7339,
+      "dataType": "estimated"
+    },
+    {
+      "fromNodeId": "entrance_main",
+      "toNodeId": "donkey_live",
+      "walkingMinutes": 4,
+      "distanceMeters": null,
+      "source": "uss_show_walktime(2).csv",
+      "straightLineDistanceMeters": null,
+      "estimatedTimeMinutes": 4.3289,
+      "dataType": "estimated"
+    },
+    {
+      "fromNodeId": "revenge_of_the_mummy",
+      "toNodeId": "battlestar_human",
+      "walkingMinutes": 1,
+      "distanceMeters": 94,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "revenge_of_the_mummy",
+      "toNodeId": "battlestar_cylon",
+      "walkingMinutes": 1,
+      "distanceMeters": 129,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "revenge_of_the_mummy",
+      "toNodeId": "accelerator",
+      "walkingMinutes": 2,
+      "distanceMeters": 151,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "revenge_of_the_mummy",
+      "toNodeId": "transformers",
+      "walkingMinutes": 3,
+      "distanceMeters": 256,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "revenge_of_the_mummy",
+      "toNodeId": "canopy_flyer",
+      "walkingMinutes": 2,
+      "distanceMeters": 188,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "revenge_of_the_mummy",
+      "toNodeId": "dino_soarin",
+      "walkingMinutes": 2,
+      "distanceMeters": 200,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "revenge_of_the_mummy",
+      "toNodeId": "jurassic_park_rapids",
+      "walkingMinutes": 3,
+      "distanceMeters": 225,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "revenge_of_the_mummy",
+      "toNodeId": "shrek_4d",
+      "walkingMinutes": 3,
+      "distanceMeters": 267,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "revenge_of_the_mummy",
+      "toNodeId": "enchanted_airways",
+      "walkingMinutes": 3,
+      "distanceMeters": 249,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "revenge_of_the_mummy",
+      "toNodeId": "puss_in_boots",
+      "walkingMinutes": 3,
+      "distanceMeters": 264,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "revenge_of_the_mummy",
+      "toNodeId": "magic_potion_spin",
+      "walkingMinutes": 2,
+      "distanceMeters": 211,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "revenge_of_the_mummy",
+      "toNodeId": "treasure_hunters",
+      "walkingMinutes": 1,
+      "distanceMeters": 54,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "revenge_of_the_mummy",
+      "toNodeId": "lights_camera_action",
+      "walkingMinutes": 3,
+      "distanceMeters": 278,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "revenge_of_the_mummy",
+      "toNodeId": "waterworld",
+      "walkingMinutes": 3,
+      "distanceMeters": null,
+      "source": "uss_show_walktime(2).csv",
+      "straightLineDistanceMeters": 213.9,
+      "estimatedTimeMinutes": 3.3256,
+      "dataType": "estimated"
+    },
+    {
+      "fromNodeId": "revenge_of_the_mummy",
+      "toNodeId": "trolls",
+      "walkingMinutes": 4,
+      "distanceMeters": null,
+      "source": "uss_show_walktime(2).csv",
+      "straightLineDistanceMeters": 234.73,
+      "estimatedTimeMinutes": 3.6573,
+      "dataType": "estimated"
+    },
+    {
+      "fromNodeId": "revenge_of_the_mummy",
+      "toNodeId": "donkey_live",
+      "walkingMinutes": 3,
+      "distanceMeters": null,
+      "source": "uss_show_walktime(2).csv",
+      "straightLineDistanceMeters": 185.68,
+      "estimatedTimeMinutes": 2.8763,
+      "dataType": "estimated"
+    },
+    {
+      "fromNodeId": "battlestar_human",
+      "toNodeId": "revenge_of_the_mummy",
+      "walkingMinutes": 1,
+      "distanceMeters": 93,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "battlestar_human",
+      "toNodeId": "battlestar_cylon",
+      "walkingMinutes": 1,
+      "distanceMeters": 35,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "battlestar_human",
+      "toNodeId": "accelerator",
+      "walkingMinutes": 1,
+      "distanceMeters": 57,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "battlestar_human",
+      "toNodeId": "transformers",
+      "walkingMinutes": 2,
+      "distanceMeters": 162,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "battlestar_human",
+      "toNodeId": "canopy_flyer",
+      "walkingMinutes": 3,
+      "distanceMeters": 268,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "battlestar_human",
+      "toNodeId": "dino_soarin",
+      "walkingMinutes": 3,
+      "distanceMeters": 280,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "battlestar_human",
+      "toNodeId": "jurassic_park_rapids",
+      "walkingMinutes": 4,
+      "distanceMeters": 305,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "battlestar_human",
+      "toNodeId": "shrek_4d",
+      "walkingMinutes": 4,
+      "distanceMeters": 346,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "battlestar_human",
+      "toNodeId": "enchanted_airways",
+      "walkingMinutes": 4,
+      "distanceMeters": 328,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "battlestar_human",
+      "toNodeId": "puss_in_boots",
+      "walkingMinutes": 4,
+      "distanceMeters": 343,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "battlestar_human",
+      "toNodeId": "magic_potion_spin",
+      "walkingMinutes": 3,
+      "distanceMeters": 290,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "battlestar_human",
+      "toNodeId": "treasure_hunters",
+      "walkingMinutes": 1,
+      "distanceMeters": 133,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "battlestar_human",
+      "toNodeId": "lights_camera_action",
+      "walkingMinutes": 2,
+      "distanceMeters": 184,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "battlestar_human",
+      "toNodeId": "waterworld",
+      "walkingMinutes": 5,
+      "distanceMeters": null,
+      "source": "uss_show_walktime(2).csv",
+      "straightLineDistanceMeters": 303.61,
+      "estimatedTimeMinutes": 4.7545,
+      "dataType": "estimated"
+    },
+    {
+      "fromNodeId": "battlestar_human",
+      "toNodeId": "trolls",
+      "walkingMinutes": 3,
+      "distanceMeters": null,
+      "source": "uss_show_walktime(2).csv",
+      "straightLineDistanceMeters": 206.04,
+      "estimatedTimeMinutes": 3.2004,
+      "dataType": "estimated"
+    },
+    {
+      "fromNodeId": "battlestar_human",
+      "toNodeId": "donkey_live",
+      "walkingMinutes": 4,
+      "distanceMeters": null,
+      "source": "uss_show_walktime(2).csv",
+      "straightLineDistanceMeters": 258.74,
+      "estimatedTimeMinutes": 4.0397,
+      "dataType": "estimated"
+    },
+    {
+      "fromNodeId": "battlestar_cylon",
+      "toNodeId": "revenge_of_the_mummy",
+      "walkingMinutes": 1,
+      "distanceMeters": 128,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "battlestar_cylon",
+      "toNodeId": "battlestar_human",
+      "walkingMinutes": 1,
+      "distanceMeters": 35,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "battlestar_cylon",
+      "toNodeId": "accelerator",
+      "walkingMinutes": 1,
+      "distanceMeters": 22,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "battlestar_cylon",
+      "toNodeId": "transformers",
+      "walkingMinutes": 1,
+      "distanceMeters": 127,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "battlestar_cylon",
+      "toNodeId": "canopy_flyer",
+      "walkingMinutes": 4,
+      "distanceMeters": 303,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "battlestar_cylon",
+      "toNodeId": "dino_soarin",
+      "walkingMinutes": 4,
+      "distanceMeters": 315,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "battlestar_cylon",
+      "toNodeId": "jurassic_park_rapids",
+      "walkingMinutes": 4,
+      "distanceMeters": 340,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "battlestar_cylon",
+      "toNodeId": "shrek_4d",
+      "walkingMinutes": 5,
+      "distanceMeters": 381,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "battlestar_cylon",
+      "toNodeId": "enchanted_airways",
+      "walkingMinutes": 4,
+      "distanceMeters": 363,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "battlestar_cylon",
+      "toNodeId": "puss_in_boots",
+      "walkingMinutes": 5,
+      "distanceMeters": 378,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "battlestar_cylon",
+      "toNodeId": "magic_potion_spin",
+      "walkingMinutes": 4,
+      "distanceMeters": 325,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "battlestar_cylon",
+      "toNodeId": "treasure_hunters",
+      "walkingMinutes": 2,
+      "distanceMeters": 168,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "battlestar_cylon",
+      "toNodeId": "lights_camera_action",
+      "walkingMinutes": 1,
+      "distanceMeters": 149,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "battlestar_cylon",
+      "toNodeId": "waterworld",
+      "walkingMinutes": 5,
+      "distanceMeters": null,
+      "source": "uss_show_walktime(2).csv",
+      "straightLineDistanceMeters": 333.31,
+      "estimatedTimeMinutes": 5.2274,
+      "dataType": "estimated"
+    },
+    {
+      "fromNodeId": "battlestar_cylon",
+      "toNodeId": "trolls",
+      "walkingMinutes": 3,
+      "distanceMeters": null,
+      "source": "uss_show_walktime(2).csv",
+      "straightLineDistanceMeters": 181.13,
+      "estimatedTimeMinutes": 2.8037,
+      "dataType": "estimated"
+    },
+    {
+      "fromNodeId": "battlestar_cylon",
+      "toNodeId": "donkey_live",
+      "walkingMinutes": 4,
+      "distanceMeters": null,
+      "source": "uss_show_walktime(2).csv",
+      "straightLineDistanceMeters": 273.32,
+      "estimatedTimeMinutes": 4.2719,
+      "dataType": "estimated"
+    },
+    {
+      "fromNodeId": "accelerator",
+      "toNodeId": "revenge_of_the_mummy",
+      "walkingMinutes": 2,
+      "distanceMeters": 151,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "accelerator",
+      "toNodeId": "battlestar_human",
+      "walkingMinutes": 1,
+      "distanceMeters": 57,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "accelerator",
+      "toNodeId": "battlestar_cylon",
+      "walkingMinutes": 1,
+      "distanceMeters": 22,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "accelerator",
+      "toNodeId": "transformers",
+      "walkingMinutes": 1,
+      "distanceMeters": 121,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "accelerator",
+      "toNodeId": "canopy_flyer",
+      "walkingMinutes": 4,
+      "distanceMeters": 326,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "accelerator",
+      "toNodeId": "dino_soarin",
+      "walkingMinutes": 4,
+      "distanceMeters": 338,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "accelerator",
+      "toNodeId": "jurassic_park_rapids",
+      "walkingMinutes": 4,
+      "distanceMeters": 363,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "accelerator",
+      "toNodeId": "shrek_4d",
+      "walkingMinutes": 5,
+      "distanceMeters": 404,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "accelerator",
+      "toNodeId": "enchanted_airways",
+      "walkingMinutes": 5,
+      "distanceMeters": 386,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "accelerator",
+      "toNodeId": "puss_in_boots",
+      "walkingMinutes": 5,
+      "distanceMeters": 401,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "accelerator",
+      "toNodeId": "magic_potion_spin",
+      "walkingMinutes": 4,
+      "distanceMeters": 348,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "accelerator",
+      "toNodeId": "treasure_hunters",
+      "walkingMinutes": 2,
+      "distanceMeters": 191,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "accelerator",
+      "toNodeId": "lights_camera_action",
+      "walkingMinutes": 1,
+      "distanceMeters": 142,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "accelerator",
+      "toNodeId": "waterworld",
+      "walkingMinutes": 5,
+      "distanceMeters": null,
+      "source": "uss_show_walktime(2).csv",
+      "straightLineDistanceMeters": 350.15,
+      "estimatedTimeMinutes": 5.4956,
+      "dataType": "estimated"
+    },
+    {
+      "fromNodeId": "accelerator",
+      "toNodeId": "trolls",
+      "walkingMinutes": 3,
+      "distanceMeters": null,
+      "source": "uss_show_walktime(2).csv",
+      "straightLineDistanceMeters": 173.21,
+      "estimatedTimeMinutes": 2.6776,
+      "dataType": "estimated"
+    },
+    {
+      "fromNodeId": "accelerator",
+      "toNodeId": "donkey_live",
+      "walkingMinutes": 4,
+      "distanceMeters": null,
+      "source": "uss_show_walktime(2).csv",
+      "straightLineDistanceMeters": 284.88,
+      "estimatedTimeMinutes": 4.4562,
+      "dataType": "estimated"
+    },
+    {
+      "fromNodeId": "transformers",
+      "toNodeId": "revenge_of_the_mummy",
+      "walkingMinutes": 3,
+      "distanceMeters": 256,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "transformers",
+      "toNodeId": "battlestar_human",
+      "walkingMinutes": 2,
+      "distanceMeters": 163,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "transformers",
+      "toNodeId": "battlestar_cylon",
+      "walkingMinutes": 1,
+      "distanceMeters": 127,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "transformers",
+      "toNodeId": "accelerator",
+      "walkingMinutes": 1,
+      "distanceMeters": 121,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "transformers",
+      "toNodeId": "canopy_flyer",
+      "walkingMinutes": 5,
+      "distanceMeters": 431,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "transformers",
+      "toNodeId": "dino_soarin",
+      "walkingMinutes": 5,
+      "distanceMeters": 443,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "transformers",
+      "toNodeId": "jurassic_park_rapids",
+      "walkingMinutes": 6,
+      "distanceMeters": 468,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "transformers",
+      "toNodeId": "shrek_4d",
+      "walkingMinutes": 5,
+      "distanceMeters": 395,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "transformers",
+      "toNodeId": "enchanted_airways",
+      "walkingMinutes": 4,
+      "distanceMeters": 361,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "transformers",
+      "toNodeId": "puss_in_boots",
+      "walkingMinutes": 6,
+      "distanceMeters": 461,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "transformers",
+      "toNodeId": "magic_potion_spin",
+      "walkingMinutes": 5,
+      "distanceMeters": 401,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "transformers",
+      "toNodeId": "treasure_hunters",
+      "walkingMinutes": 3,
+      "distanceMeters": 296,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "transformers",
+      "toNodeId": "lights_camera_action",
+      "walkingMinutes": 1,
+      "distanceMeters": 59,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "transformers",
+      "toNodeId": "waterworld",
+      "walkingMinutes": 7,
+      "distanceMeters": null,
+      "source": "uss_show_walktime(2).csv",
+      "straightLineDistanceMeters": 413.95,
+      "estimatedTimeMinutes": 6.5118,
+      "dataType": "estimated"
+    },
+    {
+      "fromNodeId": "transformers",
+      "toNodeId": "trolls",
+      "walkingMinutes": 2,
+      "distanceMeters": null,
+      "source": "uss_show_walktime(2).csv",
+      "straightLineDistanceMeters": 150.95,
+      "estimatedTimeMinutes": 2.323,
+      "dataType": "estimated"
+    },
+    {
+      "fromNodeId": "transformers",
+      "toNodeId": "donkey_live",
+      "walkingMinutes": 5,
+      "distanceMeters": null,
+      "source": "uss_show_walktime(2).csv",
+      "straightLineDistanceMeters": 330.0,
+      "estimatedTimeMinutes": 5.1747,
+      "dataType": "estimated"
+    },
+    {
+      "fromNodeId": "canopy_flyer",
+      "toNodeId": "revenge_of_the_mummy",
+      "walkingMinutes": 2,
+      "distanceMeters": 188,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "canopy_flyer",
+      "toNodeId": "battlestar_human",
+      "walkingMinutes": 3,
+      "distanceMeters": 268,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "canopy_flyer",
+      "toNodeId": "battlestar_cylon",
+      "walkingMinutes": 4,
+      "distanceMeters": 303,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "canopy_flyer",
+      "toNodeId": "accelerator",
+      "walkingMinutes": 4,
+      "distanceMeters": 325,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "canopy_flyer",
+      "toNodeId": "transformers",
+      "walkingMinutes": 5,
+      "distanceMeters": 430,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "canopy_flyer",
+      "toNodeId": "dino_soarin",
+      "walkingMinutes": 1,
+      "distanceMeters": 24,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "canopy_flyer",
+      "toNodeId": "jurassic_park_rapids",
+      "walkingMinutes": 1,
+      "distanceMeters": 127,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "canopy_flyer",
+      "toNodeId": "shrek_4d",
+      "walkingMinutes": 2,
+      "distanceMeters": 206,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "canopy_flyer",
+      "toNodeId": "enchanted_airways",
+      "walkingMinutes": 2,
+      "distanceMeters": 188,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "canopy_flyer",
+      "toNodeId": "puss_in_boots",
+      "walkingMinutes": 2,
+      "distanceMeters": 175,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "canopy_flyer",
+      "toNodeId": "magic_potion_spin",
+      "walkingMinutes": 2,
+      "distanceMeters": 150,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "canopy_flyer",
+      "toNodeId": "treasure_hunters",
+      "walkingMinutes": 1,
+      "distanceMeters": 134,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "canopy_flyer",
+      "toNodeId": "lights_camera_action",
+      "walkingMinutes": 6,
+      "distanceMeters": 452,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "canopy_flyer",
+      "toNodeId": "waterworld",
+      "walkingMinutes": 1,
+      "distanceMeters": null,
+      "source": "uss_show_walktime(2).csv",
+      "straightLineDistanceMeters": 73.71,
+      "estimatedTimeMinutes": 1.0929,
+      "dataType": "estimated"
+    },
+    {
+      "fromNodeId": "canopy_flyer",
+      "toNodeId": "trolls",
+      "walkingMinutes": 5,
+      "distanceMeters": null,
+      "source": "uss_show_walktime(2).csv",
+      "straightLineDistanceMeters": 325.58,
+      "estimatedTimeMinutes": 5.1043,
+      "dataType": "estimated"
+    },
+    {
+      "fromNodeId": "canopy_flyer",
+      "toNodeId": "donkey_live",
+      "walkingMinutes": 1,
+      "distanceMeters": null,
+      "source": "uss_show_walktime(2).csv",
+      "straightLineDistanceMeters": 98.71,
+      "estimatedTimeMinutes": 1.4909,
+      "dataType": "estimated"
+    },
+    {
+      "fromNodeId": "dino_soarin",
+      "toNodeId": "revenge_of_the_mummy",
+      "walkingMinutes": 2,
+      "distanceMeters": 200,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "dino_soarin",
+      "toNodeId": "battlestar_human",
+      "walkingMinutes": 3,
+      "distanceMeters": 280,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "dino_soarin",
+      "toNodeId": "battlestar_cylon",
+      "walkingMinutes": 4,
+      "distanceMeters": 315,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "dino_soarin",
+      "toNodeId": "accelerator",
+      "walkingMinutes": 4,
+      "distanceMeters": 337,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "dino_soarin",
+      "toNodeId": "transformers",
+      "walkingMinutes": 5,
+      "distanceMeters": 442,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "dino_soarin",
+      "toNodeId": "canopy_flyer",
+      "walkingMinutes": 1,
+      "distanceMeters": 24,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "dino_soarin",
+      "toNodeId": "jurassic_park_rapids",
+      "walkingMinutes": 1,
+      "distanceMeters": 109,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "dino_soarin",
+      "toNodeId": "shrek_4d",
+      "walkingMinutes": 2,
+      "distanceMeters": 218,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "dino_soarin",
+      "toNodeId": "enchanted_airways",
+      "walkingMinutes": 2,
+      "distanceMeters": 200,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "dino_soarin",
+      "toNodeId": "puss_in_boots",
+      "walkingMinutes": 2,
+      "distanceMeters": 187,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "dino_soarin",
+      "toNodeId": "magic_potion_spin",
+      "walkingMinutes": 2,
+      "distanceMeters": 162,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "dino_soarin",
+      "toNodeId": "treasure_hunters",
+      "walkingMinutes": 1,
+      "distanceMeters": 146,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "dino_soarin",
+      "toNodeId": "lights_camera_action",
+      "walkingMinutes": 6,
+      "distanceMeters": 464,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "dino_soarin",
+      "toNodeId": "waterworld",
+      "walkingMinutes": 1,
+      "distanceMeters": null,
+      "source": "uss_show_walktime(2).csv",
+      "straightLineDistanceMeters": 61.58,
+      "estimatedTimeMinutes": 0.8996,
+      "dataType": "estimated"
+    },
+    {
+      "fromNodeId": "dino_soarin",
+      "toNodeId": "trolls",
+      "walkingMinutes": 5,
+      "distanceMeters": null,
+      "source": "uss_show_walktime(2).csv",
+      "straightLineDistanceMeters": 338.41,
+      "estimatedTimeMinutes": 5.3087,
+      "dataType": "estimated"
+    },
+    {
+      "fromNodeId": "dino_soarin",
+      "toNodeId": "donkey_live",
+      "walkingMinutes": 2,
+      "distanceMeters": null,
+      "source": "uss_show_walktime(2).csv",
+      "straightLineDistanceMeters": 127.64,
+      "estimatedTimeMinutes": 1.9518,
+      "dataType": "estimated"
+    },
+    {
+      "fromNodeId": "jurassic_park_rapids",
+      "toNodeId": "revenge_of_the_mummy",
+      "walkingMinutes": 3,
+      "distanceMeters": 226,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "jurassic_park_rapids",
+      "toNodeId": "battlestar_human",
+      "walkingMinutes": 4,
+      "distanceMeters": 306,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "jurassic_park_rapids",
+      "toNodeId": "battlestar_cylon",
+      "walkingMinutes": 4,
+      "distanceMeters": 341,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "jurassic_park_rapids",
+      "toNodeId": "accelerator",
+      "walkingMinutes": 4,
+      "distanceMeters": 363,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "jurassic_park_rapids",
+      "toNodeId": "transformers",
+      "walkingMinutes": 6,
+      "distanceMeters": 468,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "jurassic_park_rapids",
+      "toNodeId": "canopy_flyer",
+      "walkingMinutes": 1,
+      "distanceMeters": 128,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "jurassic_park_rapids",
+      "toNodeId": "dino_soarin",
+      "walkingMinutes": 1,
+      "distanceMeters": 109,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "jurassic_park_rapids",
+      "toNodeId": "shrek_4d",
+      "walkingMinutes": 3,
+      "distanceMeters": 247,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "jurassic_park_rapids",
+      "toNodeId": "enchanted_airways",
+      "walkingMinutes": 3,
+      "distanceMeters": 229,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "jurassic_park_rapids",
+      "toNodeId": "puss_in_boots",
+      "walkingMinutes": 3,
+      "distanceMeters": 233,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "jurassic_park_rapids",
+      "toNodeId": "magic_potion_spin",
+      "walkingMinutes": 2,
+      "distanceMeters": 191,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "jurassic_park_rapids",
+      "toNodeId": "treasure_hunters",
+      "walkingMinutes": 2,
+      "distanceMeters": 172,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "jurassic_park_rapids",
+      "toNodeId": "lights_camera_action",
+      "walkingMinutes": 6,
+      "distanceMeters": 490,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "jurassic_park_rapids",
+      "toNodeId": "waterworld",
+      "walkingMinutes": 2,
+      "distanceMeters": null,
+      "source": "uss_show_walktime(2).csv",
+      "straightLineDistanceMeters": 113.57,
+      "estimatedTimeMinutes": 1.7276,
+      "dataType": "estimated"
+    },
+    {
+      "fromNodeId": "jurassic_park_rapids",
+      "toNodeId": "trolls",
+      "walkingMinutes": 5,
+      "distanceMeters": null,
+      "source": "uss_show_walktime(2).csv",
+      "straightLineDistanceMeters": 320.34,
+      "estimatedTimeMinutes": 5.0208,
+      "dataType": "estimated"
+    },
+    {
+      "fromNodeId": "jurassic_park_rapids",
+      "toNodeId": "donkey_live",
+      "walkingMinutes": 3,
+      "distanceMeters": null,
+      "source": "uss_show_walktime(2).csv",
+      "straightLineDistanceMeters": 163.68,
+      "estimatedTimeMinutes": 2.5258,
+      "dataType": "estimated"
+    },
+    {
+      "fromNodeId": "shrek_4d",
+      "toNodeId": "revenge_of_the_mummy",
+      "walkingMinutes": 3,
+      "distanceMeters": 267,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "shrek_4d",
+      "toNodeId": "battlestar_human",
+      "walkingMinutes": 4,
+      "distanceMeters": 347,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "shrek_4d",
+      "toNodeId": "battlestar_cylon",
+      "walkingMinutes": 5,
+      "distanceMeters": 382,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "shrek_4d",
+      "toNodeId": "accelerator",
+      "walkingMinutes": 5,
+      "distanceMeters": 404,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "shrek_4d",
+      "toNodeId": "transformers",
+      "walkingMinutes": 5,
+      "distanceMeters": 395,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "shrek_4d",
+      "toNodeId": "canopy_flyer",
+      "walkingMinutes": 2,
+      "distanceMeters": 206,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "shrek_4d",
+      "toNodeId": "dino_soarin",
+      "walkingMinutes": 2,
+      "distanceMeters": 218,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "shrek_4d",
+      "toNodeId": "jurassic_park_rapids",
+      "walkingMinutes": 3,
+      "distanceMeters": 246,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "shrek_4d",
+      "toNodeId": "enchanted_airways",
+      "walkingMinutes": 1,
+      "distanceMeters": 28,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "shrek_4d",
+      "toNodeId": "puss_in_boots",
+      "walkingMinutes": 1,
+      "distanceMeters": 113,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "shrek_4d",
+      "toNodeId": "magic_potion_spin",
+      "walkingMinutes": 1,
+      "distanceMeters": 53,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "shrek_4d",
+      "toNodeId": "treasure_hunters",
+      "walkingMinutes": 2,
+      "distanceMeters": 213,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "shrek_4d",
+      "toNodeId": "lights_camera_action",
+      "walkingMinutes": 4,
+      "distanceMeters": 335,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "shrek_4d",
+      "toNodeId": "waterworld",
+      "walkingMinutes": 3,
+      "distanceMeters": null,
+      "source": "uss_show_walktime(2).csv",
+      "straightLineDistanceMeters": 210.25,
+      "estimatedTimeMinutes": 3.2675,
+      "dataType": "estimated"
+    },
+    {
+      "fromNodeId": "shrek_4d",
+      "toNodeId": "trolls",
+      "walkingMinutes": 3,
+      "distanceMeters": null,
+      "source": "uss_show_walktime(2).csv",
+      "straightLineDistanceMeters": 222.74,
+      "estimatedTimeMinutes": 3.4665,
+      "dataType": "estimated"
+    },
+    {
+      "fromNodeId": "shrek_4d",
+      "toNodeId": "donkey_live",
+      "walkingMinutes": 1,
+      "distanceMeters": null,
+      "source": "uss_show_walktime(2).csv",
+      "straightLineDistanceMeters": 45.44,
+      "estimatedTimeMinutes": 0.6426,
+      "dataType": "estimated"
+    },
+    {
+      "fromNodeId": "enchanted_airways",
+      "toNodeId": "revenge_of_the_mummy",
+      "walkingMinutes": 3,
+      "distanceMeters": 248,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "enchanted_airways",
+      "toNodeId": "battlestar_human",
+      "walkingMinutes": 4,
+      "distanceMeters": 328,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "enchanted_airways",
+      "toNodeId": "battlestar_cylon",
+      "walkingMinutes": 4,
+      "distanceMeters": 363,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "enchanted_airways",
+      "toNodeId": "accelerator",
+      "walkingMinutes": 5,
+      "distanceMeters": 385,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "enchanted_airways",
+      "toNodeId": "transformers",
+      "walkingMinutes": 4,
+      "distanceMeters": 361,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "enchanted_airways",
+      "toNodeId": "canopy_flyer",
+      "walkingMinutes": 2,
+      "distanceMeters": 187,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "enchanted_airways",
+      "toNodeId": "dino_soarin",
+      "walkingMinutes": 2,
+      "distanceMeters": 199,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "enchanted_airways",
+      "toNodeId": "jurassic_park_rapids",
+      "walkingMinutes": 3,
+      "distanceMeters": 227,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "enchanted_airways",
+      "toNodeId": "shrek_4d",
+      "walkingMinutes": 1,
+      "distanceMeters": 28,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "enchanted_airways",
+      "toNodeId": "puss_in_boots",
+      "walkingMinutes": 1,
+      "distanceMeters": 95,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "enchanted_airways",
+      "toNodeId": "magic_potion_spin",
+      "walkingMinutes": 1,
+      "distanceMeters": 34,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "enchanted_airways",
+      "toNodeId": "treasure_hunters",
+      "walkingMinutes": 2,
+      "distanceMeters": 194,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "enchanted_airways",
+      "toNodeId": "lights_camera_action",
+      "walkingMinutes": 4,
+      "distanceMeters": 302,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "enchanted_airways",
+      "toNodeId": "waterworld",
+      "walkingMinutes": 4,
+      "distanceMeters": null,
+      "source": "uss_show_walktime(2).csv",
+      "straightLineDistanceMeters": 225.12,
+      "estimatedTimeMinutes": 3.5043,
+      "dataType": "estimated"
+    },
+    {
+      "fromNodeId": "enchanted_airways",
+      "toNodeId": "trolls",
+      "walkingMinutes": 3,
+      "distanceMeters": null,
+      "source": "uss_show_walktime(2).csv",
+      "straightLineDistanceMeters": 189.16,
+      "estimatedTimeMinutes": 2.9316,
+      "dataType": "estimated"
+    },
+    {
+      "fromNodeId": "enchanted_airways",
+      "toNodeId": "donkey_live",
+      "walkingMinutes": 1,
+      "distanceMeters": null,
+      "source": "uss_show_walktime(2).csv",
+      "straightLineDistanceMeters": 73.14,
+      "estimatedTimeMinutes": 1.0838,
+      "dataType": "estimated"
+    },
+    {
+      "fromNodeId": "puss_in_boots",
+      "toNodeId": "revenge_of_the_mummy",
+      "walkingMinutes": 3,
+      "distanceMeters": 264,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "puss_in_boots",
+      "toNodeId": "battlestar_human",
+      "walkingMinutes": 4,
+      "distanceMeters": 344,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "puss_in_boots",
+      "toNodeId": "battlestar_cylon",
+      "walkingMinutes": 5,
+      "distanceMeters": 379,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "puss_in_boots",
+      "toNodeId": "accelerator",
+      "walkingMinutes": 5,
+      "distanceMeters": 401,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "puss_in_boots",
+      "toNodeId": "transformers",
+      "walkingMinutes": 6,
+      "distanceMeters": 461,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "puss_in_boots",
+      "toNodeId": "canopy_flyer",
+      "walkingMinutes": 2,
+      "distanceMeters": 175,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "puss_in_boots",
+      "toNodeId": "dino_soarin",
+      "walkingMinutes": 2,
+      "distanceMeters": 187,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "puss_in_boots",
+      "toNodeId": "jurassic_park_rapids",
+      "walkingMinutes": 3,
+      "distanceMeters": 233,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "puss_in_boots",
+      "toNodeId": "shrek_4d",
+      "walkingMinutes": 1,
+      "distanceMeters": 113,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "puss_in_boots",
+      "toNodeId": "enchanted_airways",
+      "walkingMinutes": 1,
+      "distanceMeters": 95,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "puss_in_boots",
+      "toNodeId": "magic_potion_spin",
+      "walkingMinutes": 1,
+      "distanceMeters": 54,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "puss_in_boots",
+      "toNodeId": "treasure_hunters",
+      "walkingMinutes": 2,
+      "distanceMeters": 210,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "puss_in_boots",
+      "toNodeId": "lights_camera_action",
+      "walkingMinutes": 5,
+      "distanceMeters": 402,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "puss_in_boots",
+      "toNodeId": "waterworld",
+      "walkingMinutes": 2,
+      "distanceMeters": null,
+      "source": "uss_show_walktime(2).csv",
+      "straightLineDistanceMeters": 146.0,
+      "estimatedTimeMinutes": 2.2442,
+      "dataType": "estimated"
+    },
+    {
+      "fromNodeId": "puss_in_boots",
+      "toNodeId": "trolls",
+      "walkingMinutes": 5,
+      "distanceMeters": null,
+      "source": "uss_show_walktime(2).csv",
+      "straightLineDistanceMeters": 294.86,
+      "estimatedTimeMinutes": 4.615,
+      "dataType": "estimated"
+    },
+    {
+      "fromNodeId": "puss_in_boots",
+      "toNodeId": "donkey_live",
+      "walkingMinutes": 1,
+      "distanceMeters": null,
+      "source": "uss_show_walktime(2).csv",
+      "straightLineDistanceMeters": 32.58,
+      "estimatedTimeMinutes": 0.4378,
+      "dataType": "estimated"
+    },
+    {
+      "fromNodeId": "magic_potion_spin",
+      "toNodeId": "revenge_of_the_mummy",
+      "walkingMinutes": 2,
+      "distanceMeters": 211,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "magic_potion_spin",
+      "toNodeId": "battlestar_human",
+      "walkingMinutes": 3,
+      "distanceMeters": 291,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "magic_potion_spin",
+      "toNodeId": "battlestar_cylon",
+      "walkingMinutes": 4,
+      "distanceMeters": 326,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "magic_potion_spin",
+      "toNodeId": "accelerator",
+      "walkingMinutes": 4,
+      "distanceMeters": 348,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "magic_potion_spin",
+      "toNodeId": "transformers",
+      "walkingMinutes": 5,
+      "distanceMeters": 401,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "magic_potion_spin",
+      "toNodeId": "canopy_flyer",
+      "walkingMinutes": 2,
+      "distanceMeters": 150,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "magic_potion_spin",
+      "toNodeId": "dino_soarin",
+      "walkingMinutes": 2,
+      "distanceMeters": 162,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "magic_potion_spin",
+      "toNodeId": "jurassic_park_rapids",
+      "walkingMinutes": 2,
+      "distanceMeters": 190,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "magic_potion_spin",
+      "toNodeId": "shrek_4d",
+      "walkingMinutes": 1,
+      "distanceMeters": 53,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "magic_potion_spin",
+      "toNodeId": "enchanted_airways",
+      "walkingMinutes": 1,
+      "distanceMeters": 35,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "magic_potion_spin",
+      "toNodeId": "puss_in_boots",
+      "walkingMinutes": 1,
+      "distanceMeters": 54,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "magic_potion_spin",
+      "toNodeId": "treasure_hunters",
+      "walkingMinutes": 2,
+      "distanceMeters": 157,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "magic_potion_spin",
+      "toNodeId": "lights_camera_action",
+      "walkingMinutes": 4,
+      "distanceMeters": 342,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "magic_potion_spin",
+      "toNodeId": "waterworld",
+      "walkingMinutes": 3,
+      "distanceMeters": null,
+      "source": "uss_show_walktime(2).csv",
+      "straightLineDistanceMeters": 188.58,
+      "estimatedTimeMinutes": 2.9223,
+      "dataType": "estimated"
+    },
+    {
+      "fromNodeId": "magic_potion_spin",
+      "toNodeId": "trolls",
+      "walkingMinutes": 4,
+      "distanceMeters": null,
+      "source": "uss_show_walktime(2).csv",
+      "straightLineDistanceMeters": 238.77,
+      "estimatedTimeMinutes": 3.7218,
+      "dataType": "estimated"
+    },
+    {
+      "fromNodeId": "magic_potion_spin",
+      "toNodeId": "donkey_live",
+      "walkingMinutes": 1,
+      "distanceMeters": null,
+      "source": "uss_show_walktime(2).csv",
+      "straightLineDistanceMeters": 24.62,
+      "estimatedTimeMinutes": 0.3111,
+      "dataType": "estimated"
+    },
+    {
+      "fromNodeId": "treasure_hunters",
+      "toNodeId": "revenge_of_the_mummy",
+      "walkingMinutes": 1,
+      "distanceMeters": 54,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "treasure_hunters",
+      "toNodeId": "battlestar_human",
+      "walkingMinutes": 1,
+      "distanceMeters": 134,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "treasure_hunters",
+      "toNodeId": "battlestar_cylon",
+      "walkingMinutes": 2,
+      "distanceMeters": 169,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "treasure_hunters",
+      "toNodeId": "accelerator",
+      "walkingMinutes": 2,
+      "distanceMeters": 191,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "treasure_hunters",
+      "toNodeId": "transformers",
+      "walkingMinutes": 3,
+      "distanceMeters": 296,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "treasure_hunters",
+      "toNodeId": "canopy_flyer",
+      "walkingMinutes": 1,
+      "distanceMeters": 134,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "treasure_hunters",
+      "toNodeId": "dino_soarin",
+      "walkingMinutes": 1,
+      "distanceMeters": 146,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "treasure_hunters",
+      "toNodeId": "jurassic_park_rapids",
+      "walkingMinutes": 2,
+      "distanceMeters": 171,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "treasure_hunters",
+      "toNodeId": "shrek_4d",
+      "walkingMinutes": 2,
+      "distanceMeters": 213,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "treasure_hunters",
+      "toNodeId": "enchanted_airways",
+      "walkingMinutes": 2,
+      "distanceMeters": 195,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "treasure_hunters",
+      "toNodeId": "puss_in_boots",
+      "walkingMinutes": 2,
+      "distanceMeters": 210,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "treasure_hunters",
+      "toNodeId": "magic_potion_spin",
+      "walkingMinutes": 2,
+      "distanceMeters": 157,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "treasure_hunters",
+      "toNodeId": "lights_camera_action",
+      "walkingMinutes": 4,
+      "distanceMeters": 318,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "treasure_hunters",
+      "toNodeId": "waterworld",
+      "walkingMinutes": 3,
+      "distanceMeters": null,
+      "source": "uss_show_walktime(2).csv",
+      "straightLineDistanceMeters": 173.69,
+      "estimatedTimeMinutes": 2.6852,
+      "dataType": "estimated"
+    },
+    {
+      "fromNodeId": "treasure_hunters",
+      "toNodeId": "trolls",
+      "walkingMinutes": 4,
+      "distanceMeters": null,
+      "source": "uss_show_walktime(2).csv",
+      "straightLineDistanceMeters": 245.17,
+      "estimatedTimeMinutes": 3.8236,
+      "dataType": "estimated"
+    },
+    {
+      "fromNodeId": "treasure_hunters",
+      "toNodeId": "donkey_live",
+      "walkingMinutes": 2,
+      "distanceMeters": null,
+      "source": "uss_show_walktime(2).csv",
+      "straightLineDistanceMeters": 142.99,
+      "estimatedTimeMinutes": 2.1963,
+      "dataType": "estimated"
+    },
+    {
+      "fromNodeId": "lights_camera_action",
+      "toNodeId": "revenge_of_the_mummy",
+      "walkingMinutes": 3,
+      "distanceMeters": 278,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "lights_camera_action",
+      "toNodeId": "battlestar_human",
+      "walkingMinutes": 2,
+      "distanceMeters": 185,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "lights_camera_action",
+      "toNodeId": "battlestar_cylon",
+      "walkingMinutes": 1,
+      "distanceMeters": 149,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "lights_camera_action",
+      "toNodeId": "accelerator",
+      "walkingMinutes": 1,
+      "distanceMeters": 143,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "lights_camera_action",
+      "toNodeId": "transformers",
+      "walkingMinutes": 1,
+      "distanceMeters": 60,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "lights_camera_action",
+      "toNodeId": "canopy_flyer",
+      "walkingMinutes": 6,
+      "distanceMeters": 453,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "lights_camera_action",
+      "toNodeId": "dino_soarin",
+      "walkingMinutes": 6,
+      "distanceMeters": 465,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "lights_camera_action",
+      "toNodeId": "jurassic_park_rapids",
+      "walkingMinutes": 6,
+      "distanceMeters": 490,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "lights_camera_action",
+      "toNodeId": "shrek_4d",
+      "walkingMinutes": 4,
+      "distanceMeters": 335,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "lights_camera_action",
+      "toNodeId": "enchanted_airways",
+      "walkingMinutes": 4,
+      "distanceMeters": 302,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "lights_camera_action",
+      "toNodeId": "puss_in_boots",
+      "walkingMinutes": 5,
+      "distanceMeters": 402,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "lights_camera_action",
+      "toNodeId": "magic_potion_spin",
+      "walkingMinutes": 4,
+      "distanceMeters": 342,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "lights_camera_action",
+      "toNodeId": "treasure_hunters",
+      "walkingMinutes": 4,
+      "distanceMeters": 318,
+      "source": "uss_attractions_walktime.csv + attractions_distances.csv"
+    },
+    {
+      "fromNodeId": "lights_camera_action",
+      "toNodeId": "waterworld",
+      "walkingMinutes": 6,
+      "distanceMeters": null,
+      "source": "uss_show_walktime(2).csv",
+      "straightLineDistanceMeters": 394.89,
+      "estimatedTimeMinutes": 6.2082,
+      "dataType": "estimated"
+    },
+    {
+      "fromNodeId": "lights_camera_action",
+      "toNodeId": "trolls",
+      "walkingMinutes": 1,
+      "distanceMeters": null,
+      "source": "uss_show_walktime(2).csv",
+      "straightLineDistanceMeters": 80.89,
+      "estimatedTimeMinutes": 1.2072,
+      "dataType": "estimated"
+    },
+    {
+      "fromNodeId": "lights_camera_action",
+      "toNodeId": "donkey_live",
+      "walkingMinutes": 4,
+      "distanceMeters": null,
+      "source": "uss_show_walktime(2).csv",
+      "straightLineDistanceMeters": 286.76,
+      "estimatedTimeMinutes": 4.4861,
+      "dataType": "estimated"
+    },
+    {
+      "fromNodeId": "waterworld",
+      "toNodeId": "revenge_of_the_mummy",
+      "walkingMinutes": 3,
+      "distanceMeters": null,
+      "source": "uss_show_walktime(2).csv",
+      "straightLineDistanceMeters": 213.9,
+      "estimatedTimeMinutes": 3.3256,
+      "dataType": "estimated"
+    },
+    {
+      "fromNodeId": "waterworld",
+      "toNodeId": "battlestar_human",
+      "walkingMinutes": 5,
+      "distanceMeters": null,
+      "source": "uss_show_walktime(2).csv",
+      "straightLineDistanceMeters": 303.61,
+      "estimatedTimeMinutes": 4.7545,
+      "dataType": "estimated"
+    },
+    {
+      "fromNodeId": "waterworld",
+      "toNodeId": "battlestar_cylon",
+      "walkingMinutes": 5,
+      "distanceMeters": null,
+      "source": "uss_show_walktime(2).csv",
+      "straightLineDistanceMeters": 333.31,
+      "estimatedTimeMinutes": 5.2274,
+      "dataType": "estimated"
+    },
+    {
+      "fromNodeId": "waterworld",
+      "toNodeId": "accelerator",
+      "walkingMinutes": 5,
+      "distanceMeters": null,
+      "source": "uss_show_walktime(2).csv",
+      "straightLineDistanceMeters": 350.15,
+      "estimatedTimeMinutes": 5.4956,
+      "dataType": "estimated"
+    },
+    {
+      "fromNodeId": "waterworld",
+      "toNodeId": "transformers",
+      "walkingMinutes": 7,
+      "distanceMeters": null,
+      "source": "uss_show_walktime(2).csv",
+      "straightLineDistanceMeters": 413.95,
+      "estimatedTimeMinutes": 6.5118,
+      "dataType": "estimated"
+    },
+    {
+      "fromNodeId": "waterworld",
+      "toNodeId": "canopy_flyer",
+      "walkingMinutes": 1,
+      "distanceMeters": null,
+      "source": "uss_show_walktime(2).csv",
+      "straightLineDistanceMeters": 73.71,
+      "estimatedTimeMinutes": 1.0929,
+      "dataType": "estimated"
+    },
+    {
+      "fromNodeId": "waterworld",
+      "toNodeId": "dino_soarin",
+      "walkingMinutes": 1,
+      "distanceMeters": null,
+      "source": "uss_show_walktime(2).csv",
+      "straightLineDistanceMeters": 61.58,
+      "estimatedTimeMinutes": 0.8996,
+      "dataType": "estimated"
+    },
+    {
+      "fromNodeId": "waterworld",
+      "toNodeId": "jurassic_park_rapids",
+      "walkingMinutes": 2,
+      "distanceMeters": null,
+      "source": "uss_show_walktime(2).csv",
+      "straightLineDistanceMeters": 113.57,
+      "estimatedTimeMinutes": 1.7276,
+      "dataType": "estimated"
+    },
+    {
+      "fromNodeId": "waterworld",
+      "toNodeId": "shrek_4d",
+      "walkingMinutes": 3,
+      "distanceMeters": null,
+      "source": "uss_show_walktime(2).csv",
+      "straightLineDistanceMeters": 210.25,
+      "estimatedTimeMinutes": 3.2675,
+      "dataType": "estimated"
+    },
+    {
+      "fromNodeId": "waterworld",
+      "toNodeId": "enchanted_airways",
+      "walkingMinutes": 4,
+      "distanceMeters": null,
+      "source": "uss_show_walktime(2).csv",
+      "straightLineDistanceMeters": 225.12,
+      "estimatedTimeMinutes": 3.5043,
+      "dataType": "estimated"
+    },
+    {
+      "fromNodeId": "waterworld",
+      "toNodeId": "puss_in_boots",
+      "walkingMinutes": 2,
+      "distanceMeters": null,
+      "source": "uss_show_walktime(2).csv",
+      "straightLineDistanceMeters": 146.0,
+      "estimatedTimeMinutes": 2.2442,
+      "dataType": "estimated"
+    },
+    {
+      "fromNodeId": "waterworld",
+      "toNodeId": "magic_potion_spin",
+      "walkingMinutes": 3,
+      "distanceMeters": null,
+      "source": "uss_show_walktime(2).csv",
+      "straightLineDistanceMeters": 188.58,
+      "estimatedTimeMinutes": 2.9223,
+      "dataType": "estimated"
+    },
+    {
+      "fromNodeId": "waterworld",
+      "toNodeId": "treasure_hunters",
+      "walkingMinutes": 3,
+      "distanceMeters": null,
+      "source": "uss_show_walktime(2).csv",
+      "straightLineDistanceMeters": 173.69,
+      "estimatedTimeMinutes": 2.6852,
+      "dataType": "estimated"
+    },
+    {
+      "fromNodeId": "waterworld",
+      "toNodeId": "lights_camera_action",
+      "walkingMinutes": 6,
+      "distanceMeters": null,
+      "source": "uss_show_walktime(2).csv",
+      "straightLineDistanceMeters": 394.89,
+      "estimatedTimeMinutes": 6.2082,
+      "dataType": "estimated"
+    },
+    {
+      "fromNodeId": "waterworld",
+      "toNodeId": "trolls",
+      "walkingMinutes": 6,
+      "distanceMeters": null,
+      "source": "uss_show_walktime(2).csv",
+      "straightLineDistanceMeters": 397.78,
+      "estimatedTimeMinutes": 6.2543,
+      "dataType": "estimated"
+    },
+    {
+      "fromNodeId": "waterworld",
+      "toNodeId": "donkey_live",
+      "walkingMinutes": 3,
+      "distanceMeters": null,
+      "source": "uss_show_walktime(2).csv",
+      "straightLineDistanceMeters": 166.58,
+      "estimatedTimeMinutes": 2.572,
+      "dataType": "estimated"
+    },
+    {
+      "fromNodeId": "trolls",
+      "toNodeId": "revenge_of_the_mummy",
+      "walkingMinutes": 4,
+      "distanceMeters": null,
+      "source": "uss_show_walktime(2).csv",
+      "straightLineDistanceMeters": 234.73,
+      "estimatedTimeMinutes": 3.6573,
+      "dataType": "estimated"
+    },
+    {
+      "fromNodeId": "trolls",
+      "toNodeId": "battlestar_human",
+      "walkingMinutes": 3,
+      "distanceMeters": null,
+      "source": "uss_show_walktime(2).csv",
+      "straightLineDistanceMeters": 206.04,
+      "estimatedTimeMinutes": 3.2004,
+      "dataType": "estimated"
+    },
+    {
+      "fromNodeId": "trolls",
+      "toNodeId": "battlestar_cylon",
+      "walkingMinutes": 3,
+      "distanceMeters": null,
+      "source": "uss_show_walktime(2).csv",
+      "straightLineDistanceMeters": 181.13,
+      "estimatedTimeMinutes": 2.8037,
+      "dataType": "estimated"
+    },
+    {
+      "fromNodeId": "trolls",
+      "toNodeId": "accelerator",
+      "walkingMinutes": 3,
+      "distanceMeters": null,
+      "source": "uss_show_walktime(2).csv",
+      "straightLineDistanceMeters": 173.21,
+      "estimatedTimeMinutes": 2.6776,
+      "dataType": "estimated"
+    },
+    {
+      "fromNodeId": "trolls",
+      "toNodeId": "transformers",
+      "walkingMinutes": 2,
+      "distanceMeters": null,
+      "source": "uss_show_walktime(2).csv",
+      "straightLineDistanceMeters": 150.95,
+      "estimatedTimeMinutes": 2.323,
+      "dataType": "estimated"
+    },
+    {
+      "fromNodeId": "trolls",
+      "toNodeId": "canopy_flyer",
+      "walkingMinutes": 5,
+      "distanceMeters": null,
+      "source": "uss_show_walktime(2).csv",
+      "straightLineDistanceMeters": 325.58,
+      "estimatedTimeMinutes": 5.1043,
+      "dataType": "estimated"
+    },
+    {
+      "fromNodeId": "trolls",
+      "toNodeId": "dino_soarin",
+      "walkingMinutes": 5,
+      "distanceMeters": null,
+      "source": "uss_show_walktime(2).csv",
+      "straightLineDistanceMeters": 338.41,
+      "estimatedTimeMinutes": 5.3087,
+      "dataType": "estimated"
+    },
+    {
+      "fromNodeId": "trolls",
+      "toNodeId": "jurassic_park_rapids",
+      "walkingMinutes": 5,
+      "distanceMeters": null,
+      "source": "uss_show_walktime(2).csv",
+      "straightLineDistanceMeters": 320.34,
+      "estimatedTimeMinutes": 5.0208,
+      "dataType": "estimated"
+    },
+    {
+      "fromNodeId": "trolls",
+      "toNodeId": "shrek_4d",
+      "walkingMinutes": 3,
+      "distanceMeters": null,
+      "source": "uss_show_walktime(2).csv",
+      "straightLineDistanceMeters": 222.74,
+      "estimatedTimeMinutes": 3.4665,
+      "dataType": "estimated"
+    },
+    {
+      "fromNodeId": "trolls",
+      "toNodeId": "enchanted_airways",
+      "walkingMinutes": 3,
+      "distanceMeters": null,
+      "source": "uss_show_walktime(2).csv",
+      "straightLineDistanceMeters": 189.16,
+      "estimatedTimeMinutes": 2.9316,
+      "dataType": "estimated"
+    },
+    {
+      "fromNodeId": "trolls",
+      "toNodeId": "puss_in_boots",
+      "walkingMinutes": 5,
+      "distanceMeters": null,
+      "source": "uss_show_walktime(2).csv",
+      "straightLineDistanceMeters": 294.86,
+      "estimatedTimeMinutes": 4.615,
+      "dataType": "estimated"
+    },
+    {
+      "fromNodeId": "trolls",
+      "toNodeId": "magic_potion_spin",
+      "walkingMinutes": 4,
+      "distanceMeters": null,
+      "source": "uss_show_walktime(2).csv",
+      "straightLineDistanceMeters": 238.77,
+      "estimatedTimeMinutes": 3.7218,
+      "dataType": "estimated"
+    },
+    {
+      "fromNodeId": "trolls",
+      "toNodeId": "treasure_hunters",
+      "walkingMinutes": 4,
+      "distanceMeters": null,
+      "source": "uss_show_walktime(2).csv",
+      "straightLineDistanceMeters": 245.17,
+      "estimatedTimeMinutes": 3.8236,
+      "dataType": "estimated"
+    },
+    {
+      "fromNodeId": "trolls",
+      "toNodeId": "lights_camera_action",
+      "walkingMinutes": 1,
+      "distanceMeters": null,
+      "source": "uss_show_walktime(2).csv",
+      "straightLineDistanceMeters": 80.89,
+      "estimatedTimeMinutes": 1.2072,
+      "dataType": "estimated"
+    },
+    {
+      "fromNodeId": "trolls",
+      "toNodeId": "waterworld",
+      "walkingMinutes": 6,
+      "distanceMeters": null,
+      "source": "uss_show_walktime(2).csv",
+      "straightLineDistanceMeters": 397.78,
+      "estimatedTimeMinutes": 6.2543,
+      "dataType": "estimated"
+    },
+    {
+      "fromNodeId": "trolls",
+      "toNodeId": "donkey_live",
+      "walkingMinutes": 4,
+      "distanceMeters": null,
+      "source": "uss_show_walktime(2).csv",
+      "straightLineDistanceMeters": 262.28,
+      "estimatedTimeMinutes": 4.0961,
+      "dataType": "estimated"
+    },
+    {
+      "fromNodeId": "donkey_live",
+      "toNodeId": "revenge_of_the_mummy",
+      "walkingMinutes": 3,
+      "distanceMeters": null,
+      "source": "uss_show_walktime(2).csv",
+      "straightLineDistanceMeters": 185.68,
+      "estimatedTimeMinutes": 2.8763,
+      "dataType": "estimated"
+    },
+    {
+      "fromNodeId": "donkey_live",
+      "toNodeId": "battlestar_human",
+      "walkingMinutes": 4,
+      "distanceMeters": null,
+      "source": "uss_show_walktime(2).csv",
+      "straightLineDistanceMeters": 258.74,
+      "estimatedTimeMinutes": 4.0397,
+      "dataType": "estimated"
+    },
+    {
+      "fromNodeId": "donkey_live",
+      "toNodeId": "battlestar_cylon",
+      "walkingMinutes": 4,
+      "distanceMeters": null,
+      "source": "uss_show_walktime(2).csv",
+      "straightLineDistanceMeters": 273.32,
+      "estimatedTimeMinutes": 4.2719,
+      "dataType": "estimated"
+    },
+    {
+      "fromNodeId": "donkey_live",
+      "toNodeId": "accelerator",
+      "walkingMinutes": 4,
+      "distanceMeters": null,
+      "source": "uss_show_walktime(2).csv",
+      "straightLineDistanceMeters": 284.88,
+      "estimatedTimeMinutes": 4.4562,
+      "dataType": "estimated"
+    },
+    {
+      "fromNodeId": "donkey_live",
+      "toNodeId": "transformers",
+      "walkingMinutes": 5,
+      "distanceMeters": null,
+      "source": "uss_show_walktime(2).csv",
+      "straightLineDistanceMeters": 330.0,
+      "estimatedTimeMinutes": 5.1747,
+      "dataType": "estimated"
+    },
+    {
+      "fromNodeId": "donkey_live",
+      "toNodeId": "canopy_flyer",
+      "walkingMinutes": 1,
+      "distanceMeters": null,
+      "source": "uss_show_walktime(2).csv",
+      "straightLineDistanceMeters": 98.71,
+      "estimatedTimeMinutes": 1.4909,
+      "dataType": "estimated"
+    },
+    {
+      "fromNodeId": "donkey_live",
+      "toNodeId": "dino_soarin",
+      "walkingMinutes": 2,
+      "distanceMeters": null,
+      "source": "uss_show_walktime(2).csv",
+      "straightLineDistanceMeters": 127.64,
+      "estimatedTimeMinutes": 1.9518,
+      "dataType": "estimated"
+    },
+    {
+      "fromNodeId": "donkey_live",
+      "toNodeId": "jurassic_park_rapids",
+      "walkingMinutes": 3,
+      "distanceMeters": null,
+      "source": "uss_show_walktime(2).csv",
+      "straightLineDistanceMeters": 163.68,
+      "estimatedTimeMinutes": 2.5258,
+      "dataType": "estimated"
+    },
+    {
+      "fromNodeId": "donkey_live",
+      "toNodeId": "shrek_4d",
+      "walkingMinutes": 1,
+      "distanceMeters": null,
+      "source": "uss_show_walktime(2).csv",
+      "straightLineDistanceMeters": 45.44,
+      "estimatedTimeMinutes": 0.6426,
+      "dataType": "estimated"
+    },
+    {
+      "fromNodeId": "donkey_live",
+      "toNodeId": "enchanted_airways",
+      "walkingMinutes": 1,
+      "distanceMeters": null,
+      "source": "uss_show_walktime(2).csv",
+      "straightLineDistanceMeters": 73.14,
+      "estimatedTimeMinutes": 1.0838,
+      "dataType": "estimated"
+    },
+    {
+      "fromNodeId": "donkey_live",
+      "toNodeId": "puss_in_boots",
+      "walkingMinutes": 1,
+      "distanceMeters": null,
+      "source": "uss_show_walktime(2).csv",
+      "straightLineDistanceMeters": 32.58,
+      "estimatedTimeMinutes": 0.4378,
+      "dataType": "estimated"
+    },
+    {
+      "fromNodeId": "donkey_live",
+      "toNodeId": "magic_potion_spin",
+      "walkingMinutes": 1,
+      "distanceMeters": null,
+      "source": "uss_show_walktime(2).csv",
+      "straightLineDistanceMeters": 24.62,
+      "estimatedTimeMinutes": 0.3111,
+      "dataType": "estimated"
+    },
+    {
+      "fromNodeId": "donkey_live",
+      "toNodeId": "treasure_hunters",
+      "walkingMinutes": 2,
+      "distanceMeters": null,
+      "source": "uss_show_walktime(2).csv",
+      "straightLineDistanceMeters": 142.99,
+      "estimatedTimeMinutes": 2.1963,
+      "dataType": "estimated"
+    },
+    {
+      "fromNodeId": "donkey_live",
+      "toNodeId": "lights_camera_action",
+      "walkingMinutes": 4,
+      "distanceMeters": null,
+      "source": "uss_show_walktime(2).csv",
+      "straightLineDistanceMeters": 286.76,
+      "estimatedTimeMinutes": 4.4861,
+      "dataType": "estimated"
+    },
+    {
+      "fromNodeId": "donkey_live",
+      "toNodeId": "waterworld",
+      "walkingMinutes": 3,
+      "distanceMeters": null,
+      "source": "uss_show_walktime(2).csv",
+      "straightLineDistanceMeters": 166.58,
+      "estimatedTimeMinutes": 2.572,
+      "dataType": "estimated"
+    },
+    {
+      "fromNodeId": "donkey_live",
+      "toNodeId": "trolls",
+      "walkingMinutes": 4,
+      "distanceMeters": null,
+      "source": "uss_show_walktime(2).csv",
+      "straightLineDistanceMeters": 262.28,
+      "estimatedTimeMinutes": 4.0961,
+      "dataType": "estimated"
+    }
+  ],
+  "ipCategories": [
+    {
+      "ipId": "mummy",
+      "nameEn": "The Mummy / Ancient Egypt",
+      "nameZh": "木乃伊与古埃及"
+    },
+    {
+      "ipId": "battlestar_galactica",
+      "nameEn": "Battlestar Galactica",
+      "nameZh": "太空堡垒"
+    },
+    {
+      "ipId": "sci_fi",
+      "nameEn": "Sci-Fi",
+      "nameZh": "科幻"
+    },
+    {
+      "ipId": "transformers",
+      "nameEn": "TRANSFORMERS",
+      "nameZh": "变形金刚"
+    },
+    {
+      "ipId": "jurassic_park",
+      "nameEn": "Jurassic Park",
+      "nameZh": "侏罗纪公园"
+    },
+    {
+      "ipId": "shrek",
+      "nameEn": "Shrek",
+      "nameZh": "史瑞克"
+    },
+    {
+      "ipId": "puss_in_boots",
+      "nameEn": "Puss in Boots",
+      "nameZh": "穿靴子的猫"
+    },
+    {
+      "ipId": "film",
+      "nameEn": "Film",
+      "nameZh": "电影"
+    },
+    {
+      "ipId": "waterworld",
+      "nameEn": "WaterWorld",
+      "nameZh": "水世界"
+    },
+    {
+      "ipId": "trolls",
+      "nameEn": "Trolls",
+      "nameZh": "魔发精灵"
+    }
+  ],
+  "zones": [
+    {
+      "zoneId": "sci_fi_city",
+      "nameEn": "Sci-Fi City",
+      "nameZh": "科幻城市"
+    },
+    {
+      "zoneId": "ancient_egypt",
+      "nameEn": "Ancient Egypt",
+      "nameZh": "古埃及"
+    },
+    {
+      "zoneId": "lost_world",
+      "nameEn": "The Lost World",
+      "nameZh": "失落世界"
+    },
+    {
+      "zoneId": "far_far_away",
+      "nameEn": "Far Far Away",
+      "nameZh": "遥远王国"
+    },
+    {
+      "zoneId": "new_york",
+      "nameEn": "New York",
+      "nameZh": "纽约"
+    },
+    {
+      "zoneId": "hollywood",
+      "nameEn": "Hollywood",
+      "nameZh": "好莱坞"
+    }
+  ],
+  "notes": [
+    "Point-to-point route estimates, not physical road edges.",
+    "Use original walking matrix, not legacy undirected Dijkstra.",
+    "No reverse entrance records or verified entrance coordinates.",
+    "Two original theatre attractions are ordinary visitable nodes; three new SHOW nodes have fixed sessions.",
+    "Show walking times come from the user-supplied CSV and are estimates.",
+    "Show sessions are planned times from a 2026 snapshot, not 2023–2024 observations; snapshot CLOSED does not establish all-day closure.",
+    "Actual show attendance is unknown; Donkey LIVE capacity is deliberately unrestricted.",
+    "Ride durations are source estimates; check additional-time overlap with queue time."
+  ]
+}

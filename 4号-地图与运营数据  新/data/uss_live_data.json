@@ -1,0 +1,884 @@
+{
+  "id": "f95d7f76-2024-4510-b799-26e122d0e448",
+  "name": "Universal Studios Singapore",
+  "entityType": "PARK",
+  "timezone": "Asia/Singapore",
+  "liveData": [
+    {
+      "id": "03fa4f1d-6e4e-4117-91da-9a1e1c43c28b",
+      "name": "Shrek 4-D Adventure",
+      "entityType": "ATTRACTION",
+      "parkId": "f95d7f76-2024-4510-b799-26e122d0e448",
+      "externalId": "25",
+      "status": "CLOSED",
+      "lastUpdated": "2026-11-24T12:03:03.632Z"
+    },
+    {
+      "id": "0c2c5c9d-53bc-4176-be2c-c6e5dca7c326",
+      "name": "Puss in Boots and Kitty Softpaws",
+      "entityType": "SHOW",
+      "parkId": "f95d7f76-2024-4510-b799-26e122d0e448",
+      "externalId": "343",
+      "status": "CLOSED",
+      "showtimes": [
+        {
+          "type": "Performance Time",
+          "endTime": "2026-11-24T18:40:00+08:00",
+          "startTime": "2026-11-24T18:40:00+08:00"
+        }
+      ],
+      "lastUpdated": "2026-11-24T12:00:01.267Z"
+    },
+    {
+      "id": "0d159795-6101-425d-a6bd-9e2b909f599b",
+      "name": "Sesame Street",
+      "entityType": "SHOW",
+      "parkId": "f95d7f76-2024-4510-b799-26e122d0e448",
+      "externalId": "1458",
+      "status": "CLOSED",
+      "showtimes": [
+        {
+          "type": "Performance Time",
+          "endTime": "2026-11-24T11:00:00+08:00",
+          "startTime": "2026-11-24T11:00:00+08:00"
+        },
+        {
+          "type": "Performance Time",
+          "endTime": "2026-11-24T13:30:00+08:00",
+          "startTime": "2026-11-24T13:30:00+08:00"
+        },
+        {
+          "type": "Performance Time",
+          "endTime": "2026-11-24T19:00:00+08:00",
+          "startTime": "2026-11-24T19:00:00+08:00"
+        }
+      ],
+      "lastUpdated": "2026-11-24T12:00:00.763Z"
+    },
+    {
+      "id": "13eb38c8-ff64-4548-b277-50aba0f9bdea",
+      "name": "Buggie Boogie",
+      "entityType": "ATTRACTION",
+      "parkId": "f95d7f76-2024-4510-b799-26e122d0e448",
+      "externalId": "1502",
+      "status": "CLOSED",
+      "lastUpdated": "2026-11-24T12:03:03.221Z"
+    },
+    {
+      "id": "2014ed10-907c-426c-9a69-71b28420fb96",
+      "name": "Canopy Flyer™",
+      "entityType": "ATTRACTION",
+      "parkId": "f95d7f76-2024-4510-b799-26e122d0e448",
+      "externalId": "37",
+      "status": "CLOSED",
+      "lastUpdated": "2026-11-24T12:03:03.786Z"
+    },
+    {
+      "id": "21921461-3184-496e-9987-2efb8bce4464",
+      "name": "Enchanted Airways",
+      "entityType": "ATTRACTION",
+      "parkId": "f95d7f76-2024-4510-b799-26e122d0e448",
+      "externalId": "42",
+      "status": "CLOSED",
+      "lastUpdated": "2026-11-24T12:03:03.427Z"
+    },
+    {
+      "id": "2e8372cb-8c1a-417b-87a1-6ade55fec7ab",
+      "name": "Lights, Camera, Action!™ Hosted by Steven Spielberg",
+      "entityType": "ATTRACTION",
+      "parkId": "f95d7f76-2024-4510-b799-26e122d0e448",
+      "externalId": "28",
+      "status": "CLOSED",
+      "lastUpdated": "2026-11-24T12:03:03.100Z"
+    },
+    {
+      "id": "34ead472-e9a0-4a2d-9775-b0cf68693d4a",
+      "name": "How To Train Your Dragon",
+      "entityType": "SHOW",
+      "parkId": "f95d7f76-2024-4510-b799-26e122d0e448",
+      "externalId": "1532",
+      "status": "CLOSED",
+      "showtimes": [
+        {
+          "type": "Performance Time",
+          "endTime": "2026-11-24T11:05:00+08:00",
+          "startTime": "2026-11-24T11:05:00+08:00"
+        },
+        {
+          "type": "Performance Time",
+          "endTime": "2026-11-24T13:05:00+08:00",
+          "startTime": "2026-11-24T13:05:00+08:00"
+        },
+        {
+          "type": "Performance Time",
+          "endTime": "2026-11-24T14:45:00+08:00",
+          "startTime": "2026-11-24T14:45:00+08:00"
+        },
+        {
+          "type": "Performance Time",
+          "endTime": "2026-11-24T16:35:00+08:00",
+          "startTime": "2026-11-24T16:35:00+08:00"
+        },
+        {
+          "type": "Performance Time",
+          "endTime": "2026-11-24T18:25:00+08:00",
+          "startTime": "2026-11-24T18:25:00+08:00"
+        }
+      ],
+      "lastUpdated": "2026-11-24T12:00:01.309Z"
+    },
+    {
+      "id": "3679966d-3348-4bd3-a745-8126ed7771f3",
+      "name": "Illumination's Minions",
+      "entityType": "SHOW",
+      "parkId": "f95d7f76-2024-4510-b799-26e122d0e448",
+      "externalId": "341",
+      "status": "CLOSED",
+      "showtimes": [
+        {
+          "type": "Performance Time",
+          "endTime": "2026-11-24T16:00:00+08:00",
+          "startTime": "2026-11-24T16:00:00+08:00"
+        },
+        {
+          "type": "Performance Time",
+          "endTime": "2026-11-24T18:00:00+08:00",
+          "startTime": "2026-11-24T18:00:00+08:00"
+        },
+        {
+          "type": "Performance Time",
+          "endTime": "2026-11-24T19:30:00+08:00",
+          "startTime": "2026-11-24T19:30:00+08:00"
+        }
+      ],
+      "lastUpdated": "2026-11-24T12:00:00.890Z"
+    },
+    {
+      "id": "392eb505-ec76-4718-8de3-2603b2392d45",
+      "name": "Dino-Soarin™",
+      "entityType": "ATTRACTION",
+      "parkId": "f95d7f76-2024-4510-b799-26e122d0e448",
+      "externalId": "38",
+      "status": "CLOSED",
+      "lastUpdated": "2026-11-24T12:03:03.729Z"
+    },
+    {
+      "id": "39d7d964-4ff7-4803-ba95-83a48c49a4b4",
+      "name": "Accelerator™",
+      "entityType": "ATTRACTION",
+      "parkId": "f95d7f76-2024-4510-b799-26e122d0e448",
+      "externalId": "33",
+      "status": "CLOSED",
+      "lastUpdated": "2026-11-24T12:03:03.109Z"
+    },
+    {
+      "id": "3beb3629-aa85-44d4-93f1-139e736e57f4",
+      "name": "Sesame Street Spaghetti Space Chase",
+      "entityType": "ATTRACTION",
+      "parkId": "f95d7f76-2024-4510-b799-26e122d0e448",
+      "externalId": "30",
+      "status": "CLOSED",
+      "lastUpdated": "2026-11-24T12:03:03.080Z"
+    },
+    {
+      "id": "45ecc1ad-03c8-45ab-b5ea-409e9ce7722d",
+      "name": "Po & Master Tigress",
+      "entityType": "SHOW",
+      "parkId": "f95d7f76-2024-4510-b799-26e122d0e448",
+      "externalId": "425",
+      "status": "CLOSED",
+      "showtimes": [
+        {
+          "type": "Performance Time",
+          "endTime": "2026-11-24T11:25:00+08:00",
+          "startTime": "2026-11-24T11:25:00+08:00"
+        },
+        {
+          "type": "Performance Time",
+          "endTime": "2026-11-24T13:00:00+08:00",
+          "startTime": "2026-11-24T13:00:00+08:00"
+        },
+        {
+          "type": "Performance Time",
+          "endTime": "2026-11-24T15:00:00+08:00",
+          "startTime": "2026-11-24T15:00:00+08:00"
+        },
+        {
+          "type": "Performance Time",
+          "endTime": "2026-11-24T17:00:00+08:00",
+          "startTime": "2026-11-24T17:00:00+08:00"
+        },
+        {
+          "type": "Performance Time",
+          "endTime": "2026-11-24T18:55:00+08:00",
+          "startTime": "2026-11-24T18:55:00+08:00"
+        }
+      ],
+      "lastUpdated": "2026-11-24T12:00:00.794Z"
+    },
+    {
+      "id": "5802d768-9d8e-405d-a6dd-e22dc5450425",
+      "name": "Gru's Girls",
+      "entityType": "SHOW",
+      "parkId": "f95d7f76-2024-4510-b799-26e122d0e448",
+      "externalId": "1459",
+      "status": "CLOSED",
+      "showtimes": [
+        {
+          "type": "Performance Time",
+          "endTime": "2026-11-24T11:00:00+08:00",
+          "startTime": "2026-11-24T11:00:00+08:00"
+        },
+        {
+          "type": "Performance Time",
+          "endTime": "2026-11-24T12:30:00+08:00",
+          "startTime": "2026-11-24T12:30:00+08:00"
+        },
+        {
+          "type": "Performance Time",
+          "endTime": "2026-11-24T16:30:00+08:00",
+          "startTime": "2026-11-24T16:30:00+08:00"
+        },
+        {
+          "type": "Performance Time",
+          "endTime": "2026-11-24T18:30:00+08:00",
+          "startTime": "2026-11-24T18:30:00+08:00"
+        }
+      ],
+      "lastUpdated": "2026-11-24T12:00:00.971Z"
+    },
+    {
+      "id": "5b7c1c7a-ec7d-46a4-93c2-aeb56af2684e",
+      "name": "Fortune Favours The Furry",
+      "entityType": "SHOW",
+      "parkId": "f95d7f76-2024-4510-b799-26e122d0e448",
+      "externalId": "1431",
+      "status": "CLOSED",
+      "showtimes": [
+        {
+          "type": "Performance Time",
+          "endTime": "2026-11-24T11:40:00+08:00",
+          "startTime": "2026-11-24T11:40:00+08:00"
+        },
+        {
+          "type": "Performance Time",
+          "endTime": "2026-11-24T13:30:00+08:00",
+          "startTime": "2026-11-24T13:30:00+08:00"
+        },
+        {
+          "type": "Performance Time",
+          "endTime": "2026-11-24T15:10:00+08:00",
+          "startTime": "2026-11-24T15:10:00+08:00"
+        },
+        {
+          "type": "Performance Time",
+          "endTime": "2026-11-24T16:55:00+08:00",
+          "startTime": "2026-11-24T16:55:00+08:00"
+        }
+      ],
+      "lastUpdated": "2026-11-24T12:03:04.081Z"
+    },
+    {
+      "id": "5ff52c24-fc33-4d53-8cdd-7bae2759fe10",
+      "name": "Shrek and Princess Fiona",
+      "entityType": "SHOW",
+      "parkId": "f95d7f76-2024-4510-b799-26e122d0e448",
+      "externalId": "1491",
+      "status": "CLOSED",
+      "showtimes": [
+        {
+          "type": "Performance Time",
+          "endTime": "2026-11-24T10:25:00+08:00",
+          "startTime": "2026-11-24T10:25:00+08:00"
+        },
+        {
+          "type": "Performance Time",
+          "endTime": "2026-11-24T12:05:00+08:00",
+          "startTime": "2026-11-24T12:05:00+08:00"
+        },
+        {
+          "type": "Performance Time",
+          "endTime": "2026-11-24T13:55:00+08:00",
+          "startTime": "2026-11-24T13:55:00+08:00"
+        },
+        {
+          "type": "Performance Time",
+          "endTime": "2026-11-24T15:35:00+08:00",
+          "startTime": "2026-11-24T15:35:00+08:00"
+        },
+        {
+          "type": "Performance Time",
+          "endTime": "2026-11-24T17:25:00+08:00",
+          "startTime": "2026-11-24T17:25:00+08:00"
+        }
+      ],
+      "lastUpdated": "2026-11-24T12:00:00.947Z"
+    },
+    {
+      "id": "64e694d0-521a-4ac9-9c00-6687b630f1fd",
+      "name": "TRANSFORMERS The Ride: The Ultimate 3D Battle",
+      "entityType": "ATTRACTION",
+      "parkId": "f95d7f76-2024-4510-b799-26e122d0e448",
+      "externalId": "61",
+      "status": "CLOSED",
+      "lastUpdated": "2026-11-24T12:03:03.005Z"
+    },
+    {
+      "id": "723c05c0-acbd-4349-b155-445721bc9611",
+      "name": "Revenge of the Mummy™",
+      "entityType": "ATTRACTION",
+      "parkId": "f95d7f76-2024-4510-b799-26e122d0e448",
+      "externalId": "34",
+      "status": "CLOSED",
+      "lastUpdated": "2026-11-24T12:03:03.369Z"
+    },
+    {
+      "id": "734901a5-3319-4279-8259-fa85a69294e1",
+      "name": "Happily Ever After",
+      "entityType": "SHOW",
+      "parkId": "f95d7f76-2024-4510-b799-26e122d0e448",
+      "externalId": "424",
+      "status": "CLOSED",
+      "showtimes": [
+        {
+          "type": "Performance Time",
+          "endTime": "2026-11-24T10:50:00+08:00",
+          "startTime": "2026-11-24T10:50:00+08:00"
+        },
+        {
+          "type": "Performance Time",
+          "endTime": "2026-11-24T12:30:00+08:00",
+          "startTime": "2026-11-24T12:30:00+08:00"
+        },
+        {
+          "type": "Performance Time",
+          "endTime": "2026-11-24T14:20:00+08:00",
+          "startTime": "2026-11-24T14:20:00+08:00"
+        },
+        {
+          "type": "Performance Time",
+          "endTime": "2026-11-24T16:10:00+08:00",
+          "startTime": "2026-11-24T16:10:00+08:00"
+        },
+        {
+          "type": "Performance Time",
+          "endTime": "2026-11-24T17:50:00+08:00",
+          "startTime": "2026-11-24T17:50:00+08:00"
+        }
+      ],
+      "lastUpdated": "2026-11-24T12:00:01.223Z"
+    },
+    {
+      "id": "74626398-1bc1-46c0-ab7f-cbfd3addc89f",
+      "name": "Trolls Hug Time Jubilee!",
+      "entityType": "SHOW",
+      "parkId": "f95d7f76-2024-4510-b799-26e122d0e448",
+      "externalId": "394",
+      "status": "CLOSED",
+      "showtimes": [
+        {
+          "type": "Performance Time",
+          "endTime": "2026-11-24T13:00:00+08:00",
+          "startTime": "2026-11-24T13:00:00+08:00"
+        },
+        {
+          "type": "Performance Time",
+          "endTime": "2026-11-24T15:30:00+08:00",
+          "startTime": "2026-11-24T15:30:00+08:00"
+        },
+        {
+          "type": "Performance Time",
+          "endTime": "2026-11-24T19:00:00+08:00",
+          "startTime": "2026-11-24T19:00:00+08:00"
+        }
+      ],
+      "lastUpdated": "2026-11-24T12:03:03.932Z"
+    },
+    {
+      "id": "7b8c7a5b-a4fa-4c74-ac85-6ba72fd653bb",
+      "name": "Battlestar Galactica: HUMAN™",
+      "entityType": "ATTRACTION",
+      "parkId": "f95d7f76-2024-4510-b799-26e122d0e448",
+      "externalId": "31",
+      "status": "CLOSED",
+      "lastUpdated": "2026-11-24T12:03:03.151Z"
+    },
+    {
+      "id": "7d34404a-608e-42f2-a83d-3282ce2659d0",
+      "name": "Minion Dance Party",
+      "entityType": "SHOW",
+      "parkId": "f95d7f76-2024-4510-b799-26e122d0e448",
+      "externalId": "1508",
+      "status": "CLOSED",
+      "showtimes": [
+        {
+          "type": "Performance Time",
+          "endTime": "2026-11-24T10:30:00+08:00",
+          "startTime": "2026-11-24T10:30:00+08:00"
+        },
+        {
+          "type": "Performance Time",
+          "endTime": "2026-11-24T12:00:00+08:00",
+          "startTime": "2026-11-24T12:00:00+08:00"
+        },
+        {
+          "type": "Performance Time",
+          "endTime": "2026-11-24T14:00:00+08:00",
+          "startTime": "2026-11-24T14:00:00+08:00"
+        },
+        {
+          "type": "Performance Time",
+          "endTime": "2026-11-24T15:30:00+08:00",
+          "startTime": "2026-11-24T15:30:00+08:00"
+        },
+        {
+          "type": "Performance Time",
+          "endTime": "2026-11-24T17:30:00+08:00",
+          "startTime": "2026-11-24T17:30:00+08:00"
+        }
+      ],
+      "lastUpdated": "2026-11-24T12:00:00.935Z"
+    },
+    {
+      "id": "7e68487b-1e1c-4b90-be83-dc78ce8cfc6d",
+      "name": "Despicable Me Minion Mayhem",
+      "entityType": "ATTRACTION",
+      "parkId": "f95d7f76-2024-4510-b799-26e122d0e448",
+      "externalId": "1501",
+      "status": "CLOSED",
+      "lastUpdated": "2026-11-24T12:03:03.488Z"
+    },
+    {
+      "id": "812f9686-f4aa-4352-8520-e9084b61d97f",
+      "name": "Raptor Encounter: Generations",
+      "entityType": "SHOW",
+      "parkId": "f95d7f76-2024-4510-b799-26e122d0e448",
+      "externalId": "385",
+      "status": "CLOSED",
+      "showtimes": [
+        {
+          "type": "Performance Time",
+          "endTime": "2026-11-24T15:00:00+08:00",
+          "startTime": "2026-11-24T15:00:00+08:00"
+        },
+        {
+          "type": "Performance Time",
+          "endTime": "2026-11-24T17:00:00+08:00",
+          "startTime": "2026-11-24T17:00:00+08:00"
+        }
+      ],
+      "lastUpdated": "2026-11-24T12:00:01.036Z"
+    },
+    {
+      "id": "82d69910-ec8e-4de2-8798-8f2b0e9bd332",
+      "name": "Gru & Lucy",
+      "entityType": "SHOW",
+      "parkId": "f95d7f76-2024-4510-b799-26e122d0e448",
+      "externalId": "1509",
+      "status": "CLOSED",
+      "showtimes": [
+        {
+          "type": "Performance Time",
+          "endTime": "2026-11-24T11:30:00+08:00",
+          "startTime": "2026-11-24T11:30:00+08:00"
+        },
+        {
+          "type": "Performance Time",
+          "endTime": "2026-11-24T13:00:00+08:00",
+          "startTime": "2026-11-24T13:00:00+08:00"
+        },
+        {
+          "type": "Performance Time",
+          "endTime": "2026-11-24T17:00:00+08:00",
+          "startTime": "2026-11-24T17:00:00+08:00"
+        },
+        {
+          "type": "Performance Time",
+          "endTime": "2026-11-24T19:00:00+08:00",
+          "startTime": "2026-11-24T19:00:00+08:00"
+        }
+      ],
+      "lastUpdated": "2026-11-24T12:00:00.846Z"
+    },
+    {
+      "id": "980ecb1a-e0ee-475d-91a5-487c9a550927",
+      "name": "WaterWorld™",
+      "entityType": "SHOW",
+      "parkId": "f95d7f76-2024-4510-b799-26e122d0e448",
+      "externalId": "27",
+      "status": "CLOSED",
+      "showtimes": [
+        {
+          "type": "Performance Time",
+          "endTime": "2026-11-24T14:00:00+08:00",
+          "startTime": "2026-11-24T14:00:00+08:00"
+        },
+        {
+          "type": "Performance Time",
+          "endTime": "2026-11-24T16:00:00+08:00",
+          "startTime": "2026-11-24T16:00:00+08:00"
+        },
+        {
+          "type": "Performance Time",
+          "endTime": "2026-11-24T18:00:00+08:00",
+          "startTime": "2026-11-24T18:00:00+08:00"
+        }
+      ],
+      "lastUpdated": "2026-11-24T12:03:04.125Z"
+    },
+    {
+      "id": "9c0b561a-33b5-4730-93a2-b4b17f7324d1",
+      "name": "Dolores the Aquilops",
+      "entityType": "SHOW",
+      "parkId": "f95d7f76-2024-4510-b799-26e122d0e448",
+      "externalId": "1536",
+      "status": "CLOSED",
+      "showtimes": [
+        {
+          "type": "Performance Time",
+          "endTime": "2026-11-24T10:45:00+08:00",
+          "startTime": "2026-11-24T10:45:00+08:00"
+        },
+        {
+          "type": "Performance Time",
+          "endTime": "2026-11-24T13:00:00+08:00",
+          "startTime": "2026-11-24T13:00:00+08:00"
+        },
+        {
+          "type": "Performance Time",
+          "endTime": "2026-11-24T15:30:00+08:00",
+          "startTime": "2026-11-24T15:30:00+08:00"
+        },
+        {
+          "type": "Performance Time",
+          "endTime": "2026-11-24T17:30:00+08:00",
+          "startTime": "2026-11-24T17:30:00+08:00"
+        }
+      ],
+      "lastUpdated": "2026-11-24T12:00:00.995Z"
+    },
+    {
+      "id": "a78ce78c-e774-402b-9cba-d6bb3f16be1e",
+      "name": "Mel's Mixtape",
+      "entityType": "SHOW",
+      "parkId": "f95d7f76-2024-4510-b799-26e122d0e448",
+      "externalId": "386",
+      "status": "CLOSED",
+      "showtimes": [
+        {
+          "type": "Performance Time",
+          "endTime": "2026-11-24T10:30:00+08:00",
+          "startTime": "2026-11-24T10:30:00+08:00"
+        },
+        {
+          "type": "Performance Time",
+          "endTime": "2026-11-24T12:00:00+08:00",
+          "startTime": "2026-11-24T12:00:00+08:00"
+        },
+        {
+          "type": "Performance Time",
+          "endTime": "2026-11-24T14:05:00+08:00",
+          "startTime": "2026-11-24T14:05:00+08:00"
+        },
+        {
+          "type": "Performance Time",
+          "endTime": "2026-11-24T16:30:00+08:00",
+          "startTime": "2026-11-24T16:30:00+08:00"
+        }
+      ],
+      "lastUpdated": "2026-11-24T12:03:03.973Z"
+    },
+    {
+      "id": "a9ec697f-3224-452b-8402-f446228776a2",
+      "name": "Treasure Hunters™",
+      "entityType": "ATTRACTION",
+      "parkId": "f95d7f76-2024-4510-b799-26e122d0e448",
+      "externalId": "35",
+      "status": "DOWN",
+      "lastUpdated": "2026-10-11T13:25:24.749Z"
+    },
+    {
+      "id": "addb6c1d-b1f2-4f28-ae02-5e163559705c",
+      "name": "Silly Swirly",
+      "entityType": "ATTRACTION",
+      "parkId": "f95d7f76-2024-4510-b799-26e122d0e448",
+      "externalId": "1503",
+      "status": "CLOSED",
+      "lastUpdated": "2026-11-24T12:03:03.313Z"
+    },
+    {
+      "id": "afdbc8da-c4bd-42bf-9aa6-1180e4535c04",
+      "name": "Puss In Boots’ Giant Journey",
+      "entityType": "ATTRACTION",
+      "parkId": "f95d7f76-2024-4510-b799-26e122d0e448",
+      "externalId": "40",
+      "status": "CLOSED",
+      "lastUpdated": "2026-11-24T12:03:03.808Z"
+    },
+    {
+      "id": "bd69caf3-e8f3-4ef5-a4a9-abbd14c62669",
+      "name": "Egyptian Legends",
+      "entityType": "SHOW",
+      "parkId": "f95d7f76-2024-4510-b799-26e122d0e448",
+      "externalId": "22",
+      "status": "CLOSED",
+      "showtimes": [
+        {
+          "type": "Performance Time",
+          "endTime": "2026-11-24T10:45:00+08:00",
+          "startTime": "2026-11-24T10:45:00+08:00"
+        },
+        {
+          "type": "Performance Time",
+          "endTime": "2026-11-24T11:30:00+08:00",
+          "startTime": "2026-11-24T11:30:00+08:00"
+        },
+        {
+          "type": "Performance Time",
+          "endTime": "2026-11-24T12:45:00+08:00",
+          "startTime": "2026-11-24T12:45:00+08:00"
+        },
+        {
+          "type": "Performance Time",
+          "endTime": "2026-11-24T13:30:00+08:00",
+          "startTime": "2026-11-24T13:30:00+08:00"
+        },
+        {
+          "type": "Performance Time",
+          "endTime": "2026-11-24T14:30:00+08:00",
+          "startTime": "2026-11-24T14:30:00+08:00"
+        },
+        {
+          "type": "Performance Time",
+          "endTime": "2026-11-24T15:30:00+08:00",
+          "startTime": "2026-11-24T15:30:00+08:00"
+        },
+        {
+          "type": "Performance Time",
+          "endTime": "2026-11-24T16:30:00+08:00",
+          "startTime": "2026-11-24T16:30:00+08:00"
+        },
+        {
+          "type": "Performance Time",
+          "endTime": "2026-11-24T17:30:00+08:00",
+          "startTime": "2026-11-24T17:30:00+08:00"
+        },
+        {
+          "type": "Performance Time",
+          "endTime": "2026-11-24T18:15:00+08:00",
+          "startTime": "2026-11-24T18:15:00+08:00"
+        },
+        {
+          "type": "Performance Time",
+          "endTime": "2026-11-24T19:00:00+08:00",
+          "startTime": "2026-11-24T19:00:00+08:00"
+        }
+      ],
+      "lastUpdated": "2026-11-24T12:00:00.916Z"
+    },
+    {
+      "id": "c3a78eb9-0001-4075-9f24-c4684298deca",
+      "name": "Bumble Beats",
+      "entityType": "SHOW",
+      "parkId": "f95d7f76-2024-4510-b799-26e122d0e448",
+      "externalId": "1651",
+      "status": "CLOSED",
+      "showtimes": [
+        {
+          "type": "Performance Time",
+          "endTime": "2026-11-24T15:30:00+08:00",
+          "startTime": "2026-11-24T15:30:00+08:00"
+        },
+        {
+          "type": "Performance Time",
+          "endTime": "2026-11-24T17:30:00+08:00",
+          "startTime": "2026-11-24T17:30:00+08:00"
+        }
+      ],
+      "lastUpdated": "2026-11-24T12:03:03.860Z"
+    },
+    {
+      "id": "c6e64813-5e37-42dd-87f3-63e9119b3c55",
+      "name": "Raptor Encounter with Blue",
+      "entityType": "SHOW",
+      "parkId": "f95d7f76-2024-4510-b799-26e122d0e448",
+      "externalId": "21",
+      "status": "CLOSED",
+      "showtimes": [
+        {
+          "type": "Performance Time",
+          "endTime": "2026-11-24T12:30:00+08:00",
+          "startTime": "2026-11-24T12:30:00+08:00"
+        },
+        {
+          "type": "Performance Time",
+          "endTime": "2026-11-24T19:30:00+08:00",
+          "startTime": "2026-11-24T19:30:00+08:00"
+        }
+      ],
+      "lastUpdated": "2026-11-24T12:00:01.090Z"
+    },
+    {
+      "id": "ccab7e24-6848-4f71-9b2e-459bba5831a0",
+      "name": "Battlestar Galactica: CYLON™",
+      "entityType": "ATTRACTION",
+      "parkId": "f95d7f76-2024-4510-b799-26e122d0e448",
+      "externalId": "32",
+      "status": "CLOSED",
+      "lastUpdated": "2026-11-24T12:03:03.127Z"
+    },
+    {
+      "id": "d493adba-598f-42f9-8d7c-a36911cb6f08",
+      "name": "Baby Kilo’s Naptime Tango",
+      "entityType": "SHOW",
+      "parkId": "f95d7f76-2024-4510-b799-26e122d0e448",
+      "externalId": "384",
+      "status": "CLOSED",
+      "showtimes": [
+        {
+          "type": "Performance Time",
+          "endTime": "2026-11-24T11:30:00+08:00",
+          "startTime": "2026-11-24T11:30:00+08:00"
+        },
+        {
+          "type": "Performance Time",
+          "endTime": "2026-11-24T18:30:00+08:00",
+          "startTime": "2026-11-24T18:30:00+08:00"
+        }
+      ],
+      "lastUpdated": "2026-11-24T12:00:01.018Z"
+    },
+    {
+      "id": "d92efaf1-84b9-4d62-ada1-9b527ac569bb",
+      "name": "Hatched! Featuring Dr. Rodney",
+      "entityType": "SHOW",
+      "parkId": "f95d7f76-2024-4510-b799-26e122d0e448",
+      "externalId": "20",
+      "status": "CLOSED",
+      "showtimes": [
+        {
+          "type": "Performance Time",
+          "endTime": "2026-11-24T12:00:00+08:00",
+          "startTime": "2026-11-24T12:00:00+08:00"
+        },
+        {
+          "type": "Performance Time",
+          "endTime": "2026-11-24T19:00:00+08:00",
+          "startTime": "2026-11-24T19:00:00+08:00"
+        }
+      ],
+      "lastUpdated": "2026-11-24T12:00:01.158Z"
+    },
+    {
+      "id": "e18e5e44-bec1-41f7-93a1-de937d0fafd8",
+      "name": "Sanrio characters",
+      "entityType": "SHOW",
+      "parkId": "f95d7f76-2024-4510-b799-26e122d0e448",
+      "externalId": "1648",
+      "status": "CLOSED",
+      "showtimes": [
+        {
+          "type": "Performance Time",
+          "endTime": "2026-11-24T12:30:00+08:00",
+          "startTime": "2026-11-24T12:30:00+08:00"
+        },
+        {
+          "type": "Performance Time",
+          "endTime": "2026-11-24T14:00:00+08:00",
+          "startTime": "2026-11-24T14:00:00+08:00"
+        },
+        {
+          "type": "Performance Time",
+          "endTime": "2026-11-24T16:00:00+08:00",
+          "startTime": "2026-11-24T16:00:00+08:00"
+        },
+        {
+          "type": "Performance Time",
+          "endTime": "2026-11-24T18:00:00+08:00",
+          "startTime": "2026-11-24T18:00:00+08:00"
+        },
+        {
+          "type": "Performance Time",
+          "endTime": "2026-11-24T19:30:00+08:00",
+          "startTime": "2026-11-24T19:30:00+08:00"
+        }
+      ],
+      "lastUpdated": "2026-11-24T12:00:00.778Z"
+    },
+    {
+      "id": "e51a0f1a-3796-4b82-b650-904f5927a358",
+      "name": "Despicable Me Family Portrait",
+      "entityType": "SHOW",
+      "parkId": "f95d7f76-2024-4510-b799-26e122d0e448",
+      "externalId": "1510",
+      "status": "CLOSED",
+      "showtimes": [
+        {
+          "type": "Performance Time",
+          "endTime": "2026-11-24T14:30:00+08:00",
+          "startTime": "2026-11-24T14:30:00+08:00"
+        }
+      ],
+      "lastUpdated": "2026-11-24T12:00:00.815Z"
+    },
+    {
+      "id": "e5bd8752-b340-4b58-8da5-08b9554f04fa",
+      "name": "Donkey LIVE",
+      "entityType": "SHOW",
+      "parkId": "f95d7f76-2024-4510-b799-26e122d0e448",
+      "externalId": "26",
+      "status": "CLOSED",
+      "showtimes": [
+        {
+          "type": "Performance Time",
+          "endTime": "2026-11-24T11:00:00+08:00",
+          "startTime": "2026-11-24T11:00:00+08:00"
+        },
+        {
+          "type": "Performance Time",
+          "endTime": "2026-11-24T13:00:00+08:00",
+          "startTime": "2026-11-24T13:00:00+08:00"
+        },
+        {
+          "type": "Performance Time",
+          "endTime": "2026-11-24T14:00:00+08:00",
+          "startTime": "2026-11-24T14:00:00+08:00"
+        },
+        {
+          "type": "Performance Time",
+          "endTime": "2026-11-24T16:00:00+08:00",
+          "startTime": "2026-11-24T16:00:00+08:00"
+        },
+        {
+          "type": "Performance Time",
+          "endTime": "2026-11-24T17:00:00+08:00",
+          "startTime": "2026-11-24T17:00:00+08:00"
+        },
+        {
+          "type": "Performance Time",
+          "endTime": "2026-11-24T19:00:00+08:00",
+          "startTime": "2026-11-24T19:00:00+08:00"
+        }
+      ],
+      "lastUpdated": "2026-11-24T12:03:04.033Z"
+    },
+    {
+      "id": "eb4e5014-f24f-4864-bc47-59c0b7c1a850",
+      "name": "Jurassic Park Rapids Adventure™",
+      "entityType": "ATTRACTION",
+      "parkId": "f95d7f76-2024-4510-b799-26e122d0e448",
+      "externalId": "39",
+      "status": "CLOSED",
+      "lastUpdated": "2026-11-24T12:03:03.601Z"
+    },
+    {
+      "id": "fe5a953a-12c2-4c78-b1a3-1ed37bf554a2",
+      "name": "Magic Potion Spin",
+      "entityType": "ATTRACTION",
+      "parkId": "f95d7f76-2024-4510-b799-26e122d0e448",
+      "externalId": "41",
+      "status": "CLOSED",
+      "lastUpdated": "2026-11-24T12:03:03.659Z"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+PASS: 20 closed entries, 260 unchanged entries, base and historical statistics unchanged
+PASS: unchanged map schema, 18 nodes and 289 directed edges
+PASS: automatic date classification, closure, 19:30 cutoff and 10-minute show buffer
+PASS: optional closed ride skipped; routes: [('SHORTEST_TIME', 17), ('MOST_ATTRACTIONS', 17)]
+PASS: required closed ride gives MUST_PLAY_CLOSED + NO_FEASIBLE_ROUTE
+PASS: selected-only closed ride gives ATTRACTION_CLOSED + NO_FEASIBLE_ROUTE
+PASS: all three normal calendar scenarios still solve; baseline remains unchanged
+PASS: map JSON byte-identical to prior package; all 3 normal profiles retain slots/statistics; show-walk and cleaned history exact source copies

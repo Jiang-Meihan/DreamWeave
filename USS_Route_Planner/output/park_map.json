@@ -1,0 +1,2358 @@
+{
+  "schemaVersion": "1.6-uss-map-20-close",
+  "parkId": "universal_studios_singapore",
+  "graphType": "DIRECTED_WEIGHTED_PAIRWISE",
+  "timeUnit": "minute",
+  "coordinateSystem": "normalized_source_coordinates_north_up",
+  "showScheduleDates": [
+    "2026-11-24"
+  ],
+  "showArrivalBufferMinutes": 10,
+  "showCount": 3,
+  "parkOpenTime": "10:00",
+  "parkCloseTime": "20:00",
+  "rideQueueCutoffTime": "19:30",
+  "rideQueueCutoffBufferMinutes": 30,
+  "nodes": [
+    {
+      "nodeId": "entrance_main",
+      "nameEn": "Main Entrance",
+      "nodeType": "PUBLIC",
+      "ipId": null,
+      "zoneId": null,
+      "rideDurationMinutes": 0,
+      "x": null,
+      "y": null,
+      "latitude": null,
+      "longitude": null
+    },
+    {
+      "nodeId": "revenge_of_the_mummy",
+      "nameEn": "Revenge of the Mummy",
+      "nodeType": "ATTRACTION",
+      "ipId": "mummy",
+      "zoneId": "ancient_egypt",
+      "rideDurationMinutes": 4,
+      "isTheatre": false,
+      "openingTime": "10:00",
+      "closingTime": "20:00",
+      "queueCutoffTime": "19:30",
+      "rideDurationSeconds": 135,
+      "additionalTimeSeconds": 60,
+      "totalDurationSeconds": 195,
+      "latitude": 1.2535651,
+      "longitude": 103.8229439,
+      "x": 0.474947,
+      "y": 0.826915
+    },
+    {
+      "nodeId": "battlestar_human",
+      "nameEn": "Battlestar Galactica: HUMAN",
+      "nodeType": "ATTRACTION",
+      "ipId": "battlestar_galactica",
+      "zoneId": "sci_fi_city",
+      "rideDurationMinutes": 3,
+      "isTheatre": false,
+      "openingTime": "10:00",
+      "closingTime": "20:00",
+      "queueCutoffTime": "19:30",
+      "rideDurationSeconds": 105,
+      "additionalTimeSeconds": 60,
+      "totalDurationSeconds": 165,
+      "latitude": 1.2535619,
+      "longitude": 103.8221343,
+      "x": 0.274225,
+      "y": 0.82827
+    },
+    {
+      "nodeId": "battlestar_cylon",
+      "nameEn": "Battlestar Galactica: CYLON",
+      "nodeType": "ATTRACTION",
+      "ipId": "battlestar_galactica",
+      "zoneId": "sci_fi_city",
+      "rideDurationMinutes": 3,
+      "isTheatre": false,
+      "openingTime": "10:00",
+      "closingTime": "20:00",
+      "queueCutoffTime": "19:30",
+      "rideDurationSeconds": 105,
+      "additionalTimeSeconds": 60,
+      "totalDurationSeconds": 165,
+      "latitude": 1.2537711,
+      "longitude": 103.8218861,
+      "x": 0.21269,
+      "y": 0.739692
+    },
+    {
+      "nodeId": "accelerator",
+      "nameEn": "Accelerator",
+      "nodeType": "ATTRACTION",
+      "ipId": "sci_fi",
+      "zoneId": "sci_fi_city",
+      "rideDurationMinutes": 3,
+      "isTheatre": false,
+      "openingTime": "10:00",
+      "closingTime": "20:00",
+      "queueCutoffTime": "19:30",
+      "rideDurationSeconds": 45,
+      "additionalTimeSeconds": 90,
+      "totalDurationSeconds": 135,
+      "latitude": 1.2538501,
+      "longitude": 103.8217441,
+      "x": 0.177484,
+      "y": 0.706243
+    },
+    {
+      "nodeId": "transformers",
+      "nameEn": "TRANSFORMERS The Ride: The Ultimate 3D Battle",
+      "nodeType": "ATTRACTION",
+      "ipId": "transformers",
+      "zoneId": "sci_fi_city",
+      "rideDurationMinutes": 6,
+      "isTheatre": false,
+      "openingTime": "10:00",
+      "closingTime": "20:00",
+      "queueCutoffTime": "19:30",
+      "rideDurationSeconds": 300,
+      "additionalTimeSeconds": 60,
+      "totalDurationSeconds": 360,
+      "latitude": 1.2542193,
+      "longitude": 103.8212299,
+      "x": 0.05,
+      "y": 0.54992
+    },
+    {
+      "nodeId": "canopy_flyer",
+      "nameEn": "Canopy Flyer",
+      "nodeType": "ATTRACTION",
+      "ipId": "jurassic_park",
+      "zoneId": "lost_world",
+      "rideDurationMinutes": 3,
+      "isTheatre": false,
+      "openingTime": "10:00",
+      "closingTime": "20:00",
+      "queueCutoffTime": "19:30",
+      "rideDurationSeconds": 90,
+      "additionalTimeSeconds": 60,
+      "totalDurationSeconds": 150,
+      "latitude": 1.253856,
+      "longitude": 103.8243884,
+      "x": 0.833078,
+      "y": 0.703745
+    },
+    {
+      "nodeId": "dino_soarin",
+      "nameEn": "Dino-Soarin",
+      "nodeType": "ATTRACTION",
+      "ipId": "jurassic_park",
+      "zoneId": "lost_world",
+      "rideDurationMinutes": 3,
+      "isTheatre": false,
+      "openingTime": "10:00",
+      "closingTime": "20:00",
+      "queueCutoffTime": "19:30",
+      "rideDurationSeconds": 90,
+      "additionalTimeSeconds": 90,
+      "totalDurationSeconds": 180,
+      "latitude": 1.2535797,
+      "longitude": 103.8243396,
+      "x": 0.820979,
+      "y": 0.820733
+    },
+    {
+      "nodeId": "jurassic_park_rapids",
+      "nameEn": "Jurassic Park Rapids Adventure",
+      "nodeType": "ATTRACTION",
+      "ipId": "jurassic_park",
+      "zoneId": "lost_world",
+      "rideDurationMinutes": 6,
+      "isTheatre": false,
+      "openingTime": "10:00",
+      "closingTime": "20:00",
+      "queueCutoffTime": "19:30",
+      "rideDurationSeconds": 300,
+      "additionalTimeSeconds": 40,
+      "totalDurationSeconds": 340,
+      "latitude": 1.2532744,
+      "longitude": 103.823845,
+      "x": 0.698354,
+      "y": 0.95
+    },
+    {
+      "nodeId": "shrek_4d",
+      "nameEn": "Shrek 4-D Adventure",
+      "nodeType": "ATTRACTION",
+      "ipId": "shrek",
+      "zoneId": "far_far_away",
+      "rideDurationMinutes": 14,
+      "isTheatre": true,
+      "openingTime": "10:00",
+      "closingTime": "20:00",
+      "queueCutoffTime": "19:30",
+      "rideDurationSeconds": 720,
+      "additionalTimeSeconds": 90,
+      "totalDurationSeconds": 810,
+      "latitude": 1.2549965,
+      "longitude": 103.8238626,
+      "x": 0.702718,
+      "y": 0.220846
+    },
+    {
+      "nodeId": "enchanted_airways",
+      "nameEn": "Enchanted Airways",
+      "nodeType": "ATTRACTION",
+      "ipId": "shrek",
+      "zoneId": "far_far_away",
+      "rideDurationMinutes": 3,
+      "isTheatre": false,
+      "openingTime": "10:00",
+      "closingTime": "20:00",
+      "queueCutoffTime": "19:30",
+      "rideDurationSeconds": 90,
+      "additionalTimeSeconds": 60,
+      "totalDurationSeconds": 150,
+      "latitude": 1.2549183,
+      "longitude": 103.8235319,
+      "x": 0.620728,
+      "y": 0.253957
+    },
+    {
+      "nodeId": "puss_in_boots",
+      "nameEn": "Puss In Boots' Giant Journey",
+      "nodeType": "ATTRACTION",
+      "ipId": "puss_in_boots",
+      "zoneId": "far_far_away",
+      "rideDurationMinutes": 3,
+      "isTheatre": false,
+      "openingTime": "10:00",
+      "closingTime": "20:00",
+      "queueCutoffTime": "19:30",
+      "rideDurationSeconds": 120,
+      "additionalTimeSeconds": 60,
+      "totalDurationSeconds": 180,
+      "latitude": 1.2546338,
+      "longitude": 103.8244392,
+      "x": 0.845672,
+      "y": 0.374417
+    },
+    {
+      "nodeId": "magic_potion_spin",
+      "nameEn": "Magic Potion Spin",
+      "nodeType": "ATTRACTION",
+      "ipId": "shrek",
+      "zoneId": "far_far_away",
+      "rideDurationMinutes": 3,
+      "isTheatre": false,
+      "openingTime": "10:00",
+      "closingTime": "20:00",
+      "queueCutoffTime": "19:30",
+      "rideDurationSeconds": 90,
+      "additionalTimeSeconds": 90,
+      "totalDurationSeconds": 180,
+      "latitude": 1.2548351,
+      "longitude": 103.8239722,
+      "x": 0.72989,
+      "y": 0.289184
+    },
+    {
+      "nodeId": "treasure_hunters",
+      "nameEn": "Treasure Hunters",
+      "nodeType": "ATTRACTION",
+      "ipId": "mummy",
+      "zoneId": "ancient_egypt",
+      "rideDurationMinutes": 3,
+      "isTheatre": false,
+      "openingTime": "10:00",
+      "closingTime": "20:00",
+      "queueCutoffTime": "19:30",
+      "rideDurationSeconds": 120,
+      "additionalTimeSeconds": 60,
+      "totalDurationSeconds": 180,
+      "latitude": 1.2537248,
+      "longitude": 103.8233339,
+      "x": 0.571639,
+      "y": 0.759296
+    },
+    {
+      "nodeId": "lights_camera_action",
+      "nameEn": "Lights, Camera, Action! Hosted by Steven Spielberg",
+      "nodeType": "ATTRACTION",
+      "ipId": "film",
+      "zoneId": "new_york",
+      "rideDurationMinutes": 6,
+      "isTheatre": true,
+      "openingTime": "10:00",
+      "closingTime": "20:00",
+      "queueCutoffTime": "19:30",
+      "rideDurationSeconds": 240,
+      "additionalTimeSeconds": 90,
+      "totalDurationSeconds": 330,
+      "latitude": 1.2547478,
+      "longitude": 103.8215777,
+      "x": 0.136229,
+      "y": 0.326148
+    },
+    {
+      "nodeId": "waterworld",
+      "nameEn": "WaterWorld™",
+      "entityId": "980ecb1a-e0ee-475d-91a5-487c9a550927",
+      "nodeType": "SHOW",
+      "zoneId": "lost_world",
+      "ipId": "waterworld",
+      "latitude": 1.25339,
+      "longitude": 103.82486,
+      "rideDurationMinutes": 20,
+      "showDurationMinutes": 20,
+      "arrivalBufferMinutes": 10,
+      "capacity": 3500,
+      "capacityLimited": true,
+      "showtimes": [
+        {
+          "date": "2026-11-24",
+          "startMinute": 840,
+          "latestArrivalMinute": 830,
+          "endMinute": 860,
+          "startTime": "14:00",
+          "latestArrivalTime": "13:50",
+          "endTime": "14:20"
+        },
+        {
+          "date": "2026-11-24",
+          "startMinute": 960,
+          "latestArrivalMinute": 950,
+          "endMinute": 980,
+          "startTime": "16:00",
+          "latestArrivalTime": "15:50",
+          "endTime": "16:20"
+        },
+        {
+          "date": "2026-11-24",
+          "startMinute": 1080,
+          "latestArrivalMinute": 1070,
+          "endMinute": 1100,
+          "startTime": "18:00",
+          "latestArrivalTime": "17:50",
+          "endTime": "18:20"
+        }
+      ],
+      "x": 0.95,
+      "y": 0.901054
+    },
+    {
+      "nodeId": "trolls",
+      "nameEn": "Trolls Hug Time Jubilee!",
+      "entityId": "74626398-1bc1-46c0-ab7f-cbfd3addc89f",
+      "nodeType": "SHOW",
+      "zoneId": "hollywood",
+      "ipId": "trolls",
+      "latitude": 1.2554,
+      "longitude": 103.8219,
+      "rideDurationMinutes": 25,
+      "showDurationMinutes": 25,
+      "arrivalBufferMinutes": 10,
+      "capacity": 1500,
+      "capacityLimited": true,
+      "showtimes": [
+        {
+          "date": "2026-11-24",
+          "startMinute": 780,
+          "latestArrivalMinute": 770,
+          "endMinute": 805,
+          "startTime": "13:00",
+          "latestArrivalTime": "12:50",
+          "endTime": "13:25"
+        },
+        {
+          "date": "2026-11-24",
+          "startMinute": 930,
+          "latestArrivalMinute": 920,
+          "endMinute": 955,
+          "startTime": "15:30",
+          "latestArrivalTime": "15:20",
+          "endTime": "15:55"
+        },
+        {
+          "date": "2026-11-24",
+          "startMinute": 1140,
+          "latestArrivalMinute": 1130,
+          "endMinute": 1165,
+          "startTime": "19:00",
+          "latestArrivalTime": "18:50",
+          "endTime": "19:25"
+        }
+      ],
+      "x": 0.216136,
+      "y": 0.05
+    },
+    {
+      "nodeId": "donkey_live",
+      "nameEn": "Donkey LIVE",
+      "entityId": "e5bd8752-b340-4b58-8da5-08b9554f04fa",
+      "nodeType": "SHOW",
+      "zoneId": "far_far_away",
+      "ipId": "shrek",
+      "latitude": 1.254713,
+      "longitude": 103.824157,
+      "rideDurationMinutes": 15,
+      "showDurationMinutes": 15,
+      "arrivalBufferMinutes": 10,
+      "capacity": null,
+      "capacityLimited": false,
+      "showtimes": [
+        {
+          "date": "2026-11-24",
+          "startMinute": 660,
+          "latestArrivalMinute": 650,
+          "endMinute": 675,
+          "startTime": "11:00",
+          "latestArrivalTime": "10:50",
+          "endTime": "11:15"
+        },
+        {
+          "date": "2026-11-24",
+          "startMinute": 780,
+          "latestArrivalMinute": 770,
+          "endMinute": 795,
+          "startTime": "13:00",
+          "latestArrivalTime": "12:50",
+          "endTime": "13:15"
+        },
+        {
+          "date": "2026-11-24",
+          "startMinute": 840,
+          "latestArrivalMinute": 830,
+          "endMinute": 855,
+          "startTime": "14:00",
+          "latestArrivalTime": "13:50",
+          "endTime": "14:15"
+        },
+        {
+          "date": "2026-11-24",
+          "startMinute": 960,
+          "latestArrivalMinute": 950,
+          "endMinute": 975,
+          "startTime": "16:00",
+          "latestArrivalTime": "15:50",
+          "endTime": "16:15"
+        },
+        {
+          "date": "2026-11-24",
+          "startMinute": 1020,
+          "latestArrivalMinute": 1010,
+          "endMinute": 1035,
+          "startTime": "17:00",
+          "latestArrivalTime": "16:50",
+          "endTime": "17:15"
+        },
+        {
+          "date": "2026-11-24",
+          "startMinute": 1140,
+          "latestArrivalMinute": 1130,
+          "endMinute": 1155,
+          "startTime": "19:00",
+          "latestArrivalTime": "18:50",
+          "endTime": "19:15"
+        }
+      ],
+      "x": 0.775707,
+      "y": 0.340883
+    }
+  ],
+  "edges": [
+    {
+      "fromNodeId": "entrance_main",
+      "toNodeId": "revenge_of_the_mummy",
+      "distanceMeters": null,
+      "walkingMinutes": 7
+    },
+    {
+      "fromNodeId": "entrance_main",
+      "toNodeId": "battlestar_human",
+      "distanceMeters": null,
+      "walkingMinutes": 5
+    },
+    {
+      "fromNodeId": "entrance_main",
+      "toNodeId": "battlestar_cylon",
+      "distanceMeters": null,
+      "walkingMinutes": 5
+    },
+    {
+      "fromNodeId": "entrance_main",
+      "toNodeId": "accelerator",
+      "distanceMeters": null,
+      "walkingMinutes": 5
+    },
+    {
+      "fromNodeId": "entrance_main",
+      "toNodeId": "transformers",
+      "distanceMeters": null,
+      "walkingMinutes": 4
+    },
+    {
+      "fromNodeId": "entrance_main",
+      "toNodeId": "canopy_flyer",
+      "distanceMeters": null,
+      "walkingMinutes": 6
+    },
+    {
+      "fromNodeId": "entrance_main",
+      "toNodeId": "dino_soarin",
+      "distanceMeters": null,
+      "walkingMinutes": 7
+    },
+    {
+      "fromNodeId": "entrance_main",
+      "toNodeId": "jurassic_park_rapids",
+      "distanceMeters": null,
+      "walkingMinutes": 7
+    },
+    {
+      "fromNodeId": "entrance_main",
+      "toNodeId": "shrek_4d",
+      "distanceMeters": null,
+      "walkingMinutes": 4
+    },
+    {
+      "fromNodeId": "entrance_main",
+      "toNodeId": "enchanted_airways",
+      "distanceMeters": null,
+      "walkingMinutes": 4
+    },
+    {
+      "fromNodeId": "entrance_main",
+      "toNodeId": "puss_in_boots",
+      "distanceMeters": null,
+      "walkingMinutes": 5
+    },
+    {
+      "fromNodeId": "entrance_main",
+      "toNodeId": "magic_potion_spin",
+      "distanceMeters": null,
+      "walkingMinutes": 4
+    },
+    {
+      "fromNodeId": "entrance_main",
+      "toNodeId": "treasure_hunters",
+      "distanceMeters": null,
+      "walkingMinutes": 7
+    },
+    {
+      "fromNodeId": "entrance_main",
+      "toNodeId": "lights_camera_action",
+      "distanceMeters": null,
+      "walkingMinutes": 3
+    },
+    {
+      "fromNodeId": "entrance_main",
+      "toNodeId": "waterworld",
+      "distanceMeters": null,
+      "walkingMinutes": 7,
+      "straightLineDistanceMeters": null
+    },
+    {
+      "fromNodeId": "entrance_main",
+      "toNodeId": "trolls",
+      "distanceMeters": null,
+      "walkingMinutes": 4,
+      "straightLineDistanceMeters": null
+    },
+    {
+      "fromNodeId": "entrance_main",
+      "toNodeId": "donkey_live",
+      "distanceMeters": null,
+      "walkingMinutes": 4,
+      "straightLineDistanceMeters": null
+    },
+    {
+      "fromNodeId": "revenge_of_the_mummy",
+      "toNodeId": "battlestar_human",
+      "distanceMeters": 94,
+      "walkingMinutes": 1
+    },
+    {
+      "fromNodeId": "revenge_of_the_mummy",
+      "toNodeId": "battlestar_cylon",
+      "distanceMeters": 129,
+      "walkingMinutes": 1
+    },
+    {
+      "fromNodeId": "revenge_of_the_mummy",
+      "toNodeId": "accelerator",
+      "distanceMeters": 151,
+      "walkingMinutes": 2
+    },
+    {
+      "fromNodeId": "revenge_of_the_mummy",
+      "toNodeId": "transformers",
+      "distanceMeters": 256,
+      "walkingMinutes": 3
+    },
+    {
+      "fromNodeId": "revenge_of_the_mummy",
+      "toNodeId": "canopy_flyer",
+      "distanceMeters": 188,
+      "walkingMinutes": 2
+    },
+    {
+      "fromNodeId": "revenge_of_the_mummy",
+      "toNodeId": "dino_soarin",
+      "distanceMeters": 200,
+      "walkingMinutes": 2
+    },
+    {
+      "fromNodeId": "revenge_of_the_mummy",
+      "toNodeId": "jurassic_park_rapids",
+      "distanceMeters": 225,
+      "walkingMinutes": 3
+    },
+    {
+      "fromNodeId": "revenge_of_the_mummy",
+      "toNodeId": "shrek_4d",
+      "distanceMeters": 267,
+      "walkingMinutes": 3
+    },
+    {
+      "fromNodeId": "revenge_of_the_mummy",
+      "toNodeId": "enchanted_airways",
+      "distanceMeters": 249,
+      "walkingMinutes": 3
+    },
+    {
+      "fromNodeId": "revenge_of_the_mummy",
+      "toNodeId": "puss_in_boots",
+      "distanceMeters": 264,
+      "walkingMinutes": 3
+    },
+    {
+      "fromNodeId": "revenge_of_the_mummy",
+      "toNodeId": "magic_potion_spin",
+      "distanceMeters": 211,
+      "walkingMinutes": 2
+    },
+    {
+      "fromNodeId": "revenge_of_the_mummy",
+      "toNodeId": "treasure_hunters",
+      "distanceMeters": 54,
+      "walkingMinutes": 1
+    },
+    {
+      "fromNodeId": "revenge_of_the_mummy",
+      "toNodeId": "lights_camera_action",
+      "distanceMeters": 278,
+      "walkingMinutes": 3
+    },
+    {
+      "fromNodeId": "revenge_of_the_mummy",
+      "toNodeId": "waterworld",
+      "distanceMeters": null,
+      "walkingMinutes": 3,
+      "straightLineDistanceMeters": 213.9
+    },
+    {
+      "fromNodeId": "revenge_of_the_mummy",
+      "toNodeId": "trolls",
+      "distanceMeters": null,
+      "walkingMinutes": 4,
+      "straightLineDistanceMeters": 234.73
+    },
+    {
+      "fromNodeId": "revenge_of_the_mummy",
+      "toNodeId": "donkey_live",
+      "distanceMeters": null,
+      "walkingMinutes": 3,
+      "straightLineDistanceMeters": 185.68
+    },
+    {
+      "fromNodeId": "battlestar_human",
+      "toNodeId": "revenge_of_the_mummy",
+      "distanceMeters": 93,
+      "walkingMinutes": 1
+    },
+    {
+      "fromNodeId": "battlestar_human",
+      "toNodeId": "battlestar_cylon",
+      "distanceMeters": 35,
+      "walkingMinutes": 1
+    },
+    {
+      "fromNodeId": "battlestar_human",
+      "toNodeId": "accelerator",
+      "distanceMeters": 57,
+      "walkingMinutes": 1
+    },
+    {
+      "fromNodeId": "battlestar_human",
+      "toNodeId": "transformers",
+      "distanceMeters": 162,
+      "walkingMinutes": 2
+    },
+    {
+      "fromNodeId": "battlestar_human",
+      "toNodeId": "canopy_flyer",
+      "distanceMeters": 268,
+      "walkingMinutes": 3
+    },
+    {
+      "fromNodeId": "battlestar_human",
+      "toNodeId": "dino_soarin",
+      "distanceMeters": 280,
+      "walkingMinutes": 3
+    },
+    {
+      "fromNodeId": "battlestar_human",
+      "toNodeId": "jurassic_park_rapids",
+      "distanceMeters": 305,
+      "walkingMinutes": 4
+    },
+    {
+      "fromNodeId": "battlestar_human",
+      "toNodeId": "shrek_4d",
+      "distanceMeters": 346,
+      "walkingMinutes": 4
+    },
+    {
+      "fromNodeId": "battlestar_human",
+      "toNodeId": "enchanted_airways",
+      "distanceMeters": 328,
+      "walkingMinutes": 4
+    },
+    {
+      "fromNodeId": "battlestar_human",
+      "toNodeId": "puss_in_boots",
+      "distanceMeters": 343,
+      "walkingMinutes": 4
+    },
+    {
+      "fromNodeId": "battlestar_human",
+      "toNodeId": "magic_potion_spin",
+      "distanceMeters": 290,
+      "walkingMinutes": 3
+    },
+    {
+      "fromNodeId": "battlestar_human",
+      "toNodeId": "treasure_hunters",
+      "distanceMeters": 133,
+      "walkingMinutes": 1
+    },
+    {
+      "fromNodeId": "battlestar_human",
+      "toNodeId": "lights_camera_action",
+      "distanceMeters": 184,
+      "walkingMinutes": 2
+    },
+    {
+      "fromNodeId": "battlestar_human",
+      "toNodeId": "waterworld",
+      "distanceMeters": null,
+      "walkingMinutes": 5,
+      "straightLineDistanceMeters": 303.61
+    },
+    {
+      "fromNodeId": "battlestar_human",
+      "toNodeId": "trolls",
+      "distanceMeters": null,
+      "walkingMinutes": 3,
+      "straightLineDistanceMeters": 206.04
+    },
+    {
+      "fromNodeId": "battlestar_human",
+      "toNodeId": "donkey_live",
+      "distanceMeters": null,
+      "walkingMinutes": 4,
+      "straightLineDistanceMeters": 258.74
+    },
+    {
+      "fromNodeId": "battlestar_cylon",
+      "toNodeId": "revenge_of_the_mummy",
+      "distanceMeters": 128,
+      "walkingMinutes": 1
+    },
+    {
+      "fromNodeId": "battlestar_cylon",
+      "toNodeId": "battlestar_human",
+      "distanceMeters": 35,
+      "walkingMinutes": 1
+    },
+    {
+      "fromNodeId": "battlestar_cylon",
+      "toNodeId": "accelerator",
+      "distanceMeters": 22,
+      "walkingMinutes": 1
+    },
+    {
+      "fromNodeId": "battlestar_cylon",
+      "toNodeId": "transformers",
+      "distanceMeters": 127,
+      "walkingMinutes": 1
+    },
+    {
+      "fromNodeId": "battlestar_cylon",
+      "toNodeId": "canopy_flyer",
+      "distanceMeters": 303,
+      "walkingMinutes": 4
+    },
+    {
+      "fromNodeId": "battlestar_cylon",
+      "toNodeId": "dino_soarin",
+      "distanceMeters": 315,
+      "walkingMinutes": 4
+    },
+    {
+      "fromNodeId": "battlestar_cylon",
+      "toNodeId": "jurassic_park_rapids",
+      "distanceMeters": 340,
+      "walkingMinutes": 4
+    },
+    {
+      "fromNodeId": "battlestar_cylon",
+      "toNodeId": "shrek_4d",
+      "distanceMeters": 381,
+      "walkingMinutes": 5
+    },
+    {
+      "fromNodeId": "battlestar_cylon",
+      "toNodeId": "enchanted_airways",
+      "distanceMeters": 363,
+      "walkingMinutes": 4
+    },
+    {
+      "fromNodeId": "battlestar_cylon",
+      "toNodeId": "puss_in_boots",
+      "distanceMeters": 378,
+      "walkingMinutes": 5
+    },
+    {
+      "fromNodeId": "battlestar_cylon",
+      "toNodeId": "magic_potion_spin",
+      "distanceMeters": 325,
+      "walkingMinutes": 4
+    },
+    {
+      "fromNodeId": "battlestar_cylon",
+      "toNodeId": "treasure_hunters",
+      "distanceMeters": 168,
+      "walkingMinutes": 2
+    },
+    {
+      "fromNodeId": "battlestar_cylon",
+      "toNodeId": "lights_camera_action",
+      "distanceMeters": 149,
+      "walkingMinutes": 1
+    },
+    {
+      "fromNodeId": "battlestar_cylon",
+      "toNodeId": "waterworld",
+      "distanceMeters": null,
+      "walkingMinutes": 5,
+      "straightLineDistanceMeters": 333.31
+    },
+    {
+      "fromNodeId": "battlestar_cylon",
+      "toNodeId": "trolls",
+      "distanceMeters": null,
+      "walkingMinutes": 3,
+      "straightLineDistanceMeters": 181.13
+    },
+    {
+      "fromNodeId": "battlestar_cylon",
+      "toNodeId": "donkey_live",
+      "distanceMeters": null,
+      "walkingMinutes": 4,
+      "straightLineDistanceMeters": 273.32
+    },
+    {
+      "fromNodeId": "accelerator",
+      "toNodeId": "revenge_of_the_mummy",
+      "distanceMeters": 151,
+      "walkingMinutes": 2
+    },
+    {
+      "fromNodeId": "accelerator",
+      "toNodeId": "battlestar_human",
+      "distanceMeters": 57,
+      "walkingMinutes": 1
+    },
+    {
+      "fromNodeId": "accelerator",
+      "toNodeId": "battlestar_cylon",
+      "distanceMeters": 22,
+      "walkingMinutes": 1
+    },
+    {
+      "fromNodeId": "accelerator",
+      "toNodeId": "transformers",
+      "distanceMeters": 121,
+      "walkingMinutes": 1
+    },
+    {
+      "fromNodeId": "accelerator",
+      "toNodeId": "canopy_flyer",
+      "distanceMeters": 326,
+      "walkingMinutes": 4
+    },
+    {
+      "fromNodeId": "accelerator",
+      "toNodeId": "dino_soarin",
+      "distanceMeters": 338,
+      "walkingMinutes": 4
+    },
+    {
+      "fromNodeId": "accelerator",
+      "toNodeId": "jurassic_park_rapids",
+      "distanceMeters": 363,
+      "walkingMinutes": 4
+    },
+    {
+      "fromNodeId": "accelerator",
+      "toNodeId": "shrek_4d",
+      "distanceMeters": 404,
+      "walkingMinutes": 5
+    },
+    {
+      "fromNodeId": "accelerator",
+      "toNodeId": "enchanted_airways",
+      "distanceMeters": 386,
+      "walkingMinutes": 5
+    },
+    {
+      "fromNodeId": "accelerator",
+      "toNodeId": "puss_in_boots",
+      "distanceMeters": 401,
+      "walkingMinutes": 5
+    },
+    {
+      "fromNodeId": "accelerator",
+      "toNodeId": "magic_potion_spin",
+      "distanceMeters": 348,
+      "walkingMinutes": 4
+    },
+    {
+      "fromNodeId": "accelerator",
+      "toNodeId": "treasure_hunters",
+      "distanceMeters": 191,
+      "walkingMinutes": 2
+    },
+    {
+      "fromNodeId": "accelerator",
+      "toNodeId": "lights_camera_action",
+      "distanceMeters": 142,
+      "walkingMinutes": 1
+    },
+    {
+      "fromNodeId": "accelerator",
+      "toNodeId": "waterworld",
+      "distanceMeters": null,
+      "walkingMinutes": 5,
+      "straightLineDistanceMeters": 350.15
+    },
+    {
+      "fromNodeId": "accelerator",
+      "toNodeId": "trolls",
+      "distanceMeters": null,
+      "walkingMinutes": 3,
+      "straightLineDistanceMeters": 173.21
+    },
+    {
+      "fromNodeId": "accelerator",
+      "toNodeId": "donkey_live",
+      "distanceMeters": null,
+      "walkingMinutes": 4,
+      "straightLineDistanceMeters": 284.88
+    },
+    {
+      "fromNodeId": "transformers",
+      "toNodeId": "revenge_of_the_mummy",
+      "distanceMeters": 256,
+      "walkingMinutes": 3
+    },
+    {
+      "fromNodeId": "transformers",
+      "toNodeId": "battlestar_human",
+      "distanceMeters": 163,
+      "walkingMinutes": 2
+    },
+    {
+      "fromNodeId": "transformers",
+      "toNodeId": "battlestar_cylon",
+      "distanceMeters": 127,
+      "walkingMinutes": 1
+    },
+    {
+      "fromNodeId": "transformers",
+      "toNodeId": "accelerator",
+      "distanceMeters": 121,
+      "walkingMinutes": 1
+    },
+    {
+      "fromNodeId": "transformers",
+      "toNodeId": "canopy_flyer",
+      "distanceMeters": 431,
+      "walkingMinutes": 5
+    },
+    {
+      "fromNodeId": "transformers",
+      "toNodeId": "dino_soarin",
+      "distanceMeters": 443,
+      "walkingMinutes": 5
+    },
+    {
+      "fromNodeId": "transformers",
+      "toNodeId": "jurassic_park_rapids",
+      "distanceMeters": 468,
+      "walkingMinutes": 6
+    },
+    {
+      "fromNodeId": "transformers",
+      "toNodeId": "shrek_4d",
+      "distanceMeters": 395,
+      "walkingMinutes": 5
+    },
+    {
+      "fromNodeId": "transformers",
+      "toNodeId": "enchanted_airways",
+      "distanceMeters": 361,
+      "walkingMinutes": 4
+    },
+    {
+      "fromNodeId": "transformers",
+      "toNodeId": "puss_in_boots",
+      "distanceMeters": 461,
+      "walkingMinutes": 6
+    },
+    {
+      "fromNodeId": "transformers",
+      "toNodeId": "magic_potion_spin",
+      "distanceMeters": 401,
+      "walkingMinutes": 5
+    },
+    {
+      "fromNodeId": "transformers",
+      "toNodeId": "treasure_hunters",
+      "distanceMeters": 296,
+      "walkingMinutes": 3
+    },
+    {
+      "fromNodeId": "transformers",
+      "toNodeId": "lights_camera_action",
+      "distanceMeters": 59,
+      "walkingMinutes": 1
+    },
+    {
+      "fromNodeId": "transformers",
+      "toNodeId": "waterworld",
+      "distanceMeters": null,
+      "walkingMinutes": 7,
+      "straightLineDistanceMeters": 413.95
+    },
+    {
+      "fromNodeId": "transformers",
+      "toNodeId": "trolls",
+      "distanceMeters": null,
+      "walkingMinutes": 2,
+      "straightLineDistanceMeters": 150.95
+    },
+    {
+      "fromNodeId": "transformers",
+      "toNodeId": "donkey_live",
+      "distanceMeters": null,
+      "walkingMinutes": 5,
+      "straightLineDistanceMeters": 330.0
+    },
+    {
+      "fromNodeId": "canopy_flyer",
+      "toNodeId": "revenge_of_the_mummy",
+      "distanceMeters": 188,
+      "walkingMinutes": 2
+    },
+    {
+      "fromNodeId": "canopy_flyer",
+      "toNodeId": "battlestar_human",
+      "distanceMeters": 268,
+      "walkingMinutes": 3
+    },
+    {
+      "fromNodeId": "canopy_flyer",
+      "toNodeId": "battlestar_cylon",
+      "distanceMeters": 303,
+      "walkingMinutes": 4
+    },
+    {
+      "fromNodeId": "canopy_flyer",
+      "toNodeId": "accelerator",
+      "distanceMeters": 325,
+      "walkingMinutes": 4
+    },
+    {
+      "fromNodeId": "canopy_flyer",
+      "toNodeId": "transformers",
+      "distanceMeters": 430,
+      "walkingMinutes": 5
+    },
+    {
+      "fromNodeId": "canopy_flyer",
+      "toNodeId": "dino_soarin",
+      "distanceMeters": 24,
+      "walkingMinutes": 1
+    },
+    {
+      "fromNodeId": "canopy_flyer",
+      "toNodeId": "jurassic_park_rapids",
+      "distanceMeters": 127,
+      "walkingMinutes": 1
+    },
+    {
+      "fromNodeId": "canopy_flyer",
+      "toNodeId": "shrek_4d",
+      "distanceMeters": 206,
+      "walkingMinutes": 2
+    },
+    {
+      "fromNodeId": "canopy_flyer",
+      "toNodeId": "enchanted_airways",
+      "distanceMeters": 188,
+      "walkingMinutes": 2
+    },
+    {
+      "fromNodeId": "canopy_flyer",
+      "toNodeId": "puss_in_boots",
+      "distanceMeters": 175,
+      "walkingMinutes": 2
+    },
+    {
+      "fromNodeId": "canopy_flyer",
+      "toNodeId": "magic_potion_spin",
+      "distanceMeters": 150,
+      "walkingMinutes": 2
+    },
+    {
+      "fromNodeId": "canopy_flyer",
+      "toNodeId": "treasure_hunters",
+      "distanceMeters": 134,
+      "walkingMinutes": 1
+    },
+    {
+      "fromNodeId": "canopy_flyer",
+      "toNodeId": "lights_camera_action",
+      "distanceMeters": 452,
+      "walkingMinutes": 6
+    },
+    {
+      "fromNodeId": "canopy_flyer",
+      "toNodeId": "waterworld",
+      "distanceMeters": null,
+      "walkingMinutes": 1,
+      "straightLineDistanceMeters": 73.71
+    },
+    {
+      "fromNodeId": "canopy_flyer",
+      "toNodeId": "trolls",
+      "distanceMeters": null,
+      "walkingMinutes": 5,
+      "straightLineDistanceMeters": 325.58
+    },
+    {
+      "fromNodeId": "canopy_flyer",
+      "toNodeId": "donkey_live",
+      "distanceMeters": null,
+      "walkingMinutes": 1,
+      "straightLineDistanceMeters": 98.71
+    },
+    {
+      "fromNodeId": "dino_soarin",
+      "toNodeId": "revenge_of_the_mummy",
+      "distanceMeters": 200,
+      "walkingMinutes": 2
+    },
+    {
+      "fromNodeId": "dino_soarin",
+      "toNodeId": "battlestar_human",
+      "distanceMeters": 280,
+      "walkingMinutes": 3
+    },
+    {
+      "fromNodeId": "dino_soarin",
+      "toNodeId": "battlestar_cylon",
+      "distanceMeters": 315,
+      "walkingMinutes": 4
+    },
+    {
+      "fromNodeId": "dino_soarin",
+      "toNodeId": "accelerator",
+      "distanceMeters": 337,
+      "walkingMinutes": 4
+    },
+    {
+      "fromNodeId": "dino_soarin",
+      "toNodeId": "transformers",
+      "distanceMeters": 442,
+      "walkingMinutes": 5
+    },
+    {
+      "fromNodeId": "dino_soarin",
+      "toNodeId": "canopy_flyer",
+      "distanceMeters": 24,
+      "walkingMinutes": 1
+    },
+    {
+      "fromNodeId": "dino_soarin",
+      "toNodeId": "jurassic_park_rapids",
+      "distanceMeters": 109,
+      "walkingMinutes": 1
+    },
+    {
+      "fromNodeId": "dino_soarin",
+      "toNodeId": "shrek_4d",
+      "distanceMeters": 218,
+      "walkingMinutes": 2
+    },
+    {
+      "fromNodeId": "dino_soarin",
+      "toNodeId": "enchanted_airways",
+      "distanceMeters": 200,
+      "walkingMinutes": 2
+    },
+    {
+      "fromNodeId": "dino_soarin",
+      "toNodeId": "puss_in_boots",
+      "distanceMeters": 187,
+      "walkingMinutes": 2
+    },
+    {
+      "fromNodeId": "dino_soarin",
+      "toNodeId": "magic_potion_spin",
+      "distanceMeters": 162,
+      "walkingMinutes": 2
+    },
+    {
+      "fromNodeId": "dino_soarin",
+      "toNodeId": "treasure_hunters",
+      "distanceMeters": 146,
+      "walkingMinutes": 1
+    },
+    {
+      "fromNodeId": "dino_soarin",
+      "toNodeId": "lights_camera_action",
+      "distanceMeters": 464,
+      "walkingMinutes": 6
+    },
+    {
+      "fromNodeId": "dino_soarin",
+      "toNodeId": "waterworld",
+      "distanceMeters": null,
+      "walkingMinutes": 1,
+      "straightLineDistanceMeters": 61.58
+    },
+    {
+      "fromNodeId": "dino_soarin",
+      "toNodeId": "trolls",
+      "distanceMeters": null,
+      "walkingMinutes": 5,
+      "straightLineDistanceMeters": 338.41
+    },
+    {
+      "fromNodeId": "dino_soarin",
+      "toNodeId": "donkey_live",
+      "distanceMeters": null,
+      "walkingMinutes": 2,
+      "straightLineDistanceMeters": 127.64
+    },
+    {
+      "fromNodeId": "jurassic_park_rapids",
+      "toNodeId": "revenge_of_the_mummy",
+      "distanceMeters": 226,
+      "walkingMinutes": 3
+    },
+    {
+      "fromNodeId": "jurassic_park_rapids",
+      "toNodeId": "battlestar_human",
+      "distanceMeters": 306,
+      "walkingMinutes": 4
+    },
+    {
+      "fromNodeId": "jurassic_park_rapids",
+      "toNodeId": "battlestar_cylon",
+      "distanceMeters": 341,
+      "walkingMinutes": 4
+    },
+    {
+      "fromNodeId": "jurassic_park_rapids",
+      "toNodeId": "accelerator",
+      "distanceMeters": 363,
+      "walkingMinutes": 4
+    },
+    {
+      "fromNodeId": "jurassic_park_rapids",
+      "toNodeId": "transformers",
+      "distanceMeters": 468,
+      "walkingMinutes": 6
+    },
+    {
+      "fromNodeId": "jurassic_park_rapids",
+      "toNodeId": "canopy_flyer",
+      "distanceMeters": 128,
+      "walkingMinutes": 1
+    },
+    {
+      "fromNodeId": "jurassic_park_rapids",
+      "toNodeId": "dino_soarin",
+      "distanceMeters": 109,
+      "walkingMinutes": 1
+    },
+    {
+      "fromNodeId": "jurassic_park_rapids",
+      "toNodeId": "shrek_4d",
+      "distanceMeters": 247,
+      "walkingMinutes": 3
+    },
+    {
+      "fromNodeId": "jurassic_park_rapids",
+      "toNodeId": "enchanted_airways",
+      "distanceMeters": 229,
+      "walkingMinutes": 3
+    },
+    {
+      "fromNodeId": "jurassic_park_rapids",
+      "toNodeId": "puss_in_boots",
+      "distanceMeters": 233,
+      "walkingMinutes": 3
+    },
+    {
+      "fromNodeId": "jurassic_park_rapids",
+      "toNodeId": "magic_potion_spin",
+      "distanceMeters": 191,
+      "walkingMinutes": 2
+    },
+    {
+      "fromNodeId": "jurassic_park_rapids",
+      "toNodeId": "treasure_hunters",
+      "distanceMeters": 172,
+      "walkingMinutes": 2
+    },
+    {
+      "fromNodeId": "jurassic_park_rapids",
+      "toNodeId": "lights_camera_action",
+      "distanceMeters": 490,
+      "walkingMinutes": 6
+    },
+    {
+      "fromNodeId": "jurassic_park_rapids",
+      "toNodeId": "waterworld",
+      "distanceMeters": null,
+      "walkingMinutes": 2,
+      "straightLineDistanceMeters": 113.57
+    },
+    {
+      "fromNodeId": "jurassic_park_rapids",
+      "toNodeId": "trolls",
+      "distanceMeters": null,
+      "walkingMinutes": 5,
+      "straightLineDistanceMeters": 320.34
+    },
+    {
+      "fromNodeId": "jurassic_park_rapids",
+      "toNodeId": "donkey_live",
+      "distanceMeters": null,
+      "walkingMinutes": 3,
+      "straightLineDistanceMeters": 163.68
+    },
+    {
+      "fromNodeId": "shrek_4d",
+      "toNodeId": "revenge_of_the_mummy",
+      "distanceMeters": 267,
+      "walkingMinutes": 3
+    },
+    {
+      "fromNodeId": "shrek_4d",
+      "toNodeId": "battlestar_human",
+      "distanceMeters": 347,
+      "walkingMinutes": 4
+    },
+    {
+      "fromNodeId": "shrek_4d",
+      "toNodeId": "battlestar_cylon",
+      "distanceMeters": 382,
+      "walkingMinutes": 5
+    },
+    {
+      "fromNodeId": "shrek_4d",
+      "toNodeId": "accelerator",
+      "distanceMeters": 404,
+      "walkingMinutes": 5
+    },
+    {
+      "fromNodeId": "shrek_4d",
+      "toNodeId": "transformers",
+      "distanceMeters": 395,
+      "walkingMinutes": 5
+    },
+    {
+      "fromNodeId": "shrek_4d",
+      "toNodeId": "canopy_flyer",
+      "distanceMeters": 206,
+      "walkingMinutes": 2
+    },
+    {
+      "fromNodeId": "shrek_4d",
+      "toNodeId": "dino_soarin",
+      "distanceMeters": 218,
+      "walkingMinutes": 2
+    },
+    {
+      "fromNodeId": "shrek_4d",
+      "toNodeId": "jurassic_park_rapids",
+      "distanceMeters": 246,
+      "walkingMinutes": 3
+    },
+    {
+      "fromNodeId": "shrek_4d",
+      "toNodeId": "enchanted_airways",
+      "distanceMeters": 28,
+      "walkingMinutes": 1
+    },
+    {
+      "fromNodeId": "shrek_4d",
+      "toNodeId": "puss_in_boots",
+      "distanceMeters": 113,
+      "walkingMinutes": 1
+    },
+    {
+      "fromNodeId": "shrek_4d",
+      "toNodeId": "magic_potion_spin",
+      "distanceMeters": 53,
+      "walkingMinutes": 1
+    },
+    {
+      "fromNodeId": "shrek_4d",
+      "toNodeId": "treasure_hunters",
+      "distanceMeters": 213,
+      "walkingMinutes": 2
+    },
+    {
+      "fromNodeId": "shrek_4d",
+      "toNodeId": "lights_camera_action",
+      "distanceMeters": 335,
+      "walkingMinutes": 4
+    },
+    {
+      "fromNodeId": "shrek_4d",
+      "toNodeId": "waterworld",
+      "distanceMeters": null,
+      "walkingMinutes": 3,
+      "straightLineDistanceMeters": 210.25
+    },
+    {
+      "fromNodeId": "shrek_4d",
+      "toNodeId": "trolls",
+      "distanceMeters": null,
+      "walkingMinutes": 3,
+      "straightLineDistanceMeters": 222.74
+    },
+    {
+      "fromNodeId": "shrek_4d",
+      "toNodeId": "donkey_live",
+      "distanceMeters": null,
+      "walkingMinutes": 1,
+      "straightLineDistanceMeters": 45.44
+    },
+    {
+      "fromNodeId": "enchanted_airways",
+      "toNodeId": "revenge_of_the_mummy",
+      "distanceMeters": 248,
+      "walkingMinutes": 3
+    },
+    {
+      "fromNodeId": "enchanted_airways",
+      "toNodeId": "battlestar_human",
+      "distanceMeters": 328,
+      "walkingMinutes": 4
+    },
+    {
+      "fromNodeId": "enchanted_airways",
+      "toNodeId": "battlestar_cylon",
+      "distanceMeters": 363,
+      "walkingMinutes": 4
+    },
+    {
+      "fromNodeId": "enchanted_airways",
+      "toNodeId": "accelerator",
+      "distanceMeters": 385,
+      "walkingMinutes": 5
+    },
+    {
+      "fromNodeId": "enchanted_airways",
+      "toNodeId": "transformers",
+      "distanceMeters": 361,
+      "walkingMinutes": 4
+    },
+    {
+      "fromNodeId": "enchanted_airways",
+      "toNodeId": "canopy_flyer",
+      "distanceMeters": 187,
+      "walkingMinutes": 2
+    },
+    {
+      "fromNodeId": "enchanted_airways",
+      "toNodeId": "dino_soarin",
+      "distanceMeters": 199,
+      "walkingMinutes": 2
+    },
+    {
+      "fromNodeId": "enchanted_airways",
+      "toNodeId": "jurassic_park_rapids",
+      "distanceMeters": 227,
+      "walkingMinutes": 3
+    },
+    {
+      "fromNodeId": "enchanted_airways",
+      "toNodeId": "shrek_4d",
+      "distanceMeters": 28,
+      "walkingMinutes": 1
+    },
+    {
+      "fromNodeId": "enchanted_airways",
+      "toNodeId": "puss_in_boots",
+      "distanceMeters": 95,
+      "walkingMinutes": 1
+    },
+    {
+      "fromNodeId": "enchanted_airways",
+      "toNodeId": "magic_potion_spin",
+      "distanceMeters": 34,
+      "walkingMinutes": 1
+    },
+    {
+      "fromNodeId": "enchanted_airways",
+      "toNodeId": "treasure_hunters",
+      "distanceMeters": 194,
+      "walkingMinutes": 2
+    },
+    {
+      "fromNodeId": "enchanted_airways",
+      "toNodeId": "lights_camera_action",
+      "distanceMeters": 302,
+      "walkingMinutes": 4
+    },
+    {
+      "fromNodeId": "enchanted_airways",
+      "toNodeId": "waterworld",
+      "distanceMeters": null,
+      "walkingMinutes": 4,
+      "straightLineDistanceMeters": 225.12
+    },
+    {
+      "fromNodeId": "enchanted_airways",
+      "toNodeId": "trolls",
+      "distanceMeters": null,
+      "walkingMinutes": 3,
+      "straightLineDistanceMeters": 189.16
+    },
+    {
+      "fromNodeId": "enchanted_airways",
+      "toNodeId": "donkey_live",
+      "distanceMeters": null,
+      "walkingMinutes": 1,
+      "straightLineDistanceMeters": 73.14
+    },
+    {
+      "fromNodeId": "puss_in_boots",
+      "toNodeId": "revenge_of_the_mummy",
+      "distanceMeters": 264,
+      "walkingMinutes": 3
+    },
+    {
+      "fromNodeId": "puss_in_boots",
+      "toNodeId": "battlestar_human",
+      "distanceMeters": 344,
+      "walkingMinutes": 4
+    },
+    {
+      "fromNodeId": "puss_in_boots",
+      "toNodeId": "battlestar_cylon",
+      "distanceMeters": 379,
+      "walkingMinutes": 5
+    },
+    {
+      "fromNodeId": "puss_in_boots",
+      "toNodeId": "accelerator",
+      "distanceMeters": 401,
+      "walkingMinutes": 5
+    },
+    {
+      "fromNodeId": "puss_in_boots",
+      "toNodeId": "transformers",
+      "distanceMeters": 461,
+      "walkingMinutes": 6
+    },
+    {
+      "fromNodeId": "puss_in_boots",
+      "toNodeId": "canopy_flyer",
+      "distanceMeters": 175,
+      "walkingMinutes": 2
+    },
+    {
+      "fromNodeId": "puss_in_boots",
+      "toNodeId": "dino_soarin",
+      "distanceMeters": 187,
+      "walkingMinutes": 2
+    },
+    {
+      "fromNodeId": "puss_in_boots",
+      "toNodeId": "jurassic_park_rapids",
+      "distanceMeters": 233,
+      "walkingMinutes": 3
+    },
+    {
+      "fromNodeId": "puss_in_boots",
+      "toNodeId": "shrek_4d",
+      "distanceMeters": 113,
+      "walkingMinutes": 1
+    },
+    {
+      "fromNodeId": "puss_in_boots",
+      "toNodeId": "enchanted_airways",
+      "distanceMeters": 95,
+      "walkingMinutes": 1
+    },
+    {
+      "fromNodeId": "puss_in_boots",
+      "toNodeId": "magic_potion_spin",
+      "distanceMeters": 54,
+      "walkingMinutes": 1
+    },
+    {
+      "fromNodeId": "puss_in_boots",
+      "toNodeId": "treasure_hunters",
+      "distanceMeters": 210,
+      "walkingMinutes": 2
+    },
+    {
+      "fromNodeId": "puss_in_boots",
+      "toNodeId": "lights_camera_action",
+      "distanceMeters": 402,
+      "walkingMinutes": 5
+    },
+    {
+      "fromNodeId": "puss_in_boots",
+      "toNodeId": "waterworld",
+      "distanceMeters": null,
+      "walkingMinutes": 2,
+      "straightLineDistanceMeters": 146.0
+    },
+    {
+      "fromNodeId": "puss_in_boots",
+      "toNodeId": "trolls",
+      "distanceMeters": null,
+      "walkingMinutes": 5,
+      "straightLineDistanceMeters": 294.86
+    },
+    {
+      "fromNodeId": "puss_in_boots",
+      "toNodeId": "donkey_live",
+      "distanceMeters": null,
+      "walkingMinutes": 1,
+      "straightLineDistanceMeters": 32.58
+    },
+    {
+      "fromNodeId": "magic_potion_spin",
+      "toNodeId": "revenge_of_the_mummy",
+      "distanceMeters": 211,
+      "walkingMinutes": 2
+    },
+    {
+      "fromNodeId": "magic_potion_spin",
+      "toNodeId": "battlestar_human",
+      "distanceMeters": 291,
+      "walkingMinutes": 3
+    },
+    {
+      "fromNodeId": "magic_potion_spin",
+      "toNodeId": "battlestar_cylon",
+      "distanceMeters": 326,
+      "walkingMinutes": 4
+    },
+    {
+      "fromNodeId": "magic_potion_spin",
+      "toNodeId": "accelerator",
+      "distanceMeters": 348,
+      "walkingMinutes": 4
+    },
+    {
+      "fromNodeId": "magic_potion_spin",
+      "toNodeId": "transformers",
+      "distanceMeters": 401,
+      "walkingMinutes": 5
+    },
+    {
+      "fromNodeId": "magic_potion_spin",
+      "toNodeId": "canopy_flyer",
+      "distanceMeters": 150,
+      "walkingMinutes": 2
+    },
+    {
+      "fromNodeId": "magic_potion_spin",
+      "toNodeId": "dino_soarin",
+      "distanceMeters": 162,
+      "walkingMinutes": 2
+    },
+    {
+      "fromNodeId": "magic_potion_spin",
+      "toNodeId": "jurassic_park_rapids",
+      "distanceMeters": 190,
+      "walkingMinutes": 2
+    },
+    {
+      "fromNodeId": "magic_potion_spin",
+      "toNodeId": "shrek_4d",
+      "distanceMeters": 53,
+      "walkingMinutes": 1
+    },
+    {
+      "fromNodeId": "magic_potion_spin",
+      "toNodeId": "enchanted_airways",
+      "distanceMeters": 35,
+      "walkingMinutes": 1
+    },
+    {
+      "fromNodeId": "magic_potion_spin",
+      "toNodeId": "puss_in_boots",
+      "distanceMeters": 54,
+      "walkingMinutes": 1
+    },
+    {
+      "fromNodeId": "magic_potion_spin",
+      "toNodeId": "treasure_hunters",
+      "distanceMeters": 157,
+      "walkingMinutes": 2
+    },
+    {
+      "fromNodeId": "magic_potion_spin",
+      "toNodeId": "lights_camera_action",
+      "distanceMeters": 342,
+      "walkingMinutes": 4
+    },
+    {
+      "fromNodeId": "magic_potion_spin",
+      "toNodeId": "waterworld",
+      "distanceMeters": null,
+      "walkingMinutes": 3,
+      "straightLineDistanceMeters": 188.58
+    },
+    {
+      "fromNodeId": "magic_potion_spin",
+      "toNodeId": "trolls",
+      "distanceMeters": null,
+      "walkingMinutes": 4,
+      "straightLineDistanceMeters": 238.77
+    },
+    {
+      "fromNodeId": "magic_potion_spin",
+      "toNodeId": "donkey_live",
+      "distanceMeters": null,
+      "walkingMinutes": 1,
+      "straightLineDistanceMeters": 24.62
+    },
+    {
+      "fromNodeId": "treasure_hunters",
+      "toNodeId": "revenge_of_the_mummy",
+      "distanceMeters": 54,
+      "walkingMinutes": 1
+    },
+    {
+      "fromNodeId": "treasure_hunters",
+      "toNodeId": "battlestar_human",
+      "distanceMeters": 134,
+      "walkingMinutes": 1
+    },
+    {
+      "fromNodeId": "treasure_hunters",
+      "toNodeId": "battlestar_cylon",
+      "distanceMeters": 169,
+      "walkingMinutes": 2
+    },
+    {
+      "fromNodeId": "treasure_hunters",
+      "toNodeId": "accelerator",
+      "distanceMeters": 191,
+      "walkingMinutes": 2
+    },
+    {
+      "fromNodeId": "treasure_hunters",
+      "toNodeId": "transformers",
+      "distanceMeters": 296,
+      "walkingMinutes": 3
+    },
+    {
+      "fromNodeId": "treasure_hunters",
+      "toNodeId": "canopy_flyer",
+      "distanceMeters": 134,
+      "walkingMinutes": 1
+    },
+    {
+      "fromNodeId": "treasure_hunters",
+      "toNodeId": "dino_soarin",
+      "distanceMeters": 146,
+      "walkingMinutes": 1
+    },
+    {
+      "fromNodeId": "treasure_hunters",
+      "toNodeId": "jurassic_park_rapids",
+      "distanceMeters": 171,
+      "walkingMinutes": 2
+    },
+    {
+      "fromNodeId": "treasure_hunters",
+      "toNodeId": "shrek_4d",
+      "distanceMeters": 213,
+      "walkingMinutes": 2
+    },
+    {
+      "fromNodeId": "treasure_hunters",
+      "toNodeId": "enchanted_airways",
+      "distanceMeters": 195,
+      "walkingMinutes": 2
+    },
+    {
+      "fromNodeId": "treasure_hunters",
+      "toNodeId": "puss_in_boots",
+      "distanceMeters": 210,
+      "walkingMinutes": 2
+    },
+    {
+      "fromNodeId": "treasure_hunters",
+      "toNodeId": "magic_potion_spin",
+      "distanceMeters": 157,
+      "walkingMinutes": 2
+    },
+    {
+      "fromNodeId": "treasure_hunters",
+      "toNodeId": "lights_camera_action",
+      "distanceMeters": 318,
+      "walkingMinutes": 4
+    },
+    {
+      "fromNodeId": "treasure_hunters",
+      "toNodeId": "waterworld",
+      "distanceMeters": null,
+      "walkingMinutes": 3,
+      "straightLineDistanceMeters": 173.69
+    },
+    {
+      "fromNodeId": "treasure_hunters",
+      "toNodeId": "trolls",
+      "distanceMeters": null,
+      "walkingMinutes": 4,
+      "straightLineDistanceMeters": 245.17
+    },
+    {
+      "fromNodeId": "treasure_hunters",
+      "toNodeId": "donkey_live",
+      "distanceMeters": null,
+      "walkingMinutes": 2,
+      "straightLineDistanceMeters": 142.99
+    },
+    {
+      "fromNodeId": "lights_camera_action",
+      "toNodeId": "revenge_of_the_mummy",
+      "distanceMeters": 278,
+      "walkingMinutes": 3
+    },
+    {
+      "fromNodeId": "lights_camera_action",
+      "toNodeId": "battlestar_human",
+      "distanceMeters": 185,
+      "walkingMinutes": 2
+    },
+    {
+      "fromNodeId": "lights_camera_action",
+      "toNodeId": "battlestar_cylon",
+      "distanceMeters": 149,
+      "walkingMinutes": 1
+    },
+    {
+      "fromNodeId": "lights_camera_action",
+      "toNodeId": "accelerator",
+      "distanceMeters": 143,
+      "walkingMinutes": 1
+    },
+    {
+      "fromNodeId": "lights_camera_action",
+      "toNodeId": "transformers",
+      "distanceMeters": 60,
+      "walkingMinutes": 1
+    },
+    {
+      "fromNodeId": "lights_camera_action",
+      "toNodeId": "canopy_flyer",
+      "distanceMeters": 453,
+      "walkingMinutes": 6
+    },
+    {
+      "fromNodeId": "lights_camera_action",
+      "toNodeId": "dino_soarin",
+      "distanceMeters": 465,
+      "walkingMinutes": 6
+    },
+    {
+      "fromNodeId": "lights_camera_action",
+      "toNodeId": "jurassic_park_rapids",
+      "distanceMeters": 490,
+      "walkingMinutes": 6
+    },
+    {
+      "fromNodeId": "lights_camera_action",
+      "toNodeId": "shrek_4d",
+      "distanceMeters": 335,
+      "walkingMinutes": 4
+    },
+    {
+      "fromNodeId": "lights_camera_action",
+      "toNodeId": "enchanted_airways",
+      "distanceMeters": 302,
+      "walkingMinutes": 4
+    },
+    {
+      "fromNodeId": "lights_camera_action",
+      "toNodeId": "puss_in_boots",
+      "distanceMeters": 402,
+      "walkingMinutes": 5
+    },
+    {
+      "fromNodeId": "lights_camera_action",
+      "toNodeId": "magic_potion_spin",
+      "distanceMeters": 342,
+      "walkingMinutes": 4
+    },
+    {
+      "fromNodeId": "lights_camera_action",
+      "toNodeId": "treasure_hunters",
+      "distanceMeters": 318,
+      "walkingMinutes": 4
+    },
+    {
+      "fromNodeId": "lights_camera_action",
+      "toNodeId": "waterworld",
+      "distanceMeters": null,
+      "walkingMinutes": 6,
+      "straightLineDistanceMeters": 394.89
+    },
+    {
+      "fromNodeId": "lights_camera_action",
+      "toNodeId": "trolls",
+      "distanceMeters": null,
+      "walkingMinutes": 1,
+      "straightLineDistanceMeters": 80.89
+    },
+    {
+      "fromNodeId": "lights_camera_action",
+      "toNodeId": "donkey_live",
+      "distanceMeters": null,
+      "walkingMinutes": 4,
+      "straightLineDistanceMeters": 286.76
+    },
+    {
+      "fromNodeId": "waterworld",
+      "toNodeId": "revenge_of_the_mummy",
+      "distanceMeters": null,
+      "walkingMinutes": 3,
+      "straightLineDistanceMeters": 213.9
+    },
+    {
+      "fromNodeId": "waterworld",
+      "toNodeId": "battlestar_human",
+      "distanceMeters": null,
+      "walkingMinutes": 5,
+      "straightLineDistanceMeters": 303.61
+    },
+    {
+      "fromNodeId": "waterworld",
+      "toNodeId": "battlestar_cylon",
+      "distanceMeters": null,
+      "walkingMinutes": 5,
+      "straightLineDistanceMeters": 333.31
+    },
+    {
+      "fromNodeId": "waterworld",
+      "toNodeId": "accelerator",
+      "distanceMeters": null,
+      "walkingMinutes": 5,
+      "straightLineDistanceMeters": 350.15
+    },
+    {
+      "fromNodeId": "waterworld",
+      "toNodeId": "transformers",
+      "distanceMeters": null,
+      "walkingMinutes": 7,
+      "straightLineDistanceMeters": 413.95
+    },
+    {
+      "fromNodeId": "waterworld",
+      "toNodeId": "canopy_flyer",
+      "distanceMeters": null,
+      "walkingMinutes": 1,
+      "straightLineDistanceMeters": 73.71
+    },
+    {
+      "fromNodeId": "waterworld",
+      "toNodeId": "dino_soarin",
+      "distanceMeters": null,
+      "walkingMinutes": 1,
+      "straightLineDistanceMeters": 61.58
+    },
+    {
+      "fromNodeId": "waterworld",
+      "toNodeId": "jurassic_park_rapids",
+      "distanceMeters": null,
+      "walkingMinutes": 2,
+      "straightLineDistanceMeters": 113.57
+    },
+    {
+      "fromNodeId": "waterworld",
+      "toNodeId": "shrek_4d",
+      "distanceMeters": null,
+      "walkingMinutes": 3,
+      "straightLineDistanceMeters": 210.25
+    },
+    {
+      "fromNodeId": "waterworld",
+      "toNodeId": "enchanted_airways",
+      "distanceMeters": null,
+      "walkingMinutes": 4,
+      "straightLineDistanceMeters": 225.12
+    },
+    {
+      "fromNodeId": "waterworld",
+      "toNodeId": "puss_in_boots",
+      "distanceMeters": null,
+      "walkingMinutes": 2,
+      "straightLineDistanceMeters": 146.0
+    },
+    {
+      "fromNodeId": "waterworld",
+      "toNodeId": "magic_potion_spin",
+      "distanceMeters": null,
+      "walkingMinutes": 3,
+      "straightLineDistanceMeters": 188.58
+    },
+    {
+      "fromNodeId": "waterworld",
+      "toNodeId": "treasure_hunters",
+      "distanceMeters": null,
+      "walkingMinutes": 3,
+      "straightLineDistanceMeters": 173.69
+    },
+    {
+      "fromNodeId": "waterworld",
+      "toNodeId": "lights_camera_action",
+      "distanceMeters": null,
+      "walkingMinutes": 6,
+      "straightLineDistanceMeters": 394.89
+    },
+    {
+      "fromNodeId": "waterworld",
+      "toNodeId": "trolls",
+      "distanceMeters": null,
+      "walkingMinutes": 6,
+      "straightLineDistanceMeters": 397.78
+    },
+    {
+      "fromNodeId": "waterworld",
+      "toNodeId": "donkey_live",
+      "distanceMeters": null,
+      "walkingMinutes": 3,
+      "straightLineDistanceMeters": 166.58
+    },
+    {
+      "fromNodeId": "trolls",
+      "toNodeId": "revenge_of_the_mummy",
+      "distanceMeters": null,
+      "walkingMinutes": 4,
+      "straightLineDistanceMeters": 234.73
+    },
+    {
+      "fromNodeId": "trolls",
+      "toNodeId": "battlestar_human",
+      "distanceMeters": null,
+      "walkingMinutes": 3,
+      "straightLineDistanceMeters": 206.04
+    },
+    {
+      "fromNodeId": "trolls",
+      "toNodeId": "battlestar_cylon",
+      "distanceMeters": null,
+      "walkingMinutes": 3,
+      "straightLineDistanceMeters": 181.13
+    },
+    {
+      "fromNodeId": "trolls",
+      "toNodeId": "accelerator",
+      "distanceMeters": null,
+      "walkingMinutes": 3,
+      "straightLineDistanceMeters": 173.21
+    },
+    {
+      "fromNodeId": "trolls",
+      "toNodeId": "transformers",
+      "distanceMeters": null,
+      "walkingMinutes": 2,
+      "straightLineDistanceMeters": 150.95
+    },
+    {
+      "fromNodeId": "trolls",
+      "toNodeId": "canopy_flyer",
+      "distanceMeters": null,
+      "walkingMinutes": 5,
+      "straightLineDistanceMeters": 325.58
+    },
+    {
+      "fromNodeId": "trolls",
+      "toNodeId": "dino_soarin",
+      "distanceMeters": null,
+      "walkingMinutes": 5,
+      "straightLineDistanceMeters": 338.41
+    },
+    {
+      "fromNodeId": "trolls",
+      "toNodeId": "jurassic_park_rapids",
+      "distanceMeters": null,
+      "walkingMinutes": 5,
+      "straightLineDistanceMeters": 320.34
+    },
+    {
+      "fromNodeId": "trolls",
+      "toNodeId": "shrek_4d",
+      "distanceMeters": null,
+      "walkingMinutes": 3,
+      "straightLineDistanceMeters": 222.74
+    },
+    {
+      "fromNodeId": "trolls",
+      "toNodeId": "enchanted_airways",
+      "distanceMeters": null,
+      "walkingMinutes": 3,
+      "straightLineDistanceMeters": 189.16
+    },
+    {
+      "fromNodeId": "trolls",
+      "toNodeId": "puss_in_boots",
+      "distanceMeters": null,
+      "walkingMinutes": 5,
+      "straightLineDistanceMeters": 294.86
+    },
+    {
+      "fromNodeId": "trolls",
+      "toNodeId": "magic_potion_spin",
+      "distanceMeters": null,
+      "walkingMinutes": 4,
+      "straightLineDistanceMeters": 238.77
+    },
+    {
+      "fromNodeId": "trolls",
+      "toNodeId": "treasure_hunters",
+      "distanceMeters": null,
+      "walkingMinutes": 4,
+      "straightLineDistanceMeters": 245.17
+    },
+    {
+      "fromNodeId": "trolls",
+      "toNodeId": "lights_camera_action",
+      "distanceMeters": null,
+      "walkingMinutes": 1,
+      "straightLineDistanceMeters": 80.89
+    },
+    {
+      "fromNodeId": "trolls",
+      "toNodeId": "waterworld",
+      "distanceMeters": null,
+      "walkingMinutes": 6,
+      "straightLineDistanceMeters": 397.78
+    },
+    {
+      "fromNodeId": "trolls",
+      "toNodeId": "donkey_live",
+      "distanceMeters": null,
+      "walkingMinutes": 4,
+      "straightLineDistanceMeters": 262.28
+    },
+    {
+      "fromNodeId": "donkey_live",
+      "toNodeId": "revenge_of_the_mummy",
+      "distanceMeters": null,
+      "walkingMinutes": 3,
+      "straightLineDistanceMeters": 185.68
+    },
+    {
+      "fromNodeId": "donkey_live",
+      "toNodeId": "battlestar_human",
+      "distanceMeters": null,
+      "walkingMinutes": 4,
+      "straightLineDistanceMeters": 258.74
+    },
+    {
+      "fromNodeId": "donkey_live",
+      "toNodeId": "battlestar_cylon",
+      "distanceMeters": null,
+      "walkingMinutes": 4,
+      "straightLineDistanceMeters": 273.32
+    },
+    {
+      "fromNodeId": "donkey_live",
+      "toNodeId": "accelerator",
+      "distanceMeters": null,
+      "walkingMinutes": 4,
+      "straightLineDistanceMeters": 284.88
+    },
+    {
+      "fromNodeId": "donkey_live",
+      "toNodeId": "transformers",
+      "distanceMeters": null,
+      "walkingMinutes": 5,
+      "straightLineDistanceMeters": 330.0
+    },
+    {
+      "fromNodeId": "donkey_live",
+      "toNodeId": "canopy_flyer",
+      "distanceMeters": null,
+      "walkingMinutes": 1,
+      "straightLineDistanceMeters": 98.71
+    },
+    {
+      "fromNodeId": "donkey_live",
+      "toNodeId": "dino_soarin",
+      "distanceMeters": null,
+      "walkingMinutes": 2,
+      "straightLineDistanceMeters": 127.64
+    },
+    {
+      "fromNodeId": "donkey_live",
+      "toNodeId": "jurassic_park_rapids",
+      "distanceMeters": null,
+      "walkingMinutes": 3,
+      "straightLineDistanceMeters": 163.68
+    },
+    {
+      "fromNodeId": "donkey_live",
+      "toNodeId": "shrek_4d",
+      "distanceMeters": null,
+      "walkingMinutes": 1,
+      "straightLineDistanceMeters": 45.44
+    },
+    {
+      "fromNodeId": "donkey_live",
+      "toNodeId": "enchanted_airways",
+      "distanceMeters": null,
+      "walkingMinutes": 1,
+      "straightLineDistanceMeters": 73.14
+    },
+    {
+      "fromNodeId": "donkey_live",
+      "toNodeId": "puss_in_boots",
+      "distanceMeters": null,
+      "walkingMinutes": 1,
+      "straightLineDistanceMeters": 32.58
+    },
+    {
+      "fromNodeId": "donkey_live",
+      "toNodeId": "magic_potion_spin",
+      "distanceMeters": null,
+      "walkingMinutes": 1,
+      "straightLineDistanceMeters": 24.62
+    },
+    {
+      "fromNodeId": "donkey_live",
+      "toNodeId": "treasure_hunters",
+      "distanceMeters": null,
+      "walkingMinutes": 2,
+      "straightLineDistanceMeters": 142.99
+    },
+    {
+      "fromNodeId": "donkey_live",
+      "toNodeId": "lights_camera_action",
+      "distanceMeters": null,
+      "walkingMinutes": 4,
+      "straightLineDistanceMeters": 286.76
+    },
+    {
+      "fromNodeId": "donkey_live",
+      "toNodeId": "waterworld",
+      "distanceMeters": null,
+      "walkingMinutes": 3,
+      "straightLineDistanceMeters": 166.58
+    },
+    {
+      "fromNodeId": "donkey_live",
+      "toNodeId": "trolls",
+      "distanceMeters": null,
+      "walkingMinutes": 4,
+      "straightLineDistanceMeters": 262.28
+    }
+  ],
+  "ipCategories": [
+    {
+      "ipId": "mummy",
+      "nameEn": "The Mummy / Ancient Egypt"
+    },
+    {
+      "ipId": "battlestar_galactica",
+      "nameEn": "Battlestar Galactica"
+    },
+    {
+      "ipId": "sci_fi",
+      "nameEn": "Sci-Fi"
+    },
+    {
+      "ipId": "transformers",
+      "nameEn": "TRANSFORMERS"
+    },
+    {
+      "ipId": "jurassic_park",
+      "nameEn": "Jurassic Park"
+    },
+    {
+      "ipId": "shrek",
+      "nameEn": "Shrek"
+    },
+    {
+      "ipId": "puss_in_boots",
+      "nameEn": "Puss in Boots"
+    },
+    {
+      "ipId": "film",
+      "nameEn": "Film"
+    },
+    {
+      "ipId": "waterworld",
+      "nameEn": "WaterWorld"
+    },
+    {
+      "ipId": "trolls",
+      "nameEn": "Trolls"
+    }
+  ],
+  "zones": [
+    {
+      "zoneId": "sci_fi_city",
+      "nameEn": "Sci-Fi City"
+    },
+    {
+      "zoneId": "ancient_egypt",
+      "nameEn": "Ancient Egypt"
+    },
+    {
+      "zoneId": "lost_world",
+      "nameEn": "The Lost World"
+    },
+    {
+      "zoneId": "far_far_away",
+      "nameEn": "Far Far Away"
+    },
+    {
+      "zoneId": "new_york",
+      "nameEn": "New York"
+    },
+    {
+      "zoneId": "hollywood",
+      "nameEn": "Hollywood"
+    }
+  ]
+}

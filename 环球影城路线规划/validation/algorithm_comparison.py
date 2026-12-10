@@ -9,6 +9,7 @@ import sys
 from concurrent.futures import ProcessPoolExecutor
 from itertools import combinations
 from pathlib import Path
+from time import perf_counter
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -44,6 +45,7 @@ FIELDS = (
     'Start time', 'End time', 'Rest between attractions (min)',
     'Must-play attractions', 'Optional wait limit (min)', 'Algorithm', 'Run',
     'Total route time (min)', 'Completed attractions', 'Route attractions',
+    'Status', 'Runtime (ms)', 'Evaluations', 'Limit reached', 'Optimality established',
 )
 
 
@@ -114,7 +116,9 @@ def run_case(task):
                 options = {'population_size': 40, 'generations': 100,
                            'crossover_rate': 0.9, 'mutation_rate': 0.25,
                            'seed': algorithm_seed + repeat}
+            started = perf_counter()
             answer = search(request, data, **options)
+            elapsed_ms = (perf_counter() - started) * 1000
             route = answer['route']
             # Never report a route that fails the shared hard constraints.
             if route is not None:
@@ -125,6 +129,11 @@ def run_case(task):
             row = dict(conditions)
             row['Algorithm'] = name
             row['Run'] = repeat + 1
+            row['Status'] = answer['status']
+            row['Runtime (ms)'] = f'{elapsed_ms:.3f}'
+            row['Evaluations'] = answer.get('evaluations', '')
+            row['Limit reached'] = answer.get('limit_reached', 'N/A')
+            row['Optimality established'] = answer.get('optimal', False)
             if route is None:
                 row['Total route time (min)'] = ''
                 row['Completed attractions'] = ''
@@ -148,6 +157,9 @@ def write_case(rows, writer, report):
     for row in rows:
         writer.writerow(row)
         report.write(f"\n{row['Algorithm']} (Run {row['Run']})\n")
+        report.write(f"Status: {row['Status']} | Runtime: {row['Runtime (ms)']} ms | "
+                     f"Evaluations: {row['Evaluations']} | Limit reached: {row['Limit reached']} | "
+                     f"Optimality established: {row['Optimality established']}\n")
         if row['Route attractions'] == 'No route found.':
             report.write('No route found.\n')
         else:

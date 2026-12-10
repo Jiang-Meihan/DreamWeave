@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>新加坡环球影城 · 路线规划</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script defer src="/static/map_renderer.js"></script>
+  <script defer src="/static/planner.js"></script>
+</head>
+<body>
+  <header class="shell">
+    <h1>新加坡环球影城路线规划</h1>
+    <p>选择必玩项目和游玩时段，比较轻松与充实两种行程。</p>
+  </header>
+  <main class="shell layout">
+    <section class="panel" aria-labelledby="preferences">
+      <h2 id="preferences">游玩安排</h2>
+      <form id="plan-form">
+        <div class="time-row">
+          <label>入园时间 <input id="start" type="time" value="10:00" min="10:00" max="20:00" required></label>
+          <label>离园时间 <input id="end" type="time" value="16:00" min="10:00" max="20:00" required></label>
+        </div>
+        <label>日期类型
+          <select id="day">
+            <option value="weekday">工作日</option>
+            <option value="weekend">周末</option>
+            <option value="public_holiday">节假日</option>
+          </select>
+        </label>
+        <label>按主题筛选设施 <select id="theme"><option value="">全部主题</option></select></label>
+        <fieldset>
+          <legend>必玩项目（至少一项）</legend>
+          <div id="attractions" class="choices"></div>
+        </fieldset>
+        <label class="check"><input id="closure" type="checkbox"> 模拟设施停运</label>
+        <button id="submit" type="submit" disabled>生成路线</button>
+      </form>
+      <p id="feedback" role="status"></p>
+    </section>
+    <section class="panel" aria-labelledby="itinerary">
+      <h2 id="itinerary">推荐行程</h2>
+      <p class="muted">排队时间为历史日期类型均值。演出采用历史场次示例。</p>
+      <div id="modes" class="modes" hidden>
+        <button type="button" data-mode="relaxed" aria-pressed="false">轻松</button>
+        <button type="button" data-mode="full" aria-pressed="false">充实</button>
+      </div>
+      <p id="summary" aria-live="polite"></p>
+      <div id="map" class="map"></div>
+      <p class="muted">连线表示到访顺序，入口位置为示意。</p>
+      <ol id="stops" class="stops"></ol>
+    </section>
+  </main>
+</body>
+</html>

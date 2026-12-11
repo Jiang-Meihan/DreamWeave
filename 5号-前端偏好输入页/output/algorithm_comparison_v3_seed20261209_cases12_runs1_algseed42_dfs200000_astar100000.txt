@@ -1,0 +1,468 @@
+
+========================================================================
+Case: 56
+Mode: relaxed
+Day type: weekday
+Simulated closure: Yes
+Closed attractions: TRANSFORMERS The Ride: The Ultimate 3D Battle
+Start time: 10:00
+End time: 14:00
+Rest between attractions (min): 15
+Must-play attractions: Accelerator; Battlestar Galactica: HUMAN; Dino-Soarin; Donkey LIVE; Lights, Camera, Action! Hosted by Steven Spielberg; Puss In Boots' Giant Journey; Revenge of the Mummy; Treasure Hunters; Trolls Hug Time Jubilee!
+Optional wait limit (min): 20
+
+Greedy (Run 1)
+No route found.
+
+DFS + Pruning (Run 1)
+No route found.
+
+Beam Search (Run 1)
+No route found.
+
+A* (Run 1)
+No route found.
+
+Simulated Annealing (Run 1)
+No route found.
+
+Genetic Algorithm (Run 1)
+No route found.
+
+========================================================================
+Case: 76
+Mode: relaxed
+Day type: weekend
+Simulated closure: No
+Closed attractions: None
+Start time: 10:00
+End time: 20:00
+Rest between attractions (min): 15
+Must-play attractions: Canopy Flyer; Donkey LIVE; Shrek 4-D Adventure; TRANSFORMERS The Ride: The Ultimate 3D Battle; WaterWorld™
+Optional wait limit (min): 20
+
+Greedy (Run 1)
+Total route time: 260 min
+Completed attractions: 5
+Route attractions: Canopy Flyer -> Shrek 4-D Adventure -> TRANSFORMERS The Ride: The Ultimate 3D Battle -> Donkey LIVE -> WaterWorld™
+
+DFS + Pruning (Run 1)
+Total route time: 260 min
+Completed attractions: 5
+Route attractions: TRANSFORMERS The Ride: The Ultimate 3D Battle -> Canopy Flyer -> Shrek 4-D Adventure -> Donkey LIVE -> WaterWorld™
+
+Beam Search (Run 1)
+Total route time: 260 min
+Completed attractions: 5
+Route attractions: Shrek 4-D Adventure -> Canopy Flyer -> TRANSFORMERS The Ride: The Ultimate 3D Battle -> Donkey LIVE -> WaterWorld™
+
+A* (Run 1)
+Total route time: 260 min
+Completed attractions: 5
+Route attractions: TRANSFORMERS The Ride: The Ultimate 3D Battle -> Canopy Flyer -> Shrek 4-D Adventure -> Donkey LIVE -> WaterWorld™
+
+Simulated Annealing (Run 1)
+Total route time: 260 min
+Completed attractions: 5
+Route attractions: Canopy Flyer -> Shrek 4-D Adventure -> TRANSFORMERS The Ride: The Ultimate 3D Battle -> Donkey LIVE -> WaterWorld™
+
+Genetic Algorithm (Run 1)
+Total route time: 260 min
+Completed attractions: 5
+Route attractions: Canopy Flyer -> Shrek 4-D Adventure -> TRANSFORMERS The Ride: The Ultimate 3D Battle -> Donkey LIVE -> WaterWorld™
+
+========================================================================
+Case: 128
+Mode: relaxed
+Day type: public_holiday
+Simulated closure: No
+Closed attractions: None
+Start time: 10:00
+End time: 14:00
+Rest between attractions (min): 15
+Must-play attractions: Enchanted Airways; Puss In Boots' Giant Journey; Revenge of the Mummy
+Optional wait limit (min): 20
+
+DFS + Pruning (Run 1)
+Total route time: 136 min
+Completed attractions: 3
+Route attractions: Enchanted Airways -> Puss In Boots' Giant Journey -> Revenge of the Mummy
+
+Beam Search (Run 1)
+Total route time: 136 min
+Completed attractions: 3
+Route attractions: Enchanted Airways -> Puss In Boots' Giant Journey -> Revenge of the Mummy
+
+A* (Run 1)
+Total route time: 136 min
+Completed attractions: 3
+Route attractions: Enchanted Airways -> Puss In Boots' Giant Journey -> Revenge of the Mummy
+
+Simulated Annealing (Run 1)
+Total route time: 136 min
+Completed attractions: 3
+Route attractions: Enchanted Airways -> Puss In Boots' Giant Journey -> Revenge of the Mummy
+
+Genetic Algorithm (Run 1)
+Total route time: 136 min
+Completed attractions: 3
+Route attractions: Enchanted Airways -> Puss In Boots' Giant Journey -> Revenge of the Mummy
+
+Greedy (Run 1)
+Total route time: 138 min
+Completed attractions: 3
+Route attractions: Enchanted Airways -> Revenge of the Mummy -> Puss In Boots' Giant Journey
+
+========================================================================
+Case: 146
+Mode: relaxed
+Day type: public_holiday
+Simulated closure: No
+Closed attractions: None
+Start time: 10:00
+End time: 14:00
+Rest between attractions (min): 15
+Must-play attractions: Canopy Flyer; Donkey LIVE; Jurassic Park Rapids Adventure; Lights, Camera, Action! Hosted by Steven Spielberg; Magic Potion Spin; Puss In Boots' Giant Journey; Revenge of the Mummy; TRANSFORMERS The Ride: The Ultimate 3D Battle; Treasure Hunters
+Optional wait limit (min): 20
+
+Greedy (Run 1)
+No route found.
+
+DFS + Pruning (Run 1)
+No route found.
+
+Beam Search (Run 1)
+No route found.
+
+A* (Run 1)
+No route found.
+
+Simulated Annealing (Run 1)
+No route found.
+
+Genetic Algorithm (Run 1)
+No route found.
+
+========================================================================
+Case: 155
+Mode: relaxed
+Day type: public_holiday
+Simulated closure: Yes
+Closed attractions: TRANSFORMERS The Ride: The Ultimate 3D Battle
+Start time: 12:00
+End time: 18:00
+Rest between attractions (min): 15
+Must-play attractions: Battlestar Galactica: CYLON
+Optional wait limit (min): 20
+
+Greedy (Run 1)
+Total route time: 49 min
+Completed attractions: 1
+Route attractions: Battlestar Galactica: CYLON
+
+DFS + Pruning (Run 1)
+Total route time: 49 min
+Completed attractions: 1
+Route attractions: Battlestar Galactica: CYLON
+
+Beam Search (Run 1)
+Total route time: 49 min
+Completed attractions: 1
+Route attractions: Battlestar Galactica: CYLON
+
+A* (Run 1)
+Total route time: 49 min
+Completed attractions: 1
+Route attractions: Battlestar Galactica: CYLON
+
+Simulated Annealing (Run 1)
+Total route time: 49 min
+Completed attractions: 1
+Route attractions: Battlestar Galactica: CYLON
+
+Genetic Algorithm (Run 1)
+Total route time: 49 min
+Completed attractions: 1
+Route attractions: Battlestar Galactica: CYLON
+
+========================================================================
+Case: 159
+Mode: relaxed
+Day type: public_holiday
+Simulated closure: Yes
+Closed attractions: TRANSFORMERS The Ride: The Ultimate 3D Battle
+Start time: 10:00
+End time: 16:00
+Rest between attractions (min): 15
+Must-play attractions: Lights, Camera, Action! Hosted by Steven Spielberg; Puss In Boots' Giant Journey; Revenge of the Mummy
+Optional wait limit (min): 20
+
+Greedy (Run 1)
+Total route time: 144 min
+Completed attractions: 3
+Route attractions: Lights, Camera, Action! Hosted by Steven Spielberg -> Revenge of the Mummy -> Puss In Boots' Giant Journey
+
+DFS + Pruning (Run 1)
+Total route time: 144 min
+Completed attractions: 3
+Route attractions: Lights, Camera, Action! Hosted by Steven Spielberg -> Revenge of the Mummy -> Puss In Boots' Giant Journey
+
+Beam Search (Run 1)
+Total route time: 144 min
+Completed attractions: 3
+Route attractions: Lights, Camera, Action! Hosted by Steven Spielberg -> Revenge of the Mummy -> Puss In Boots' Giant Journey
+
+A* (Run 1)
+Total route time: 144 min
+Completed attractions: 3
+Route attractions: Lights, Camera, Action! Hosted by Steven Spielberg -> Revenge of the Mummy -> Puss In Boots' Giant Journey
+
+Simulated Annealing (Run 1)
+Total route time: 144 min
+Completed attractions: 3
+Route attractions: Lights, Camera, Action! Hosted by Steven Spielberg -> Revenge of the Mummy -> Puss In Boots' Giant Journey
+
+Genetic Algorithm (Run 1)
+Total route time: 144 min
+Completed attractions: 3
+Route attractions: Lights, Camera, Action! Hosted by Steven Spielberg -> Revenge of the Mummy -> Puss In Boots' Giant Journey
+
+========================================================================
+Case: 186
+Mode: full
+Day type: weekday
+Simulated closure: No
+Closed attractions: None
+Start time: 14:00
+End time: 19:00
+Rest between attractions (min): 0
+Must-play attractions: Accelerator
+Optional wait limit (min): None
+
+Genetic Algorithm (Run 1)
+Total route time: 271 min
+Completed attractions: 10
+Route attractions: Shrek 4-D Adventure -> Enchanted Airways -> Puss In Boots' Giant Journey -> Magic Potion Spin -> Dino-Soarin -> Canopy Flyer -> Donkey LIVE -> Revenge of the Mummy -> Accelerator -> Lights, Camera, Action! Hosted by Steven Spielberg
+
+Greedy (Run 1)
+Total route time: 272 min
+Completed attractions: 10
+Route attractions: Shrek 4-D Adventure -> Enchanted Airways -> Puss In Boots' Giant Journey -> Magic Potion Spin -> Donkey LIVE -> Canopy Flyer -> Dino-Soarin -> Revenge of the Mummy -> Accelerator -> Lights, Camera, Action! Hosted by Steven Spielberg
+
+A* (Run 1)
+Total route time: 272 min
+Completed attractions: 10
+Route attractions: Shrek 4-D Adventure -> Enchanted Airways -> Puss In Boots' Giant Journey -> Magic Potion Spin -> Donkey LIVE -> Canopy Flyer -> Dino-Soarin -> Revenge of the Mummy -> Accelerator -> Lights, Camera, Action! Hosted by Steven Spielberg
+
+Simulated Annealing (Run 1)
+Total route time: 272 min
+Completed attractions: 10
+Route attractions: Shrek 4-D Adventure -> Enchanted Airways -> Puss In Boots' Giant Journey -> Magic Potion Spin -> Donkey LIVE -> Canopy Flyer -> Dino-Soarin -> Revenge of the Mummy -> Accelerator -> Lights, Camera, Action! Hosted by Steven Spielberg
+
+Beam Search (Run 1)
+Total route time: 276 min
+Completed attractions: 10
+Route attractions: Accelerator -> Revenge of the Mummy -> Magic Potion Spin -> Enchanted Airways -> Dino-Soarin -> Donkey LIVE -> Puss In Boots' Giant Journey -> Shrek 4-D Adventure -> Lights, Camera, Action! Hosted by Steven Spielberg -> Battlestar Galactica: CYLON
+
+DFS + Pruning (Run 1)
+Total route time: 285 min
+Completed attractions: 10
+Route attractions: Revenge of the Mummy -> Battlestar Galactica: HUMAN -> Battlestar Galactica: CYLON -> Accelerator -> Lights, Camera, Action! Hosted by Steven Spielberg -> Donkey LIVE -> Enchanted Airways -> Magic Potion Spin -> WaterWorld™ -> Dino-Soarin
+
+========================================================================
+Case: 214
+Mode: full
+Day type: weekday
+Simulated closure: Yes
+Closed attractions: TRANSFORMERS The Ride: The Ultimate 3D Battle
+Start time: 10:00
+End time: 20:00
+Rest between attractions (min): 0
+Must-play attractions: Shrek 4-D Adventure
+Optional wait limit (min): None
+
+Simulated Annealing (Run 1)
+Total route time: 521 min
+Completed attractions: 16
+Route attractions: Shrek 4-D Adventure -> Battlestar Galactica: HUMAN -> Puss In Boots' Giant Journey -> Dino-Soarin -> Revenge of the Mummy -> Magic Potion Spin -> Canopy Flyer -> Donkey LIVE -> Battlestar Galactica: CYLON -> Accelerator -> Trolls Hug Time Jubilee! -> Lights, Camera, Action! Hosted by Steven Spielberg -> Treasure Hunters -> Jurassic Park Rapids Adventure -> WaterWorld™ -> Enchanted Airways
+
+DFS + Pruning (Run 1)
+Total route time: 533 min
+Completed attractions: 16
+Route attractions: Revenge of the Mummy -> Battlestar Galactica: HUMAN -> Battlestar Galactica: CYLON -> Accelerator -> Canopy Flyer -> Dino-Soarin -> Jurassic Park Rapids Adventure -> Shrek 4-D Adventure -> Puss In Boots' Giant Journey -> Trolls Hug Time Jubilee! -> Treasure Hunters -> Donkey LIVE -> Enchanted Airways -> Magic Potion Spin -> WaterWorld™ -> Lights, Camera, Action! Hosted by Steven Spielberg
+
+Greedy (Run 1)
+Total route time: 565 min
+Completed attractions: 16
+Route attractions: Enchanted Airways -> Puss In Boots' Giant Journey -> Magic Potion Spin -> Shrek 4-D Adventure -> Canopy Flyer -> Dino-Soarin -> Donkey LIVE -> Treasure Hunters -> Battlestar Galactica: HUMAN -> Revenge of the Mummy -> Battlestar Galactica: CYLON -> WaterWorld™ -> Jurassic Park Rapids Adventure -> Accelerator -> Lights, Camera, Action! Hosted by Steven Spielberg -> Trolls Hug Time Jubilee!
+
+A* (Run 1)
+Total route time: 565 min
+Completed attractions: 16
+Route attractions: Enchanted Airways -> Puss In Boots' Giant Journey -> Magic Potion Spin -> Shrek 4-D Adventure -> Canopy Flyer -> Dino-Soarin -> Donkey LIVE -> Treasure Hunters -> Battlestar Galactica: HUMAN -> Revenge of the Mummy -> Battlestar Galactica: CYLON -> WaterWorld™ -> Jurassic Park Rapids Adventure -> Accelerator -> Lights, Camera, Action! Hosted by Steven Spielberg -> Trolls Hug Time Jubilee!
+
+Genetic Algorithm (Run 1)
+Total route time: 565 min
+Completed attractions: 16
+Route attractions: Enchanted Airways -> Puss In Boots' Giant Journey -> Magic Potion Spin -> Shrek 4-D Adventure -> Canopy Flyer -> Dino-Soarin -> Donkey LIVE -> Treasure Hunters -> Battlestar Galactica: HUMAN -> Revenge of the Mummy -> Battlestar Galactica: CYLON -> WaterWorld™ -> Jurassic Park Rapids Adventure -> Accelerator -> Lights, Camera, Action! Hosted by Steven Spielberg -> Trolls Hug Time Jubilee!
+
+Beam Search (Run 1)
+Total route time: 555 min
+Completed attractions: 15
+Route attractions: Shrek 4-D Adventure -> Magic Potion Spin -> Enchanted Airways -> Dino-Soarin -> Accelerator -> Lights, Camera, Action! Hosted by Steven Spielberg -> Revenge of the Mummy -> Treasure Hunters -> Puss In Boots' Giant Journey -> Canopy Flyer -> Jurassic Park Rapids Adventure -> Battlestar Galactica: CYLON -> Battlestar Galactica: HUMAN -> WaterWorld™ -> Donkey LIVE
+
+========================================================================
+Case: 241
+Mode: full
+Day type: weekend
+Simulated closure: No
+Closed attractions: None
+Start time: 10:00
+End time: 12:00
+Rest between attractions (min): 0
+Must-play attractions: Magic Potion Spin
+Optional wait limit (min): None
+
+Greedy (Run 1)
+Total route time: 97 min
+Completed attractions: 5
+Route attractions: Enchanted Airways -> Magic Potion Spin -> Dino-Soarin -> Revenge of the Mummy -> Accelerator
+
+DFS + Pruning (Run 1)
+Total route time: 97 min
+Completed attractions: 5
+Route attractions: Enchanted Airways -> Magic Potion Spin -> Dino-Soarin -> Revenge of the Mummy -> Accelerator
+
+Beam Search (Run 1)
+Total route time: 97 min
+Completed attractions: 5
+Route attractions: Magic Potion Spin -> Enchanted Airways -> Dino-Soarin -> Revenge of the Mummy -> Accelerator
+
+A* (Run 1)
+Total route time: 97 min
+Completed attractions: 5
+Route attractions: Magic Potion Spin -> Enchanted Airways -> Dino-Soarin -> Revenge of the Mummy -> Accelerator
+
+Simulated Annealing (Run 1)
+Total route time: 97 min
+Completed attractions: 5
+Route attractions: Enchanted Airways -> Magic Potion Spin -> Dino-Soarin -> Revenge of the Mummy -> Accelerator
+
+Genetic Algorithm (Run 1)
+Total route time: 97 min
+Completed attractions: 5
+Route attractions: Enchanted Airways -> Magic Potion Spin -> Dino-Soarin -> Revenge of the Mummy -> Accelerator
+
+========================================================================
+Case: 248
+Mode: full
+Day type: weekend
+Simulated closure: No
+Closed attractions: None
+Start time: 10:00
+End time: 14:00
+Rest between attractions (min): 0
+Must-play attractions: Jurassic Park Rapids Adventure; Lights, Camera, Action! Hosted by Steven Spielberg; Puss In Boots' Giant Journey
+Optional wait limit (min): None
+
+Simulated Annealing (Run 1)
+Total route time: 223 min
+Completed attractions: 9
+Route attractions: Lights, Camera, Action! Hosted by Steven Spielberg -> Accelerator -> Battlestar Galactica: CYLON -> Revenge of the Mummy -> Magic Potion Spin -> Puss In Boots' Giant Journey -> Enchanted Airways -> Dino-Soarin -> Jurassic Park Rapids Adventure
+
+Genetic Algorithm (Run 1)
+Total route time: 223 min
+Completed attractions: 9
+Route attractions: Lights, Camera, Action! Hosted by Steven Spielberg -> Accelerator -> Battlestar Galactica: CYLON -> Revenge of the Mummy -> Magic Potion Spin -> Enchanted Airways -> Puss In Boots' Giant Journey -> Dino-Soarin -> Jurassic Park Rapids Adventure
+
+Greedy (Run 1)
+Total route time: 224 min
+Completed attractions: 9
+Route attractions: Lights, Camera, Action! Hosted by Steven Spielberg -> Accelerator -> Battlestar Galactica: CYLON -> Revenge of the Mummy -> Enchanted Airways -> Magic Potion Spin -> Puss In Boots' Giant Journey -> Dino-Soarin -> Jurassic Park Rapids Adventure
+
+A* (Run 1)
+Total route time: 224 min
+Completed attractions: 9
+Route attractions: Lights, Camera, Action! Hosted by Steven Spielberg -> Accelerator -> Battlestar Galactica: CYLON -> Revenge of the Mummy -> Enchanted Airways -> Magic Potion Spin -> Puss In Boots' Giant Journey -> Dino-Soarin -> Jurassic Park Rapids Adventure
+
+Beam Search (Run 1)
+Total route time: 228 min
+Completed attractions: 9
+Route attractions: Lights, Camera, Action! Hosted by Steven Spielberg -> Accelerator -> Jurassic Park Rapids Adventure -> Puss In Boots' Giant Journey -> Magic Potion Spin -> Enchanted Airways -> Dino-Soarin -> Revenge of the Mummy -> Battlestar Galactica: CYLON
+
+DFS + Pruning (Run 1)
+Total route time: 229 min
+Completed attractions: 9
+Route attractions: Revenge of the Mummy -> Battlestar Galactica: CYLON -> Accelerator -> Lights, Camera, Action! Hosted by Steven Spielberg -> Enchanted Airways -> Puss In Boots' Giant Journey -> Magic Potion Spin -> Dino-Soarin -> Jurassic Park Rapids Adventure
+
+========================================================================
+Case: 284
+Mode: full
+Day type: weekend
+Simulated closure: Yes
+Closed attractions: TRANSFORMERS The Ride: The Ultimate 3D Battle
+Start time: 10:00
+End time: 14:00
+Rest between attractions (min): 0
+Must-play attractions: Battlestar Galactica: HUMAN; Enchanted Airways; Magic Potion Spin; Trolls Hug Time Jubilee!; WaterWorld™
+Optional wait limit (min): None
+
+Greedy (Run 1)
+No route found.
+
+DFS + Pruning (Run 1)
+No route found.
+
+Beam Search (Run 1)
+No route found.
+
+A* (Run 1)
+No route found.
+
+Simulated Annealing (Run 1)
+No route found.
+
+Genetic Algorithm (Run 1)
+No route found.
+
+========================================================================
+Case: 352
+Mode: full
+Day type: public_holiday
+Simulated closure: Yes
+Closed attractions: TRANSFORMERS The Ride: The Ultimate 3D Battle
+Start time: 10:00
+End time: 20:00
+Rest between attractions (min): 0
+Must-play attractions: Accelerator; Battlestar Galactica: CYLON; Canopy Flyer; Donkey LIVE; Jurassic Park Rapids Adventure; Puss In Boots' Giant Journey; Revenge of the Mummy
+Optional wait limit (min): None
+
+DFS + Pruning (Run 1)
+Total route time: 594 min
+Completed attractions: 16
+Route attractions: Revenge of the Mummy -> Battlestar Galactica: HUMAN -> Battlestar Galactica: CYLON -> Accelerator -> Canopy Flyer -> Dino-Soarin -> Jurassic Park Rapids Adventure -> Shrek 4-D Adventure -> Magic Potion Spin -> Donkey LIVE -> Puss In Boots' Giant Journey -> Treasure Hunters -> WaterWorld™ -> Enchanted Airways -> Trolls Hug Time Jubilee! -> Lights, Camera, Action! Hosted by Steven Spielberg
+
+Simulated Annealing (Run 1)
+Total route time: 594 min
+Completed attractions: 16
+Route attractions: Battlestar Galactica: CYLON -> Jurassic Park Rapids Adventure -> Treasure Hunters -> Shrek 4-D Adventure -> Puss In Boots' Giant Journey -> Donkey LIVE -> Battlestar Galactica: HUMAN -> Revenge of the Mummy -> WaterWorld™ -> Enchanted Airways -> Magic Potion Spin -> Canopy Flyer -> Dino-Soarin -> Lights, Camera, Action! Hosted by Steven Spielberg -> Trolls Hug Time Jubilee! -> Accelerator
+
+Genetic Algorithm (Run 1)
+Total route time: 559 min
+Completed attractions: 15
+Route attractions: Shrek 4-D Adventure -> Puss In Boots' Giant Journey -> Accelerator -> Jurassic Park Rapids Adventure -> Donkey LIVE -> Enchanted Airways -> Lights, Camera, Action! Hosted by Steven Spielberg -> Battlestar Galactica: CYLON -> Battlestar Galactica: HUMAN -> Treasure Hunters -> Dino-Soarin -> Revenge of the Mummy -> WaterWorld™ -> Canopy Flyer -> Magic Potion Spin
+
+Greedy (Run 1)
+Total route time: 582 min
+Completed attractions: 15
+Route attractions: Accelerator -> Revenge of the Mummy -> Canopy Flyer -> Puss In Boots' Giant Journey -> Donkey LIVE -> Shrek 4-D Adventure -> Enchanted Airways -> Magic Potion Spin -> Lights, Camera, Action! Hosted by Steven Spielberg -> Battlestar Galactica: CYLON -> Battlestar Galactica: HUMAN -> Treasure Hunters -> WaterWorld™ -> Dino-Soarin -> Jurassic Park Rapids Adventure
+
+A* (Run 1)
+Total route time: 582 min
+Completed attractions: 15
+Route attractions: Accelerator -> Revenge of the Mummy -> Canopy Flyer -> Puss In Boots' Giant Journey -> Donkey LIVE -> Shrek 4-D Adventure -> Enchanted Airways -> Magic Potion Spin -> Lights, Camera, Action! Hosted by Steven Spielberg -> Battlestar Galactica: CYLON -> Battlestar Galactica: HUMAN -> Treasure Hunters -> WaterWorld™ -> Dino-Soarin -> Jurassic Park Rapids Adventure
+
+Beam Search (Run 1)
+Total route time: 564 min
+Completed attractions: 13
+Route attractions: Accelerator -> Battlestar Galactica: CYLON -> Revenge of the Mummy -> Canopy Flyer -> Jurassic Park Rapids Adventure -> Puss In Boots' Giant Journey -> Donkey LIVE -> Magic Potion Spin -> Enchanted Airways -> Dino-Soarin -> Lights, Camera, Action! Hosted by Steven Spielberg -> Shrek 4-D Adventure -> Treasure Hunters

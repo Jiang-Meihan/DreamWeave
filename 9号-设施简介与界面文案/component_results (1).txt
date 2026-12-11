@@ -1,0 +1,11 @@
+PASS: Six descriptions match map IDs, names and IP labels; other selectable projects remain unchanged.
+PASS: Historical-data notice displays the correct non-live data explanation.
+PASS: Empty selection validation is preserved.
+PASS: Theme filter retains correct description and existing selection.
+PASS: Required-closure warning includes attraction name and advice in both itinerary modes.
+PASS: Explicit NO_FEASIBLE_ROUTE response displays its own recovery advice (controlled response).
+PASS: SEARCH_FAILED is distinct from a proven no-feasible-route result.
+PASS: Normal route results and switching between relaxed/full modes still work.
+PASS: Content-fetch failure preserves usable original selections, data notice and closure fallback.
+PASS: No uncaught JavaScript page errors in tested scenarios.
+10 checks passed (component mode).

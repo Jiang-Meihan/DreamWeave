@@ -1,0 +1,55 @@
+{
+  "sourceData": "DreamWeave / 环球影城路线规划/output/park_map.json",
+  "facilityDescriptions": {
+    "revenge_of_the_mummy": {
+      "nameEn": "Revenge of the Mummy",
+      "ipId": "mummy",
+      "description": "A Mummy-themed ride set in the world of ancient Egypt.",
+      "descriptionZh": "以古埃及和木乃伊为主题的游乐项目。"
+    },
+    "battlestar_human": {
+      "nameEn": "Battlestar Galactica: HUMAN",
+      "ipId": "battlestar_galactica",
+      "description": "A science-fiction roller coaster themed around Battlestar Galactica.",
+      "descriptionZh": "以《太空堡垒卡拉狄加》为主题的科幻过山车。"
+    },
+    "transformers": {
+      "nameEn": "TRANSFORMERS The Ride: The Ultimate 3D Battle",
+      "ipId": "transformers",
+      "description": "A 3D ride that takes visitors into a Transformers battle.",
+      "descriptionZh": "带游客进入变形金刚战斗场景的 3D 游乐项目。"
+    },
+    "jurassic_park_rapids": {
+      "nameEn": "Jurassic Park Rapids Adventure",
+      "ipId": "jurassic_park",
+      "description": "A water ride through a Jurassic Park-themed setting.",
+      "descriptionZh": "以侏罗纪公园为主题的水上漂流项目。"
+    },
+    "shrek_4d": {
+      "nameEn": "Shrek 4-D Adventure",
+      "ipId": "shrek",
+      "description": "A 4-D experience featuring the world of Shrek.",
+      "descriptionZh": "以《怪物史莱克》为主题的 4D 体验。"
+    },
+    "puss_in_boots": {
+      "nameEn": "Puss In Boots' Giant Journey",
+      "ipId": "puss_in_boots",
+      "description": "An adventure ride inspired by the story of Puss in Boots.",
+      "descriptionZh": "以穿靴子的猫的故事为主题的冒险游乐项目。"
+    }
+  },
+  "uiMessages": {
+    "MUST_PLAY_CLOSED": {
+      "en": "The following must-play attractions are closed in the simulated scenario: {names}. Change the selection or disable simulated closures and try again.",
+      "zh": "以下必玩项目在模拟停运情景中不可游玩：{names}。请调整必玩项目或关闭模拟停运后重试。"
+    },
+    "NO_FEASIBLE_ROUTE": {
+      "en": "There is no feasible route within your current requirements. Change your selection of must-play attractions or extend the duration of your visit.",
+      "zh": "当前条件下没有可行路线。请调整必玩项目或延长游玩时间。"
+    },
+    "HISTORICAL_DATA": {
+      "en": "Queue times use historical averages for the selected day type, and showtimes use historical examples. This is not live park information. Simulated closures are for testing only.",
+      "zh": "排队时间按所选日期类型的历史均值估算，演出采用历史场次示例，不代表实时园区信息。模拟停运仅用于测试。"
+    }
+  }
+}

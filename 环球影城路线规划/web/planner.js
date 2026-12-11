@@ -21,11 +21,23 @@
   let mapData;
   let response;
 
+  function toEnglishError(errorObj, status) {
+    const rawMsg = errorObj?.message || "";
+    // Fallback to English if backend returns Chinese error strings
+    if (!rawMsg || /[\u4e00-\u9fff]/.test(rawMsg)) {
+      if (errorObj?.code === "INVALID_INPUT") {
+        return "Invalid input. Please check your selected attractions and visit times (10:00–20:00).";
+      }
+      return `Request failed (HTTP ${status}). Please try again.`;
+    }
+    return rawMsg;
+  }
+
   async function requestJson(url, options) {
     const res = await fetch(url, options);
     const result = await res.json().catch(() => ({}));
     if (!res.ok) {
-      throw new Error(result.error?.message || `请求失败（HTTP ${res.status}），请重试。`);
+      throw new Error(toEnglishError(result.error, res.status));
     }
     return result;
   }
@@ -66,18 +78,18 @@
       btn.classList.toggle("active", matched);
     });
     if (s === null || e === null) {
-      durationHintEl.textContent = "请输入有效的入园与离园时间（10:00–20:00）";
+      durationHintEl.textContent = "Please enter valid entry and exit times (10:00–20:00).";
       return;
     }
     const diff = e - s;
     if (diff <= 0) {
-      durationHintEl.textContent = "离园时间须晚于入园时间";
+      durationHintEl.textContent = "Exit time must be later than entry time.";
       return;
     }
     const hrs = Math.floor(diff / 60);
     const mins = diff % 60;
-    const hrText = mins ? `${hrs} 小时 ${mins} 分钟` : `${hrs} 小时`;
-    durationHintEl.textContent = `当前计划游玩：${hrText}（${diff} 分钟）`;
+    const hrText = mins ? `${hrs} hr ${mins} min` : `${hrs} hr`;
+    durationHintEl.textContent = `Planned visit: ${hrText} (${diff} min)`;
   }
 
   function getSelectedIds() {
@@ -86,7 +98,7 @@
 
   function syncSelectedUI() {
     const ids = getSelectedIds();
-    selectedCountEl.textContent = `已选 ${ids.length} 项`;
+    selectedCountEl.textContent = `${ids.length} selected`;
 
     for (const label of byId("attractions").children) {
       const box = label.querySelector('input[name="attraction"]');
@@ -104,7 +116,7 @@
       const chip = document.createElement("button");
       chip.type = "button";
       chip.className = "selected-chip";
-      chip.title = "点击取消该必玩项";
+      chip.title = "Remove must-play attraction";
       chip.textContent = `${projectNames.get(id) || id} ×`;
       chip.addEventListener("click", () => {
         const box = form.querySelector(`input[name="attraction"][value="${CSS.escape(id)}"]`);
@@ -124,13 +136,13 @@
     const s = parseClockMinutes(startInput.value);
     const e = parseClockMinutes(endInput.value);
     if (s === null || e === null) {
-      timeErrorEl.textContent = "请输入 HH:MM 格式的入园和离园时间。";
+      timeErrorEl.textContent = "Please enter entry and exit times in HH:MM format.";
       timeErrorEl.hidden = false;
       startInput.classList.add("is-invalid");
       endInput.classList.add("is-invalid");
       valid = false;
     } else if (s < 600 || e > 1200 || s >= e) {
-      timeErrorEl.textContent = "入园与离园时间必须在 10:00–20:00 内，且入园早于离园。";
+      timeErrorEl.textContent = "Entry and exit times must be within 10:00–20:00, with entry earlier than exit.";
       timeErrorEl.hidden = false;
       startInput.classList.add("is-invalid");
       endInput.classList.add("is-invalid");
@@ -139,7 +151,7 @@
 
     const ids = getSelectedIds();
     if (!ids.length) {
-      selectionErrorEl.textContent = "请至少选择一个必玩项目。";
+      selectionErrorEl.textContent = "Please select at least one must-play attraction.";
       selectionErrorEl.hidden = false;
       mustFieldset.classList.add("is-invalid");
       valid = false;
@@ -158,20 +170,23 @@
       btn.setAttribute("aria-pressed", String(btn.dataset.mode === mode));
     }
     if (missing.length) {
-      summary.textContent = "模拟停运的必玩项目：" + missing.map((w) => projectNames.get(w.attractionId)).join("、");
+      summary.textContent =
+        "Must-play item(s) unavailable under simulated closure: " +
+        missing.map((w) => projectNames.get(w.attractionId) || w.attractionId).join(", ");
     } else if (route?.status === "NO_FEASIBLE_ROUTE") {
-      summary.textContent = "当前条件下没有可行路线。";
+      summary.textContent = "No feasible route found under the current constraints.";
     } else if (route?.status === "SEARCH_FAILED") {
-      summary.textContent = "本次搜索未找到路线。可延长游玩时间或调整必玩项目。";
+      summary.textContent = "No route found. Try extending your visit window or adjusting must-play selections.";
     } else if (route?.status === "OK") {
-      summary.textContent = `${route.attractionIds.length} 个项目 · 共 ${route.totalMinutes} 分钟`;
+      const stopLabel = route.attractionIds.length === 1 ? "stop" : "stops";
+      summary.textContent = `${route.attractionIds.length} ${stopLabel} · ${route.totalMinutes} min total`;
     }
     const stops = route?.stops || [];
     window.ParkMapRenderer.renderParkMap(byId("map"), {
       mapData,
       stops,
       closedIds: closed,
-      accentColor: "#086962"
+      accentColor: "#2563eb"
     });
     const list = byId("stops");
     list.replaceChildren();
@@ -181,13 +196,15 @@
       name.textContent = projectNames.get(stop.attractionId) || stop.attractionId;
       const times = document.createElement("div");
       times.className = "muted";
-      times.textContent = `${stop.arrivalTime} 到达 · ${stop.departureTime} 离开 · 步行 ${stop.walkMinutes} / 等待 ${stop.waitMinutes} / 体验 ${stop.rideMinutes} / 休息 ${stop.restMinutes} 分钟`;
+      times.textContent =
+        `Arrive ${stop.arrivalTime} · Depart ${stop.departureTime} · ` +
+        `Walk ${stop.walkMinutes}m / Wait ${stop.waitMinutes}m / Ride ${stop.rideMinutes}m / Rest ${stop.restMinutes}m`;
       item.append(name, times);
       list.append(item);
     }
   }
 
-  // 主题筛选（保留已选状态不丢失）
+  // Filter by themed zone while preserving checked selections
   themeSelect.addEventListener("change", (event) => {
     const ip = event.target.value;
     for (const item of byId("attractions").children) {
@@ -195,7 +212,7 @@
     }
   });
 
-  // 快捷时段按钮
+  // Quick time-slot presets
   document.querySelectorAll(".preset-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
       startInput.value = btn.dataset.start;
@@ -214,7 +231,7 @@
     updateDurationHint();
   });
 
-  // 重置条件
+  // Reset form
   resetBtn.addEventListener("click", () => {
     startInput.value = "10:00";
     endInput.value = "16:00";
@@ -241,13 +258,13 @@
     event.preventDefault();
     const ids = validateInputs();
     if (!ids) {
-      setFeedback("请先修正标红的输入项后再提交。", "error");
+      setFeedback("Please fix the highlighted fields before submitting.", "error");
       return;
     }
 
     submit.disabled = true;
-    submit.textContent = "规划中…";
-    setFeedback("正在结合历史排队数据计算轻松与充实路线…", "loading");
+    submit.textContent = "Planning...";
+    setFeedback("Calculating Relaxed and Full routes using historical wait times...", "loading");
 
     try {
       response = await requestJson("/api/v1/route-recommendations", {
@@ -263,7 +280,7 @@
       });
       modes.hidden = false;
       render("relaxed");
-      setFeedback("路线已生成，可在右侧切换「轻松 / 充实」模式对比。", "success");
+      setFeedback("Routes ready! Switch between Relaxed and Full modes to compare.", "success");
       if (window.innerWidth < 870) {
         byId("itinerary").scrollIntoView({ behavior: "smooth", block: "start" });
       }
@@ -274,7 +291,7 @@
       setFeedback(error.message, "error");
     } finally {
       submit.disabled = false;
-      submit.textContent = "生成路线";
+      submit.textContent = "Plan Route";
     }
   });
 
@@ -283,13 +300,11 @@
     try {
       mapData = await requestJson("/api/v1/map");
       for (const ip of mapData.ipCategories || []) {
-        themeSelect.add(new Option(ip.nameZh || ip.nameEn || ip.ipId, ip.ipId));
+        themeSelect.add(new Option(ip.nameEn || ip.ipId, ip.ipId));
       }
       for (const node of mapData.nodes) {
         if (!["ATTRACTION", "SHOW"].includes(node.nodeType)) continue;
-        const en = node.nameEn || node.nodeId;
-        const zh = node.nameZh && node.nameZh !== en ? `（${node.nameZh}）` : "";
-        const displayName = `${en}${zh}`;
+        const displayName = node.nameEn || node.nodeId;
         projectNames.set(node.nodeId, displayName);
 
         const label = document.createElement("label");
@@ -315,7 +330,7 @@
 
         const metaEl = document.createElement("span");
         metaEl.className = "choice-meta";
-        const typeLabel = node.nodeType === "SHOW" ? "演出" : "设施";
+        const typeLabel = node.nodeType === "SHOW" ? "Show" : "Ride";
         const dur = Number.isFinite(node.rideDurationMinutes) && node.rideDurationMinutes > 0
           ? ` · ${node.rideDurationMinutes} min`
           : "";
@@ -328,7 +343,7 @@
       render();
       submit.disabled = false;
     } catch (error) {
-      setFeedback("地图加载失败：" + error.message, "error");
+      setFeedback("Failed to load park map: " + error.message, "error");
     }
   }
 

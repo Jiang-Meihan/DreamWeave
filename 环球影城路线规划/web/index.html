@@ -1,101 +1,101 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>新加坡环球影城 · 路线规划</title>
+  <title>Universal Studios Singapore · Route Planner</title>
   <link rel="stylesheet" href="/static/style.css">
   <script defer src="/static/map_renderer.js"></script>
   <script defer src="/static/planner.js"></script>
 </head>
 <body>
   <header class="shell">
-    <h1>新加坡环球影城路线规划</h1>
-    <p>选择必玩项目、日期类型和游玩时段，一键对比「轻松」与「充实」两种行程。</p>
+    <h1>Universal Studios Singapore Route Planner</h1>
+    <p>Choose your must-play attractions, day type, and visit window to compare Relaxed and Full itineraries.</p>
   </header>
 
   <main class="shell layout">
-    <!-- 5 号：左侧偏好输入面板 -->
+    <!-- Member 5: Preference Input Panel -->
     <section class="panel" aria-labelledby="preferences">
       <div class="panel-head">
-        <h2 id="preferences">游玩安排</h2>
-        <span class="badge">营业时间 10:00–20:00</span>
+        <h2 id="preferences">Trip Preferences</h2>
+        <span class="badge">Open 10:00–20:00</span>
       </div>
 
       <form id="plan-form" novalidate>
-        <!-- 入园/离园时间 + 快捷时段 -->
+        <!-- Entry/Exit Time & Quick Presets -->
         <div class="field-group">
           <div class="time-row">
-            <label for="start">入园时间
+            <label for="start">Entry Time
               <input id="start" type="time" value="10:00" min="10:00" max="20:00" required>
             </label>
-            <label for="end">离园时间
+            <label for="end">Exit Time
               <input id="end" type="time" value="16:00" min="10:00" max="20:00" required>
             </label>
           </div>
           <div class="meta-row">
-            <span id="duration-hint" class="muted">当前计划游玩：6 小时（360 分钟）</span>
+            <span id="duration-hint" class="muted">Planned visit: 6 hr (360 min)</span>
           </div>
-          <div class="preset-row" aria-label="快捷游玩时段">
-            <button type="button" class="preset-btn" data-start="10:00" data-end="14:00">上午半天</button>
-            <button type="button" class="preset-btn active" data-start="10:00" data-end="16:00">标准 6 小时</button>
-            <button type="button" class="preset-btn" data-start="10:00" data-end="19:00">全天畅玩</button>
-            <button type="button" class="preset-btn" data-start="13:00" data-end="20:00">午后场</button>
+          <div class="preset-row" aria-label="Quick visit duration presets">
+            <button type="button" class="preset-btn" data-start="10:00" data-end="14:00">Morning (4h)</button>
+            <button type="button" class="preset-btn active" data-start="10:00" data-end="16:00">Standard (6h)</button>
+            <button type="button" class="preset-btn" data-start="10:00" data-end="19:00">Full Day (9h)</button>
+            <button type="button" class="preset-btn" data-start="13:00" data-end="20:00">Afternoon (7h)</button>
           </div>
           <p id="time-error" class="field-error" hidden></p>
         </div>
 
-        <!-- 日期类型 -->
-        <label for="day">日期类型（对应历史均值排队数据）
+        <!-- Day Type -->
+        <label for="day">Day Type (Historical Average Wait Times)
           <select id="day">
-            <option value="weekday">工作日（Weekday）</option>
-            <option value="weekend">周末（Weekend）</option>
-            <option value="public_holiday">节假日（Public Holiday）</option>
+            <option value="weekday">Weekday</option>
+            <option value="weekend">Weekend</option>
+            <option value="public_holiday">Public Holiday</option>
           </select>
         </label>
 
-        <!-- 按主题筛选 -->
-        <label for="theme">按主题区域筛选设施
+        <!-- Theme Filter -->
+        <label for="theme">Filter by Themed Zone
           <select id="theme">
-            <option value="">全部主题区域</option>
+            <option value="">All Themed Zones</option>
           </select>
         </label>
 
-        <!-- 必玩项目勾选 + 已选常驻标签 -->
+        <!-- Must-Play Attractions & Persistent Tags -->
         <fieldset id="must-fieldset">
-          <legend>必玩项目（至少选 1 项，<span id="selected-count">已选 0 项</span>）</legend>
+          <legend>Must-Play Attractions (At least 1, <span id="selected-count">0 selected</span>)</legend>
           <div id="selected-tags" class="selected-tags" hidden></div>
           <div id="attractions" class="choices"></div>
           <p id="selection-error" class="field-error" hidden></p>
         </fieldset>
 
-        <!-- 模拟停运情景 -->
+        <!-- Simulated Closure Toggle -->
         <label class="check closure-box">
           <input id="closure" type="checkbox">
-          <span>模拟设施临时停运情景</span>
+          <span>Simulate temporary ride closure</span>
         </label>
 
-        <!-- 操作按钮 -->
+        <!-- Actions -->
         <div class="form-actions">
-          <button id="reset-btn" type="button" class="btn-secondary">重置条件</button>
-          <button id="submit" type="submit" disabled>生成路线</button>
+          <button id="reset-btn" type="button" class="btn-secondary">Reset</button>
+          <button id="submit" type="submit" disabled>Plan Route</button>
         </div>
       </form>
 
       <p id="feedback" class="feedback" role="status" hidden></p>
     </section>
 
-    <!-- 6 号：右侧推荐行程与地图面板 -->
+    <!-- Member 6: Itinerary & Map Panel -->
     <section class="panel" aria-labelledby="itinerary">
-      <h2 id="itinerary">推荐行程</h2>
-      <p class="muted">排队时间为历史日期类型均值。演出采用历史场次示例。</p>
+      <h2 id="itinerary">Recommended Itinerary</h2>
+      <p class="muted">Wait times are based on historical averages by day type. Shows use sample schedules.</p>
       <div id="modes" class="modes" hidden>
-        <button type="button" data-mode="relaxed" aria-pressed="false">轻松</button>
-        <button type="button" data-mode="full" aria-pressed="false">充实</button>
+        <button type="button" data-mode="relaxed" aria-pressed="false">Relaxed</button>
+        <button type="button" data-mode="full" aria-pressed="false">Full</button>
       </div>
       <p id="summary" aria-live="polite"></p>
       <div id="map" class="map"></div>
-      <p class="muted">连线表示到访顺序，入口位置为示意。</p>
+      <p class="muted">Lines indicate visit order; entrance position is illustrative.</p>
       <ol id="stops" class="stops"></ol>
     </section>
   </main>

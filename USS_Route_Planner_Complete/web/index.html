@@ -94,17 +94,56 @@
     </section>
 
     <!-- Member 6: Itinerary & Map Panel -->
-    <section class="panel" aria-labelledby="itinerary">
-      <h2 id="itinerary">Recommended Itinerary</h2>
-      <p class="muted">Wait forecasts use historical profiles and simulated observations available at entry time. Shows use sample schedules.</p>
-      <div id="modes" class="modes" hidden>
-        <button type="button" data-mode="relaxed" aria-pressed="false">Relaxed</button>
-        <button type="button" data-mode="full" aria-pressed="false">Full</button>
+    <section class="panel result-panel" aria-labelledby="itinerary" data-active-mode="relaxed">
+      <div class="panel-head result-head">
+        <div>
+          <h2 id="itinerary">Recommended Itinerary</h2>
+          <p class="muted result-subtitle">Wait forecasts use historical profiles and simulated observations available at entry time. Shows use sample schedules.</p>
+        </div>
+        <div id="result-badges" class="result-badges" hidden></div>
       </div>
-      <p id="summary" aria-live="polite"></p>
-      <div id="map" class="map"></div>
-      <p class="muted">Lines indicate visit order; entrance position is illustrative.</p>
-      <ol id="stops" class="stops"></ol>
+
+      <div id="modes" class="modes" role="tablist" aria-label="Itinerary modes" hidden>
+        <button type="button" class="mode-tab" data-mode="relaxed" role="tab" aria-pressed="false" aria-selected="false">
+          <span class="mode-tab-title">Relaxed</span>
+          <span class="mode-tab-meta" data-mode-meta="relaxed">15 min rest buffer</span>
+        </button>
+        <button type="button" class="mode-tab" data-mode="full" role="tab" aria-pressed="false" aria-selected="false">
+          <span class="mode-tab-title">Full</span>
+          <span class="mode-tab-meta" data-mode-meta="full">Max attractions</span>
+        </button>
+      </div>
+
+      <!-- Accessible live summary & structured alert / KPI cards -->
+      <p id="summary" class="sr-summary" aria-live="polite" hidden></p>
+      <div id="route-alert" class="route-alert" role="status" hidden></div>
+      <div id="kpi-strip" class="kpi-strip" hidden></div>
+
+      <!-- Visit Order Bar + Interactive USS Map -->
+      <div class="map-section">
+        <div class="section-bar">
+          <span class="section-bar-title">Park Route Map</span>
+          <div class="section-bar-actions">
+            <span id="map-hint" class="muted">Tap any node to inspect details</span>
+            <button type="button" id="map-zoom-btn" class="map-zoom-btn" aria-pressed="false">Zoom Map</button>
+          </div>
+        </div>
+        <div id="order-strip" class="order-strip" hidden></div>
+        <div id="map" class="map"></div>
+        <div id="map-legend" class="map-legend"></div>
+        <p class="muted map-footnote">Dashed arrows and numbered badges indicate visit order; entrance position is illustrative.</p>
+        <div id="node-detail" class="node-detail" hidden></div>
+      </div>
+
+      <!-- Stop-by-Stop Itinerary Timeline -->
+      <div id="stops-section" class="stops-section" hidden>
+        <div class="section-bar">
+          <span id="stops-title" class="section-bar-title">Stop-by-Stop Schedule</span>
+          <span class="muted">Tap a card to sync with map</span>
+        </div>
+        <div id="origin-banner" class="origin-banner" hidden></div>
+        <ol id="stops" class="stops"></ol>
+      </div>
     </section>
   </main>
 </body>

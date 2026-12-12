@@ -29,7 +29,7 @@ from algorithms.a_star import search as a_star
 from algorithms.genetic_algorithm import ga
 from algorithms.simulated_annealing import sa
 from algorithms.sa_decision_tree import search as sa_dt
-from algorithms.sa_mlp import search as sa_mlp
+from algorithms.sa_mlp import search as search_sa_mlp
 
 NAMES = ['Greedy', 'DFS + Pruning', 'A*', 'GA', 'SA', 'SA + Decision Tree', 'SA + MLP']
 SEEDS = [11, 42, 101, 2026]
@@ -49,7 +49,7 @@ def run_algorithm(p, name, seed, dt, nn):
     if name == 'SA + Decision Tree':
         return sa_dt(p, seed, dt), False
     if name == 'SA + MLP':
-        return sa_mlp(p, seed, nn), False
+        return search_sa_mlp(p, seed, nn), False
     raise ValueError('Unknown algorithm: ' + name)
 
 def make_case(case, seed, weekday, mode):

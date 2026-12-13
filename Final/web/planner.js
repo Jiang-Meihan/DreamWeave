@@ -427,7 +427,6 @@
       resultBadgesEl.append(span);
     };
 
-    if (response.algorithmLabel) addBadge(response.algorithmLabel, "is-algo");
     if (response.visitDate) addBadge(response.visitDate);
     if (response.dayTypeLabel) {
       addBadge(response.dayTypeLabel, response.dayType === "public_holiday" ? "is-holiday" : "");
@@ -933,7 +932,7 @@
     const chosenMode = getChosenFormMode();
     submit.disabled = true;
     submit.textContent = "Generating…";
-    setFeedback("Running SA + MLP route optimization for Full Mode and Relaxed Mode…", "loading");
+    setFeedback("Generating routes for Full Mode and Relaxed Mode…", "loading");
 
     const reqBody = {
       visitDate: visitDateInput.value,

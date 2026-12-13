@@ -38,14 +38,14 @@
   const MODE_META = {
     full: {
       label: "Full Mode",
-      accent: "#ea580c",
+      accent: "#2563eb",
       description:
         "Experience as many attractions as possible within your available time. The system prioritizes a greater number of attractions and shorter total visiting time.",
       objectiveNote: "Primary objective: Maximize total attractions; tie-break by shortest total visiting time."
     },
     relaxed: {
       label: "Relaxed Mode",
-      accent: "#2563eb",
+      accent: "#0f766e",
       description:
         "Enjoy more attractions at a comfortable pace, with scheduled rest periods, shorter queues for optional attractions, and reduced unnecessary waiting and walking.",
       objectiveNote: "Primary objective: Maximize total attractions under comfort constraints (≥ 15 min rest, optional wait ≤ 20 min); tie-break by minimum waiting + walking time."
@@ -641,11 +641,15 @@
         const chip = document.createElement("button");
         chip.type = "button";
         chip.className = "order-chip";
-        if (s.isRequired) chip.classList.add("is-required-chip");
         if (selectedNodeId === s.attractionId) chip.classList.add("is-selected");
-        const isShowStop = s.nodeType === "SHOW" || projectNodes.get(s.attractionId)?.nodeType === "SHOW";
+        const stopNode = projectNodes.get(s.attractionId);
+        const zoneMeta = stopNode ? window.ParkMapRenderer.getZoneMeta(mapData, stopNode.zoneId) : null;
+        const isShowStop = s.nodeType === "SHOW" || stopNode?.nodeType === "SHOW";
         const num = document.createElement("span");
         num.className = "order-num";
+        if (zoneMeta && selectedNodeId !== s.attractionId) {
+          num.style.background = zoneMeta.color;
+        }
         num.textContent = String(s.stopOrder);
         chip.append(
           num,

@@ -59,10 +59,13 @@ header.shell {
 
 .header-top {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
-  gap: 1rem;
-  flex-wrap: wrap;
+  gap: clamp(.65rem, 2vw, 1rem);
+}
+
+.header-top > div {
+  min-width: 0;
 }
 
 header h1 {
@@ -78,16 +81,16 @@ header p {
   line-height: 1.45;
 }
 
-.header-engine-pill {
-  align-self: center;
-  font-size: .78rem;
-  font-weight: 800;
-  padding: .34rem .82rem;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.16);
-  border: 1px solid rgba(255, 255, 255, 0.32);
-  color: #ffffff;
-  white-space: nowrap;
+.header-logo {
+  display: block;
+  flex: none;
+  width: clamp(3rem, 8vw, 4.5rem);
+  height: auto;
+  aspect-ratio: 1;
+  padding: clamp(.3rem, 1vw, .45rem);
+  border-radius: 50%;
+  background: #fff;
+  object-fit: contain;
 }
 
 h2, h3, p { margin: 0 0 .75rem; }

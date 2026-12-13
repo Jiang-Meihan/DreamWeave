@@ -35,7 +35,10 @@ OUTPUT = Path(__file__).resolve().parent / "output"
 DEMO_SEED = 2026
 GUIDANCE_MODEL_GIT_BLOB = "3d8cc592f98b4b1173dd4d77a724169c7f32d171"
 
-# Official Singapore Public Holidays (2023–2026) for automatic visit-date classification
+FIRST_HOLIDAY_YEAR = 2023
+LAST_HOLIDAY_YEAR = 2027
+
+# Official Singapore public holidays for automatic visit-date classification.
 SG_PUBLIC_HOLIDAYS = {
     # 2023
     "2023-01-01": "New Year's Day",
@@ -93,6 +96,19 @@ SG_PUBLIC_HOLIDAYS = {
     "2026-11-08": "Deepavali",
     "2026-11-09": "Deepavali (Observed)",
     "2026-12-25": "Christmas Day",
+    # 2027: https://www.mom.gov.sg/newsroom/press-releases/2026/0618-public-holidays-for-2027
+    "2027-01-01": "New Year's Day",
+    "2027-02-06": "Chinese New Year",
+    "2027-02-07": "Chinese New Year",
+    "2027-02-08": "Chinese New Year (Observed)",
+    "2027-03-10": "Hari Raya Puasa",
+    "2027-03-26": "Good Friday",
+    "2027-05-01": "Labour Day",
+    "2027-05-17": "Hari Raya Haji",
+    "2027-05-20": "Vesak Day",
+    "2027-08-09": "National Day",
+    "2027-10-28": "Deepavali",
+    "2027-12-25": "Christmas Day",
 }
 
 WEEKDAY_NAMES = ("Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday")
@@ -106,6 +122,10 @@ def classify_visit_date(date_text):
         if not isinstance(date_text, str) or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", date_text):
             raise ValueError("Use YYYY-MM-DD for visitDate.")
         d = date.fromisoformat(date_text)
+    if not FIRST_HOLIDAY_YEAR <= d.year <= LAST_HOLIDAY_YEAR:
+        raise ValueError(
+            f"Choose a visit date from {FIRST_HOLIDAY_YEAR} through {LAST_HOLIDAY_YEAR}."
+        )
     iso = d.isoformat()
     dow = d.weekday()  # 0=Mon .. 6=Sun
     holiday_name = SG_PUBLIC_HOLIDAYS.get(iso)

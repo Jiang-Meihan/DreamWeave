@@ -33,6 +33,25 @@ class FinalPlannerWebTest(unittest.TestCase):
         self.assertEqual(ph["dayType"], "public_holiday")
         self.assertEqual(ph["dayCode"], 7)
 
+    def test_public_holiday_calendar_coverage(self):
+        for day in ("2027-02-08", "2027-08-09"):
+            with self.subTest(day=day):
+                result = self.client.get(f"/api/v1/day-type?date={day}")
+                self.assertEqual(result.status_code, 200)
+                self.assertEqual(result.get_json()["dayType"], "public_holiday")
+
+        result = self.client.get("/api/v1/day-type?date=2027-01-04")
+        self.assertEqual(result.get_json()["dayType"], "weekday")
+
+        for day in ("2022-12-31", "2028-01-01"):
+            with self.subTest(day=day):
+                for result in (
+                    self.client.get(f"/api/v1/day-type?date={day}"),
+                    self.recommend(visitDate=day),
+                ):
+                    self.assertEqual(result.status_code, 400)
+                    self.assertEqual(result.get_json()["error"]["code"], "INVALID_DATE")
+
     def test_sa_mlp_full_and_relaxed_metrics(self):
         resp = self.recommend()
         self.assertEqual(resp.status_code, 200)

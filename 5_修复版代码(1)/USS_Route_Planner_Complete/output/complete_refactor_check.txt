@@ -1,0 +1,33 @@
+Current refactor verification (relative to USS_Route_Planner_Reorganized):
+- Seven algorithms imported directly; no heuristics.py, id3.py, dfs.py or root main.py.
+- All 64 original simulated worlds rerun, both modes, four search seeds, seven algorithms: all 3,584 paired rows and all 19 fields exactly matched the previous algorithm_comparison.csv.
+- Both freshly trained risk models reproduced all 25,000 classification entries per model and the original risk_validation.csv, risk_test.csv and risk_data_counts.csv values.
+- 3/3 small fixed-prediction exhaustive optimality checks matched DFS + Pruning.
+- Optional single-route demonstration passed; original demo outputs restored.
+- 3,584 recorded route constraints checked (zero detected errors).
+- Original data, rules and output files retained; this verification log is the only newly added output file.
+- MLP reached the original 300-iteration cap without full convergence. No changes to optimizer, hyperparameters, search budgets or original metrics.
+
+Execution log:
+Both prediction tables exactly match 25,000 original entries each.
+PASS 4/64 worlds, 224 rows, all 19 fields exact
+PASS 8/64 worlds, 448 rows, all 19 fields exact
+PASS 12/64 worlds, 672 rows, all 19 fields exact
+PASS 16/64 worlds, 896 rows, all 19 fields exact
+PASS 20/64 worlds, 1120 rows, all 19 fields exact
+PASS 24/64 worlds, 1344 rows, all 19 fields exact
+PASS 28/64 worlds, 1568 rows, all 19 fields exact
+PASS 32/64 worlds, 1792 rows, all 19 fields exact
+PASS 36/64 worlds, 2016 rows, all 19 fields exact
+PASS 40/64 worlds, 2240 rows, all 19 fields exact
+PASS 44/64 worlds, 2464 rows, all 19 fields exact
+PASS 48/64 worlds, 2688 rows, all 19 fields exact
+PASS 52/64 worlds, 2912 rows, all 19 fields exact
+PASS 56/64 worlds, 3136 rows, all 19 fields exact
+PASS 60/64 worlds, 3360 rows, all 19 fields exact
+PASS 64/64 worlds, 3584 rows, all 19 fields exact
+/opt/pyvenv/lib/python3.13/site-packages/sklearn/neural_network/_multilayer_perceptron.py:785: ConvergenceWarning: Stochastic Optimizer: Maximum iterations (300) reached and the optimization hasn't converged yet.
+  warnings.warn(
+Risk trained 7248 2651 depth 3
+PASS fresh training: identical prediction tables and 3 metrics CSVs.
+ALL PASSED

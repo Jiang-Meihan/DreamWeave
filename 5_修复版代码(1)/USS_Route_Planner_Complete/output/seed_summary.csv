@@ -1,0 +1,57 @@
+﻿mode,algorithm,algorithm_seed,success_rate,avg_completed
+full,A*,11,0.5,8.65625
+full,A*,42,0.5,8.65625
+full,A*,101,0.5,8.65625
+full,A*,2026,0.5,8.65625
+full,DFS + Pruning,11,0.671875,10.203125
+full,DFS + Pruning,42,0.671875,10.203125
+full,DFS + Pruning,101,0.671875,10.203125
+full,DFS + Pruning,2026,0.671875,10.203125
+full,GA,11,0.71875,10.765625
+full,GA,42,0.625,10.546875
+full,GA,101,0.71875,10.859375
+full,GA,2026,0.6875,10.625
+full,Greedy,11,0.46875,8.328125
+full,Greedy,42,0.46875,8.328125
+full,Greedy,101,0.46875,8.328125
+full,Greedy,2026,0.46875,8.328125
+full,SA,11,0.703125,11.359375
+full,SA,42,0.6875,11.140625
+full,SA,101,0.640625,10.984375
+full,SA,2026,0.765625,11.5625
+full,SA + Decision Tree,11,0.71875,11.171875
+full,SA + Decision Tree,42,0.75,11.3125
+full,SA + Decision Tree,101,0.640625,10.921875
+full,SA + Decision Tree,2026,0.71875,11.09375
+full,SA + MLP,11,0.734375,11.3125
+full,SA + MLP,42,0.6875,10.953125
+full,SA + MLP,101,0.703125,11.140625
+full,SA + MLP,2026,0.71875,11.265625
+relaxed,A*,11,0.5625,3.3125
+relaxed,A*,42,0.5625,3.3125
+relaxed,A*,101,0.5625,3.3125
+relaxed,A*,2026,0.5625,3.3125
+relaxed,DFS + Pruning,11,0.671875,3.9375
+relaxed,DFS + Pruning,42,0.671875,3.9375
+relaxed,DFS + Pruning,101,0.671875,3.9375
+relaxed,DFS + Pruning,2026,0.671875,3.9375
+relaxed,GA,11,0.671875,4.140625
+relaxed,GA,42,0.65625,3.984375
+relaxed,GA,101,0.671875,4.046875
+relaxed,GA,2026,0.703125,4.140625
+relaxed,Greedy,11,0.484375,3.3125
+relaxed,Greedy,42,0.484375,3.3125
+relaxed,Greedy,101,0.484375,3.3125
+relaxed,Greedy,2026,0.484375,3.3125
+relaxed,SA,11,0.703125,4.1875
+relaxed,SA,42,0.6875,4.203125
+relaxed,SA,101,0.671875,4.09375
+relaxed,SA,2026,0.6875,4.1875
+relaxed,SA + Decision Tree,11,0.6875,3.765625
+relaxed,SA + Decision Tree,42,0.6875,3.875
+relaxed,SA + Decision Tree,101,0.671875,3.75
+relaxed,SA + Decision Tree,2026,0.671875,3.828125
+relaxed,SA + MLP,11,0.703125,3.515625
+relaxed,SA + MLP,42,0.734375,3.609375
+relaxed,SA + MLP,101,0.71875,3.53125
+relaxed,SA + MLP,2026,0.703125,3.59375

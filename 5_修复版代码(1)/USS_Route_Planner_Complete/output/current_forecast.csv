@@ -1,0 +1,295 @@
+﻿ride,time,type,waiting_minutes
+Revenge of the Mummy,10:00,Released simulated observation,8.9
+Revenge of the Mummy,10:30,Released simulated observation,9.57
+Revenge of the Mummy,11:00,Released simulated observation,7.12
+Revenge of the Mummy,11:30,Released simulated observation,9.06
+Revenge of the Mummy,12:00,Forecast,17.932101932367146
+Revenge of the Mummy,12:30,Forecast,27.725290342789595
+Revenge of the Mummy,13:00,Forecast,35.890390408392435
+Revenge of the Mummy,13:30,Forecast,41.068331847133564
+Revenge of the Mummy,14:00,Forecast,40.59806079346779
+Revenge of the Mummy,14:30,Forecast,41.62028784466039
+Revenge of the Mummy,15:00,Forecast,40.01353308403698
+Revenge of the Mummy,15:30,Forecast,34.72952244510294
+Revenge of the Mummy,16:00,Forecast,28.073749875438942
+Revenge of the Mummy,16:30,Forecast,22.706633493413882
+Revenge of the Mummy,17:00,Forecast,19.13170761833797
+Revenge of the Mummy,17:30,Forecast,13.247788975587273
+Revenge of the Mummy,18:00,Forecast,8.598620629249181
+Revenge of the Mummy,18:30,Forecast,4.992827534861805
+Revenge of the Mummy,19:00,Forecast,4.710003404632533
+Revenge of the Mummy,19:30,Forecast,4.753502893937654
+Revenge of the Mummy,20:00,Forecast,11.457277459847004
+Battlestar Galactica: HUMAN,10:00,Released simulated observation,7.32
+Battlestar Galactica: HUMAN,10:30,Released simulated observation,20.64
+Battlestar Galactica: HUMAN,11:00,Released simulated observation,10.3
+Battlestar Galactica: HUMAN,11:30,Released simulated observation,6.28
+Battlestar Galactica: HUMAN,12:00,Forecast,26.014890841813127
+Battlestar Galactica: HUMAN,12:30,Forecast,41.59589125809436
+Battlestar Galactica: HUMAN,13:00,Forecast,48.77651820767808
+Battlestar Galactica: HUMAN,13:30,Forecast,52.68704047652637
+Battlestar Galactica: HUMAN,14:00,Forecast,52.82581928016305
+Battlestar Galactica: HUMAN,14:30,Forecast,52.802761605529895
+Battlestar Galactica: HUMAN,15:00,Forecast,52.27119064073682
+Battlestar Galactica: HUMAN,15:30,Forecast,45.94302569477795
+Battlestar Galactica: HUMAN,16:00,Forecast,41.480582710126484
+Battlestar Galactica: HUMAN,16:30,Forecast,41.232864868824905
+Battlestar Galactica: HUMAN,17:00,Forecast,42.32717506426999
+Battlestar Galactica: HUMAN,17:30,Forecast,35.725489048531934
+Battlestar Galactica: HUMAN,18:00,Forecast,7.299775447349701
+Battlestar Galactica: HUMAN,18:30,Forecast,5.028434130247247
+Battlestar Galactica: HUMAN,19:00,Forecast,2.899169010710159
+Battlestar Galactica: HUMAN,19:30,Forecast,3.2142936591036353
+Battlestar Galactica: HUMAN,20:00,Forecast,13.794232943571426
+Battlestar Galactica: CYLON,10:00,Released simulated observation,6.0
+Battlestar Galactica: CYLON,10:30,Released simulated observation,17.9
+Battlestar Galactica: CYLON,11:00,Released simulated observation,10.69
+Battlestar Galactica: CYLON,11:30,Released simulated observation,18.17
+Battlestar Galactica: CYLON,12:00,Forecast,35.5915
+Battlestar Galactica: CYLON,12:30,Forecast,47.56118611111111
+Battlestar Galactica: CYLON,13:00,Forecast,51.67421495772947
+Battlestar Galactica: CYLON,13:30,Forecast,52.108213148852656
+Battlestar Galactica: CYLON,14:00,Forecast,48.678097272731975
+Battlestar Galactica: CYLON,14:30,Forecast,46.198723107354084
+Battlestar Galactica: CYLON,15:00,Forecast,46.61769123699567
+Battlestar Galactica: CYLON,15:30,Forecast,47.3633153292241
+Battlestar Galactica: CYLON,16:00,Forecast,45.14352914095158
+Battlestar Galactica: CYLON,16:30,Forecast,44.41029976980885
+Battlestar Galactica: CYLON,17:00,Forecast,49.88624924878196
+Battlestar Galactica: CYLON,17:30,Forecast,47.862482694798004
+Battlestar Galactica: CYLON,18:00,Forecast,31.72602695724497
+Battlestar Galactica: CYLON,18:30,Forecast,26.201022913658225
+Battlestar Galactica: CYLON,19:00,Forecast,21.264202809942823
+Battlestar Galactica: CYLON,19:30,Forecast,4.422739055118067
+Battlestar Galactica: CYLON,20:00,Forecast,32.442128196850355
+Accelerator,10:00,Released simulated observation,4.75
+Accelerator,10:30,Released simulated observation,10.31
+Accelerator,11:00,Released simulated observation,10.21
+Accelerator,11:30,Released simulated observation,8.81
+Accelerator,12:00,Forecast,19.698706521739133
+Accelerator,12:30,Forecast,25.12355826780759
+Accelerator,13:00,Forecast,27.788545804232193
+Accelerator,13:30,Forecast,28.475912869767583
+Accelerator,14:00,Forecast,26.86030253504712
+Accelerator,14:30,Forecast,24.60156566542835
+Accelerator,15:00,Forecast,22.873675969278406
+Accelerator,15:30,Forecast,21.494937576250706
+Accelerator,16:00,Forecast,18.851633110025862
+Accelerator,16:30,Forecast,16.32856899458582
+Accelerator,17:00,Forecast,14.726019207707974
+Accelerator,17:30,Forecast,13.3645266255551
+Accelerator,18:00,Forecast,8.40054530614044
+Accelerator,18:30,Forecast,8.490463510219374
+Accelerator,19:00,Forecast,9.566893983686468
+Accelerator,19:30,Forecast,9.631859886133498
+Accelerator,20:00,Forecast,4.687080903213474
+TRANSFORMERS The Ride: The Ultimate 3D Battle,10:00,Released simulated observation,10.31
+TRANSFORMERS The Ride: The Ultimate 3D Battle,10:30,Released simulated observation,38.29
+TRANSFORMERS The Ride: The Ultimate 3D Battle,11:00,Released simulated observation,39.87
+TRANSFORMERS The Ride: The Ultimate 3D Battle,11:30,Released simulated observation,68.48
+TRANSFORMERS The Ride: The Ultimate 3D Battle,12:00,Forecast,85.0693850422833
+TRANSFORMERS The Ride: The Ultimate 3D Battle,12:30,Forecast,85.71074261363637
+TRANSFORMERS The Ride: The Ultimate 3D Battle,13:00,Forecast,80.46769940340909
+TRANSFORMERS The Ride: The Ultimate 3D Battle,13:30,Forecast,71.5038399474432
+TRANSFORMERS The Ride: The Ultimate 3D Battle,14:00,Forecast,59.52147986441762
+TRANSFORMERS The Ride: The Ultimate 3D Battle,14:30,Forecast,48.58909574506539
+TRANSFORMERS The Ride: The Ultimate 3D Battle,15:00,Forecast,36.434853334525094
+TRANSFORMERS The Ride: The Ultimate 3D Battle,15:30,Forecast,31.84884734810493
+TRANSFORMERS The Ride: The Ultimate 3D Battle,16:00,Forecast,29.87965760852655
+TRANSFORMERS The Ride: The Ultimate 3D Battle,16:30,Forecast,25.415173252961857
+TRANSFORMERS The Ride: The Ultimate 3D Battle,17:00,Forecast,20.82361155073187
+TRANSFORMERS The Ride: The Ultimate 3D Battle,17:30,Forecast,15.478636259563524
+TRANSFORMERS The Ride: The Ultimate 3D Battle,18:00,Forecast,11.042948928737106
+TRANSFORMERS The Ride: The Ultimate 3D Battle,18:30,Forecast,13.70250658942654
+TRANSFORMERS The Ride: The Ultimate 3D Battle,19:00,Forecast,20.03103060101256
+TRANSFORMERS The Ride: The Ultimate 3D Battle,19:30,Forecast,20.026376010860673
+TRANSFORMERS The Ride: The Ultimate 3D Battle,20:00,Forecast,20.182419609231573
+Canopy Flyer,10:00,Released simulated observation,5.96
+Canopy Flyer,10:30,Released simulated observation,8.18
+Canopy Flyer,11:00,Released simulated observation,5.95
+Canopy Flyer,11:30,Released simulated observation,10.15
+Canopy Flyer,12:00,Forecast,22.48618888888889
+Canopy Flyer,12:30,Forecast,30.0795948989899
+Canopy Flyer,13:00,Forecast,34.602597583333335
+Canopy Flyer,13:30,Forecast,39.3271948145202
+Canopy Flyer,14:00,Forecast,42.57943007437177
+Canopy Flyer,14:30,Forecast,44.221608586471824
+Canopy Flyer,15:00,Forecast,45.26868125198942
+Canopy Flyer,15:30,Forecast,46.525361196919306
+Canopy Flyer,16:00,Forecast,44.4843596781353
+Canopy Flyer,16:30,Forecast,42.15243299914228
+Canopy Flyer,17:00,Forecast,40.92012137094925
+Canopy Flyer,17:30,Forecast,37.62176012996383
+Canopy Flyer,18:00,Forecast,26.080306921280062
+Canopy Flyer,18:30,Forecast,18.044660883088056
+Canopy Flyer,19:00,Forecast,9.991836750624847
+Canopy Flyer,19:30,Forecast,4.640311238031121
+Canopy Flyer,20:00,Forecast,20.064264552326453
+Dino-Soarin,10:00,Released simulated observation,11.0
+Dino-Soarin,10:30,Released simulated observation,11.63
+Dino-Soarin,11:00,Released simulated observation,6.9
+Dino-Soarin,11:30,Released simulated observation,5.23
+Dino-Soarin,12:00,Forecast,8.957347826086957
+Dino-Soarin,12:30,Forecast,18.827778260869568
+Dino-Soarin,13:00,Forecast,24.623905
+Dino-Soarin,13:30,Forecast,27.85928664130435
+Dino-Soarin,14:00,Forecast,31.993578427717384
+Dino-Soarin,14:30,Forecast,35.64113948964674
+Dino-Soarin,15:00,Forecast,36.95184779325286
+Dino-Soarin,15:30,Forecast,37.00193729093161
+Dino-Soarin,16:00,Forecast,33.97586457168801
+Dino-Soarin,16:30,Forecast,30.965071842456545
+Dino-Soarin,17:00,Forecast,26.41389722727575
+Dino-Soarin,17:30,Forecast,23.217668624601348
+Dino-Soarin,18:00,Forecast,11.7583992832921
+Dino-Soarin,18:30,Forecast,11.044639390798284
+Dino-Soarin,19:00,Forecast,6.075443482178542
+Dino-Soarin,19:30,Forecast,4.851626959851761
+Dino-Soarin,20:00,Forecast,15.059438471429555
+Jurassic Park Rapids Adventure,10:00,Released simulated observation,5.82
+Jurassic Park Rapids Adventure,10:30,Released simulated observation,10.63
+Jurassic Park Rapids Adventure,11:00,Released simulated observation,12.28
+Jurassic Park Rapids Adventure,11:30,Released simulated observation,7.91
+Jurassic Park Rapids Adventure,12:00,Forecast,16.457852525252523
+Jurassic Park Rapids Adventure,12:30,Forecast,30.695300130023632
+Jurassic Park Rapids Adventure,13:00,Forecast,45.22602638711583
+Jurassic Park Rapids Adventure,13:30,Forecast,53.58355859926124
+Jurassic Park Rapids Adventure,14:00,Forecast,58.04884395830822
+Jurassic Park Rapids Adventure,14:30,Forecast,61.22166861340565
+Jurassic Park Rapids Adventure,15:00,Forecast,64.63472365736318
+Jurassic Park Rapids Adventure,15:30,Forecast,68.58452350796819
+Jurassic Park Rapids Adventure,16:00,Forecast,63.8930602916712
+Jurassic Park Rapids Adventure,16:30,Forecast,60.37596295004819
+Jurassic Park Rapids Adventure,17:00,Forecast,58.138913492343384
+Jurassic Park Rapids Adventure,17:30,Forecast,49.07515038875766
+Jurassic Park Rapids Adventure,18:00,Forecast,35.773691783932385
+Jurassic Park Rapids Adventure,18:30,Forecast,29.807638016342533
+Jurassic Park Rapids Adventure,19:00,Forecast,31.503158980557814
+Jurassic Park Rapids Adventure,19:30,Forecast,29.861018466807472
+Jurassic Park Rapids Adventure,20:00,Forecast,8.02964347456413
+Shrek 4-D Adventure,10:00,Released simulated observation,21.99
+Shrek 4-D Adventure,10:30,Released simulated observation,21.11
+Shrek 4-D Adventure,11:00,Released simulated observation,18.97
+Shrek 4-D Adventure,11:30,Released simulated observation,21.37
+Shrek 4-D Adventure,12:00,Forecast,21.1645
+Shrek 4-D Adventure,12:30,Forecast,20.989825
+Shrek 4-D Adventure,13:00,Forecast,20.84135125
+Shrek 4-D Adventure,13:30,Forecast,21.18026484156977
+Shrek 4-D Adventure,14:00,Forecast,21.07299255719477
+Shrek 4-D Adventure,14:30,Forecast,20.98181111547602
+Shrek 4-D Adventure,15:00,Forecast,20.994666801421502
+Shrek 4-D Adventure,15:30,Forecast,21.303544577443052
+Shrek 4-D Adventure,16:00,Forecast,21.247547774547524
+Shrek 4-D Adventure,16:30,Forecast,21.199950492086327
+Shrek 4-D Adventure,17:00,Forecast,21.254901269495797
+Shrek 4-D Adventure,17:30,Forecast,21.111621207276556
+Shrek 4-D Adventure,18:00,Forecast,20.165640526185072
+Shrek 4-D Adventure,18:30,Forecast,20.14079444725731
+Shrek 4-D Adventure,19:00,Forecast,20.119675280168714
+Shrek 4-D Adventure,19:30,Forecast,20.10172398814341
+Shrek 4-D Adventure,20:00,Forecast,21.19757650103301
+Enchanted Airways,10:00,Released simulated observation,7.37
+Enchanted Airways,10:30,Released simulated observation,8.5
+Enchanted Airways,11:00,Released simulated observation,8.56
+Enchanted Airways,11:30,Released simulated observation,13.21
+Enchanted Airways,12:00,Forecast,14.615429175475686
+Enchanted Airways,12:30,Forecast,15.676944344608877
+Enchanted Airways,13:00,Forecast,15.758448147463003
+Enchanted Airways,13:30,Forecast,15.894476379889003
+Enchanted Airways,14:00,Forecast,17.109469034956394
+Enchanted Airways,14:30,Forecast,18.754476798106168
+Enchanted Airways,15:00,Forecast,20.41197044752343
+Enchanted Airways,15:30,Forecast,22.397930694348414
+Enchanted Airways,16:00,Forecast,20.420021217046042
+Enchanted Airways,16:30,Forecast,19.88056348903459
+Enchanted Airways,17:00,Forecast,18.213312881763315
+Enchanted Airways,17:30,Forecast,16.440758257191128
+Enchanted Airways,18:00,Forecast,8.268607018612459
+Enchanted Airways,18:30,Forecast,7.72831596582059
+Enchanted Airways,19:00,Forecast,5.194068570947501
+Enchanted Airways,19:30,Forecast,5.164958285305376
+Enchanted Airways,20:00,Forecast,7.397297875842904
+Puss In Boots' Giant Journey,10:00,Released simulated observation,7.78
+Puss In Boots' Giant Journey,10:30,Released simulated observation,5.03
+Puss In Boots' Giant Journey,11:00,Released simulated observation,5.33
+Puss In Boots' Giant Journey,11:30,Released simulated observation,7.16
+Puss In Boots' Giant Journey,12:00,Forecast,17.516948025551688
+Puss In Boots' Giant Journey,12:30,Forecast,28.91705216318234
+Puss In Boots' Giant Journey,13:00,Forecast,34.313790505952376
+Puss In Boots' Giant Journey,13:30,Forecast,37.70804335863095
+Puss In Boots' Giant Journey,14:00,Forecast,46.805217807217254
+Puss In Boots' Giant Journey,14:30,Forecast,52.032030374229905
+Puss In Boots' Giant Journey,15:00,Forecast,52.28299962761923
+Puss In Boots' Giant Journey,15:30,Forecast,50.89012170728588
+Puss In Boots' Giant Journey,16:00,Forecast,49.89925821309775
+Puss In Boots' Giant Journey,16:30,Forecast,48.40484567160928
+Puss In Boots' Giant Journey,17:00,Forecast,44.80431347981255
+Puss In Boots' Giant Journey,17:30,Forecast,39.39491270408691
+Puss In Boots' Giant Journey,18:00,Forecast,18.09498135402943
+Puss In Boots' Giant Journey,18:30,Forecast,15.462834150925017
+Puss In Boots' Giant Journey,19:00,Forecast,6.217309028286264
+Puss In Boots' Giant Journey,19:30,Forecast,4.853212674043324
+Puss In Boots' Giant Journey,20:00,Forecast,17.582730772936824
+Magic Potion Spin,10:00,Released simulated observation,7.7
+Magic Potion Spin,10:30,Released simulated observation,10.53
+Magic Potion Spin,11:00,Released simulated observation,11.11
+Magic Potion Spin,11:30,Released simulated observation,7.77
+Magic Potion Spin,12:00,Forecast,7.93180487804878
+Magic Potion Spin,12:30,Forecast,8.270326829268292
+Magic Potion Spin,13:00,Forecast,9.347070487804878
+Magic Potion Spin,13:30,Forecast,10.056729426829268
+Magic Potion Spin,14:00,Forecast,9.865293183536586
+Magic Potion Spin,14:30,Forecast,9.946474815762194
+Magic Potion Spin,15:00,Forecast,10.463515475824384
+Magic Potion Spin,15:30,Forecast,10.499706103168675
+Magic Potion Spin,16:00,Forecast,10.691275187693373
+Magic Potion Spin,16:30,Forecast,10.095236348563757
+Magic Potion Spin,17:00,Forecast,9.228578267552907
+Magic Potion Spin,17:30,Forecast,9.176682668561112
+Magic Potion Spin,18:00,Forecast,5.295599187195863
+Magic Potion Spin,18:30,Forecast,5.251259309116484
+Magic Potion Spin,19:00,Forecast,5.213570412749012
+Magic Potion Spin,19:30,Forecast,5.18153485083666
+Magic Potion Spin,20:00,Forecast,8.011447480354018
+Treasure Hunters,10:00,Released simulated observation,6.85
+Treasure Hunters,10:30,Released simulated observation,15.83
+Treasure Hunters,11:00,Released simulated observation,11.51
+Treasure Hunters,11:30,Released simulated observation,12.7
+Treasure Hunters,12:00,Forecast,25.870155555555556
+Treasure Hunters,12:30,Forecast,32.91798777777777
+Treasure Hunters,13:00,Forecast,36.01592294444444
+Treasure Hunters,13:30,Forecast,37.254717331060604
+Treasure Hunters,14:00,Forecast,39.840623367765154
+Treasure Hunters,14:30,Forecast,41.287741983812495
+Treasure Hunters,15:00,Forecast,42.78919021005015
+Treasure Hunters,15:30,Forecast,41.802597392828346
+Treasure Hunters,16:00,Forecast,40.92616099542125
+Treasure Hunters,16:30,Forecast,36.577023315452685
+Treasure Hunters,17:00,Forecast,34.389835785500736
+Treasure Hunters,17:30,Forecast,31.443755664705023
+Treasure Hunters,18:00,Forecast,21.522643534511467
+Treasure Hunters,18:30,Forecast,23.644347004334744
+Treasure Hunters,19:00,Forecast,20.803794953684534
+Treasure Hunters,19:30,Forecast,16.16839237729852
+Treasure Hunters,20:00,Forecast,9.974727723602292
+"Lights, Camera, Action! Hosted by Steven Spielberg",10:00,Released simulated observation,22.9
+"Lights, Camera, Action! Hosted by Steven Spielberg",10:30,Released simulated observation,23.37
+"Lights, Camera, Action! Hosted by Steven Spielberg",11:00,Released simulated observation,22.94
+"Lights, Camera, Action! Hosted by Steven Spielberg",11:30,Released simulated observation,19.84
+"Lights, Camera, Action! Hosted by Steven Spielberg",12:00,Forecast,19.67541666666667
+"Lights, Camera, Action! Hosted by Steven Spielberg",12:30,Forecast,19.86015178571429
+"Lights, Camera, Action! Hosted by Steven Spielberg",13:00,Forecast,19.780176636904763
+"Lights, Camera, Action! Hosted by Steven Spielberg",13:30,Forecast,19.81294776041667
+"Lights, Camera, Action! Hosted by Steven Spielberg",14:00,Forecast,19.60291035825893
+"Lights, Camera, Action! Hosted by Steven Spielberg",14:30,Forecast,19.626759518805805
+"Lights, Camera, Action! Hosted by Steven Spielberg",15:00,Forecast,19.925858250682957
+"Lights, Camera, Action! Hosted by Steven Spielberg",15:30,Forecast,20.14626000088539
+"Lights, Camera, Action! Hosted by Steven Spielberg",16:00,Forecast,19.957735634898924
+"Lights, Camera, Action! Hosted by Steven Spielberg",16:30,Forecast,19.726282606737257
+"Lights, Camera, Action! Hosted by Steven Spielberg",17:00,Forecast,19.690035337677887
+"Lights, Camera, Action! Hosted by Steven Spielberg",17:30,Forecast,19.908298329709133
+"Lights, Camera, Action! Hosted by Steven Spielberg",18:00,Forecast,18.956675531472275
+"Lights, Camera, Action! Hosted by Steven Spielberg",18:30,Forecast,19.963174201751432
+"Lights, Camera, Action! Hosted by Steven Spielberg",19:00,Forecast,19.968698071488717
+"Lights, Camera, Action! Hosted by Steven Spielberg",19:30,Forecast,19.97339336076541
+"Lights, Camera, Action! Hosted by Steven Spielberg",20:00,Forecast,19.9773843566506

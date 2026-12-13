@@ -1,0 +1,7 @@
+PASS: 448 paired records exactly matched all 19 compared fields.
+Cases: [0, 7, 18, 27, 36, 45, 54, 63]; all seven algorithms, both modes, four search seeds.
+PASS: 20 original output files byte-identical.
+PASS: park_map.json and historical CSV byte-identical.
+Original 3584 results copied unchanged; only the above selected cases were rerun.
+
+PASS: CLI smoke test, historical prediction/3584 recorded route constraint checks, and 3 small exhaustive-vs-DFS cases (run in scratch copy).

@@ -1,5 +1,7 @@
-﻿mode,algorithm,wins,ties,losses,both_success,equal_count_pairs,SA_equal_count_cost,hybrid_equal_count_cost,SA_time,hybrid_time,SA_count,hybrid_count,data_source,risk_model_source,outcome_type
-full,SA + Decision Tree,143,49,64,243,162,307.6296296296296,304.21604938271605,317.843621399177,313.59670781893004,13.049382716049383,13.156378600823045,website_hourly_reference_and_historical_profile,historical_profile_neighbour_improvement,predicted_feasibility_not_actual
-full,SA + MLP,166,40,50,243,148,311.4189189189189,308.0135135135135,317.843621399177,316.51440329218104,13.049382716049383,13.329218106995885,website_hourly_reference_and_historical_profile,historical_profile_neighbour_improvement,predicted_feasibility_not_actual
-relaxed,SA + Decision Tree,118,95,43,213,141,148.95744680851064,146.5177304964539,330.0657276995305,328.74178403755866,8.779342723004694,8.985915492957746,website_hourly_reference_and_historical_profile,historical_profile_neighbour_improvement,predicted_feasibility_not_actual
-relaxed,SA + MLP,120,101,35,213,142,147.92253521126761,145.66197183098592,330.0657276995305,329.63849765258215,8.779342723004694,9.04225352112676,website_hourly_reference_and_historical_profile,historical_profile_neighbour_improvement,predicted_feasibility_not_actual
+﻿mode,algorithm,avg_projects,equal_count_time_min,data_source
+full,SA + MLP,13.352459016393443,297.7391304347826,website_hourly_reference_and_historical_profile
+full,SA + Decision Tree,13.12704918032787,297.5304347826087,website_hourly_reference_and_historical_profile
+full,SA,13.077868852459016,301.1217391304348,website_hourly_reference_and_historical_profile
+relaxed,SA + MLP,9.013953488372094,141.10714285714286,website_hourly_reference_and_historical_profile
+relaxed,SA + Decision Tree,8.893023255813954,141.14285714285714,website_hourly_reference_and_historical_profile
+relaxed,SA,8.604651162790697,144.54464285714286,website_hourly_reference_and_historical_profile

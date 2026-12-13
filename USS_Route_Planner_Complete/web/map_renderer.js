@@ -1,11 +1,12 @@
 /**
  * Member 6 · Interactive SVG Park Map Renderer for Universal Studios Singapore (USS)
  * Features:
+ * - Low-opacity illustrated USS theme-park map background + subtle themed-zone watermarks
  * - Full USS themed zone & IP color palette (all 10 USS IPs + 6 zones, plus legacy fallback)
  * - Deterministic bounding-box repulsion so tightly packed USS zones (Far Far Away, Sci-Fi City) never overlap
  * - Distinct visual styling for SHOW nodes (WaterWorld, Trolls, Donkey LIVE) vs Ride nodes
  * - Clear visit-order cues (curved directional arrows, step & walk-minute pills, numbered stop badges)
- * - Proper SVG z-order: inactive nodes -> route lines -> active route stops on top
+ * - Proper SVG z-order: map background -> ambient nodes -> route arrows & pills -> active stop cards on top
  * - Bidirectional node click callback synced with the stop-by-stop itinerary
  */
 (function (global) {
@@ -42,6 +43,17 @@
     family: { color: "#16a34a", bg: "#e7f9ee" },
     fantasy: { color: "#0d9488", bg: "#e6faf7" }
   };
+
+  // Subtle zone watermark positions aligned to USS north-up layout (980 x 660 canvas)
+  const USS_ZONE_WATERMARKS = [
+    { text: "HOLLYWOOD", x: 356, y: 42, color: "#9d174d" },
+    { text: "NEW YORK", x: 184, y: 164, color: "#075985" },
+    { text: "FAR FAR AWAY", x: 840, y: 58, color: "#5b21b6" },
+    { text: "HOLLYWOOD LAGOON", x: 486, y: 318, color: "#0369a1", italic: true },
+    { text: "SCI-FI CITY", x: 112, y: 576, color: "#1e40af" },
+    { text: "ANCIENT EGYPT", x: 516, y: 618, color: "#92400e" },
+    { text: "THE LOST WORLD", x: 862, y: 394, color: "#166534" }
+  ];
 
   function el(tag, attrs, text) {
     const node = document.createElementNS(SVG_NS, tag);
@@ -159,7 +171,10 @@
       mustPlayIds = new Set(),
       accentColor = "#2563eb",
       selectedNodeId = null,
-      onSelectNode = null
+      onSelectNode = null,
+      bgImageUrl = "/static/uss_park_bg.jpg",
+      bgOpacity = 0.34,
+      showBackground = true
     } = options;
 
     container.innerHTML = "";
@@ -185,7 +200,6 @@
     const spanX = maxX - minX || 1;
     const spanY = maxY - minY || 1;
 
-    // Reserve bottom-left / bottom-center breathing room for illustrative Main Entrance when entrance has null coords
     const entranceHasCoords = nodes.some(
       (n) => n.nodeId === startNodeId && Number.isFinite(n.x) && Number.isFinite(n.y)
     );
@@ -205,7 +219,6 @@
           layoutList.push(pt);
         }
       } else if (n.nodeId === startNodeId) {
-        // Place illustrative entrance clearly in the bottom-left / Hollywood gateway area
         const pt = { ...n, px: 148, py: H - 38, pinned: true };
         nodeById[n.nodeId] = pt;
         layoutList.push(pt);
@@ -247,14 +260,14 @@
     marker.appendChild(el("path", { d: "M 0 1 L 10 5 L 0 9 z", fill: accentColor }));
     defs.appendChild(marker);
 
-    const filter = el("filter", { id: "card-shadow", x: "-10%", y: "-10%", width: "120%", height: "130%" });
+    const filter = el("filter", { id: "card-shadow", x: "-12%", y: "-12%", width: "124%", height: "136%" });
     filter.appendChild(
       el("feDropShadow", {
         dx: "0",
-        dy: "2",
-        stdDeviation: "2.2",
+        dy: "2.2",
+        stdDeviation: "2.6",
         "flood-color": "#0f172a",
-        "flood-opacity": "0.08"
+        "flood-opacity": "0.14"
       })
     );
     defs.appendChild(filter);
@@ -269,20 +282,90 @@
       el("path", {
         d: "M 40 0 L 0 0 0 40",
         fill: "none",
-        stroke: "#edf2f7",
-        "stroke-width": "1"
+        stroke: "#e2e8f0",
+        "stroke-width": "0.8",
+        opacity: "0.45"
       })
     );
     defs.appendChild(pattern);
+
+    const veilGrad = el("radialGradient", { id: "map-veil", cx: "50%", cy: "50%", r: "68%" });
+    veilGrad.appendChild(el("stop", { offset: "0%", "stop-color": "#ffffff", "stop-opacity": "0.12" }));
+    veilGrad.appendChild(el("stop", { offset: "100%", "stop-color": "#f8fafc", "stop-opacity": "0.34" }));
+    defs.appendChild(veilGrad);
+
     svg.appendChild(defs);
 
-    svg.appendChild(el("rect", { width: W, height: H, fill: "#fafcff" }));
-    svg.appendChild(el("rect", { width: W, height: H, fill: "url(#park-grid)" }));
+    // 0. Base Canvas + Low-Opacity Illustrated USS Park Map Background
+    svg.appendChild(el("rect", { width: W, height: H, fill: "#f8fbff" }));
+
+    const isUssMap = !mapData.parkId || mapData.parkId === "universal_studios_singapore";
+    if (showBackground && isUssMap && bgImageUrl) {
+      svg.appendChild(
+        el("image", {
+          href: bgImageUrl,
+          x: "0",
+          y: "0",
+          width: W,
+          height: H,
+          preserveAspectRatio: "xMidYMid slice",
+          opacity: String(bgOpacity)
+        })
+      );
+      svg.appendChild(el("rect", { width: W, height: H, fill: "url(#map-veil)" }));
+
+      // Subtle themed-zone watermarks for spatial orientation without overpowering routes
+      const wmGroup = el("g", { opacity: "0.52", "pointer-events": "none" });
+      USS_ZONE_WATERMARKS.forEach((wm) => {
+        wmGroup.appendChild(
+          el(
+            "text",
+            {
+              x: String(wm.x),
+              y: String(wm.y),
+              "font-size": wm.italic ? "11.5" : "10.5",
+              "font-weight": "800",
+              "font-style": wm.italic ? "italic" : "normal",
+              "letter-spacing": "1.6",
+              fill: wm.color,
+              "text-anchor": "middle",
+              style: "paint-order: stroke; stroke: rgba(255,255,255,0.86); stroke-width: 3.5px; stroke-linejoin: round;"
+            },
+            wm.text
+          )
+        );
+      });
+      svg.appendChild(wmGroup);
+    } else {
+      svg.appendChild(el("rect", { width: W, height: H, fill: "url(#park-grid)" }));
+    }
 
     // Subtle compass indicator (North-Up)
-    const compass = el("g", { opacity: "0.55" });
-    compass.appendChild(el("circle", { cx: W - 34, cy: 30, r: "14", fill: "#ffffff", stroke: "#cbd5e1", "stroke-width": "1.2" }));
-    compass.appendChild(el("text", { x: W - 34, y: 34, "font-size": "11", "font-weight": "800", fill: "#475569", "text-anchor": "middle" }, "N"));
+    const compass = el("g", { opacity: "0.72" });
+    compass.appendChild(
+      el("circle", {
+        cx: W - 34,
+        cy: 30,
+        r: "14",
+        fill: "rgba(255,255,255,0.92)",
+        stroke: "#cbd5e1",
+        "stroke-width": "1.2"
+      })
+    );
+    compass.appendChild(
+      el(
+        "text",
+        {
+          x: W - 34,
+          y: 34,
+          "font-size": "11",
+          "font-weight": "800",
+          fill: "#334155",
+          "text-anchor": "middle"
+        },
+        "N"
+      )
+    );
     svg.appendChild(compass);
 
     // 1. Base park roads (only for non-complete-graph maps)
@@ -303,7 +386,9 @@
       const isClosed = closedIds.has(n.nodeId);
       const isShow = n.nodeType === "SHOW";
       const isSelected = selectedNodeId === n.nodeId;
-      const isMust = mustPlayIds.has(n.nodeId);
+      const isMust = stopInfo && typeof stopInfo.isRequired === "boolean"
+        ? stopInfo.isRequired
+        : mustPlayIds.has(n.nodeId);
 
       const w = CARD_W;
       const h = CARD_H;
@@ -317,9 +402,8 @@
         "aria-label": `${n.nameEn || n.nodeId}${isShow ? " (Show)" : " (Ride)"}${stopInfo ? `, Stop ${stopInfo.stopOrder}` : ""}`
       });
 
-      // Dim unrelated nodes slightly when a route is active so the itinerary pops
       if (stops.length > 0 && !isOnRoute && !isClosed && !isSelected) {
-        g.setAttribute("opacity", "0.78");
+        g.setAttribute("opacity", "0.88");
       }
 
       if (isSelected) {
@@ -333,12 +417,11 @@
             fill: "none",
             stroke: accentColor,
             "stroke-width": "3",
-            opacity: "0.55"
+            opacity: "0.62"
           })
         );
       }
 
-      // Card body (SHOW nodes use softer pill-corner radius & dashed/double accent feel)
       g.appendChild(
         el("rect", {
           class: "node-rect",
@@ -349,13 +432,12 @@
           rx: isShow ? "14" : "9",
           fill: isClosed ? "#f1f5f9" : isOnRoute ? "#ffffff" : ip.bg,
           stroke: isClosed ? "#94a3b8" : isOnRoute ? accentColor : ip.color,
-          "stroke-width": isOnRoute ? "2.8" : isShow ? "1.8" : "1.4",
+          "stroke-width": isOnRoute ? "2.8" : isShow ? "1.8" : "1.5",
           "stroke-dasharray": isClosed ? "4 3" : "none",
-          filter: isOnRoute || isSelected ? "url(#card-shadow)" : "none"
+          filter: "url(#card-shadow)"
         })
       );
 
-      // Left color accent bar for on-route cards
       if (isOnRoute && !isClosed) {
         g.appendChild(
           el("rect", {
@@ -369,7 +451,6 @@
         );
       }
 
-      // Title line (uses distinct compact map label for long USS names)
       const titlePrefix = isShow ? "★ " : "";
       const baseTitle = SHORT_MAP_NAMES[n.nodeId] || n.nameEn || n.nodeId;
       const titleText = shortLabel(titlePrefix + baseTitle, 19);
@@ -388,7 +469,6 @@
         )
       );
 
-      // Subtitle line: Closure / Show or Ride + IP
       const typeWord = isShow ? "Show" : "Ride";
       const subText = isClosed
         ? "Closed (Simulated)"
@@ -408,7 +488,6 @@
         )
       );
 
-      // Bottom metadata line: arrival/showtime or duration
       let footerText;
       if (stopInfo) {
         footerText = isShow && stopInfo.startTime
@@ -427,14 +506,13 @@
             y: y + 43,
             "font-size": "8.8",
             "font-weight": stopInfo ? "700" : "500",
-            fill: stopInfo ? accentColor : "#64748b",
+            fill: stopInfo ? accentColor : "#475569",
             "text-anchor": "middle"
           },
           footerText
         )
       );
 
-      // Numbered stop-order badge ① ② ③
       if (stopInfo) {
         g.appendChild(
           el("circle", {
@@ -461,15 +539,14 @@
           )
         );
       } else if (isMust && !isClosed) {
-        // Small must-play pin dot on top-right when not yet planned
         g.appendChild(
           el("circle", {
-            cx: x + w - 8,
-            cy: y + 8,
-            r: "4",
+            cx: x + w - 7,
+            cy: y + 7,
+            r: "4.2",
             fill: "#ef4444",
             stroke: "#ffffff",
-            "stroke-width": "1.2"
+            "stroke-width": "1.3"
           })
         );
       }
@@ -548,8 +625,8 @@
             d: `M ${sx.toFixed(1)} ${sy.toFixed(1)} Q ${cx.toFixed(1)} ${cy.toFixed(1)} ${ex.toFixed(1)} ${ey.toFixed(1)}`,
             fill: "none",
             stroke: "#ffffff",
-            "stroke-width": "6",
-            opacity: "0.75"
+            "stroke-width": "6.5",
+            opacity: "0.86"
           })
         );
         routeLineGroup.appendChild(
@@ -578,7 +655,7 @@
             rx: "10",
             fill: accentColor,
             stroke: "#ffffff",
-            "stroke-width": "1.5"
+            "stroke-width": "1.6"
           })
         );
         routePillGroup.appendChild(
@@ -598,7 +675,6 @@
       }
     }
     svg.appendChild(routeLineGroup);
-    // Keep walk pills below active stop cards so dense Full-mode itineraries never cover card text
     svg.appendChild(routePillGroup);
 
     // 4. Layer C: Public nodes (Main Entrance) & Active Route Stop Cards (always crisp on top!)

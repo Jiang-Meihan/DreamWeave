@@ -36,7 +36,7 @@
           <div class="field-group">
             <label for="visit-date">Visit Date (Singapore Time)</label>
             <div class="date-row">
-              <input id="visit-date" name="visitDate" type="date" required>
+              <input id="visit-date" name="visitDate" type="date" min="2023-01-01" max="2027-12-31" required>
               <span id="day-type-badge" class="day-type-badge">Detecting day type…</span>
             </div>
             <p class="muted field-note">Automatically classifies Weekday, Weekend, and Singapore Public Holidays.</p>
@@ -215,6 +215,6 @@
   </main>
 
   <script src="/static/map_renderer.js?v=3"></script>
-  <script src="/static/planner.js?v=4"></script>
+  <script src="/static/planner.js?v=5"></script>
 </body>
 </html>

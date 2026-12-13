@@ -1,0 +1,6 @@
+Refactor verification
+- Python compilation: passed.
+- Recomputed summaries/SA ablation from all 3584 previously saved seven-algorithm records; checked all predicted route constraints (0 errors).
+- Reran 448 route records (cases 0,3,7,8,15,31,47,63; two modes, four seeds, seven algorithms) using original saved models: route, steps, feasibility, project counts, time components and search cap flags identical.
+- Ran all three validation scripts end-to-end on a separate copy with --cases 4; retrained ID3/MLP, reproduced all 224 route records, and recomputed ablation. Forecast test and rho validation values identical to original. Selected ID3 AUC 0.804676; MLP AUC 0.868783, 100-epoch cap reached.
+- The 3584 raw records bundled are retained from the previous full run, not a fresh full 64-case rerun. Only saved website reference data were tested; online HTTP and actual operation not verified.

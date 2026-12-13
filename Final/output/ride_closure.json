@@ -1,0 +1,77 @@
+{
+  "scenarioId": "ride_closure",
+  "baseScenarioId": "normal_day",
+  "openTime": "10:00",
+  "closeTime": "20:00",
+  "queueCutoffTime": "19:30",
+  "attractions": [
+    {
+      "attractionId": "revenge_of_the_mummy",
+      "status": "OPEN"
+    },
+    {
+      "attractionId": "battlestar_human",
+      "status": "OPEN"
+    },
+    {
+      "attractionId": "battlestar_cylon",
+      "status": "OPEN"
+    },
+    {
+      "attractionId": "accelerator",
+      "status": "OPEN"
+    },
+    {
+      "attractionId": "transformers",
+      "status": "CLOSED"
+    },
+    {
+      "attractionId": "canopy_flyer",
+      "status": "OPEN"
+    },
+    {
+      "attractionId": "dino_soarin",
+      "status": "OPEN"
+    },
+    {
+      "attractionId": "jurassic_park_rapids",
+      "status": "OPEN"
+    },
+    {
+      "attractionId": "shrek_4d",
+      "status": "OPEN"
+    },
+    {
+      "attractionId": "enchanted_airways",
+      "status": "OPEN"
+    },
+    {
+      "attractionId": "puss_in_boots",
+      "status": "OPEN"
+    },
+    {
+      "attractionId": "magic_potion_spin",
+      "status": "OPEN"
+    },
+    {
+      "attractionId": "treasure_hunters",
+      "status": "OPEN"
+    },
+    {
+      "attractionId": "lights_camera_action",
+      "status": "OPEN"
+    },
+    {
+      "attractionId": "waterworld",
+      "status": "OPEN"
+    },
+    {
+      "attractionId": "trolls",
+      "status": "OPEN"
+    },
+    {
+      "attractionId": "donkey_live",
+      "status": "OPEN"
+    }
+  ]
+}

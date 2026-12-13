@@ -17,9 +17,15 @@ Run automated tests:
 python -m unittest discover -s tests -v
 ```
 
+## Reproduce the ablation
+
+Run `python -m validation.ablation_study` to summarize the bundled website-reference comparison. The summary records its source in `output/sa_ablation.csv`.
+
+For a fresh comparison using held-out historical observations, run `python -m validation.algorithm_comparison` first, then rerun the ablation. These commands replace the local comparison and ablation outputs. The web app continues to use its bundled guidance model.
+
 ## Key Features (Aligned with Final Rules & Validation)
 
-- **Automatic Visit-Date Classification**: Users select a visit date (defaulting to today in SGT); the backend automatically determines `Weekday`, `Weekend`, or Singapore `Public Holiday` (`GET /api/v1/day-type`).
+- **Automatic Visit-Date Classification**: Users select a visit date (defaulting to today in SGT); the backend automatically determines `Weekday`, `Weekend`, or Singapore `Public Holiday` for supported dates from 2023 through 2027 (`GET /api/v1/day-type`).
 - **Fixed Best Algorithm (`SA + MLP`)**: Directly runs `algorithms/sa_mlp.py` with `output/guidance_models.pkl` — no algorithm dropdown required.
 - **4-Step Guided Flow**: Step 1 Visit Date & Time → Step 2 Must-Play Attractions & Shows → Step 3 Full Mode / Relaxed Mode → Step 4 Recommended Route & Map.
 - **Mode-Aligned Result Indicators** (strictly computed by the backend):

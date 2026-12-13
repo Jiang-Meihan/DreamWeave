@@ -1,6 +1,5 @@
 """Experiment 2: paired route comparison with historical simulated observations."""
 import argparse
-import pickle
 import random
 import sys
 import numpy as np
@@ -192,12 +191,10 @@ def train_models(park, base):
     for row in [dt_result, mlp_result]:
         row.update(training_samples=len(y), validation_samples=len(z))
     write('guidance_validation.csv', [dt_result, mlp_result])
-    with (OUT / 'guidance_models.pkl').open('wb') as f:
-        pickle.dump((dt.tree, mlp), f)
     return dt, Network(mlp)
 
 
-def summarize(rows, names=NAMES, filename='algorithm_summary.csv'):
+def summarize(rows, names=NAMES, filename='algorithm_summary.csv', *, data_source=None):
     """Compare only project count and equal-count route time on shared feasible cases."""
     df = pd.DataFrame(rows)
     summary = []
@@ -235,6 +232,9 @@ def summarize(rows, names=NAMES, filename='algorithm_summary.csv'):
         if len(best) > 1 and best.equal_count_time_min.notna().all():
             best = best[best.equal_count_time_min == best.equal_count_time_min.min()]
         print('Best: ' + ' / '.join(best.algorithm))
+    if data_source is not None:
+        for row in summary:
+            row['data_source'] = data_source
     write(filename, summary)
 
 

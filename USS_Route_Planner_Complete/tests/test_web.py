@@ -1,6 +1,7 @@
 import unittest
+from unittest.mock import patch
 
-from app import create_app
+from app import create_app, search_failure_status
 
 
 class PlannerWebTest(unittest.TestCase):
@@ -43,6 +44,17 @@ class PlannerWebTest(unittest.TestCase):
         self.assertIn({"code": "MUST_PLAY_CLOSED", "attractionId": "transformers"},
                       body["warnings"])
         self.assertTrue(all(r["status"] == "NO_FEASIBLE_ROUTE" for r in body["routes"]))
+
+    def test_search_failure_requires_exhaustion_to_report_infeasible(self):
+        problem = object()
+        cases = [((None, False), "NO_FEASIBLE_ROUTE"),
+                 ((None, True), "SEARCH_FAILED"),
+                 (((1, 2), False), "SEARCH_FAILED")]
+        for outcome, expected in cases:
+            with self.subTest(outcome=outcome):
+                with patch("app.check_feasibility", return_value=outcome) as check:
+                    self.assertEqual(search_failure_status(problem), expected)
+                    check.assert_called_once_with(problem)
 
     def test_invalid_algorithm(self):
         self.assertEqual(self.recommend(algorithm="unknown").status_code, 400)

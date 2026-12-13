@@ -8,6 +8,7 @@ from pathlib import Path
 import numpy as np
 from flask import Flask, jsonify, request
 
+from algorithms.dfs_pruning import search as check_feasibility
 from algorithms.simulated_annealing import sa
 from algorithms.sa_decision_tree import search as search_dt
 from algorithms.sa_mlp import search as search_mlp
@@ -56,6 +57,14 @@ def risk_tables():
         raise ValueError("Risk model artifact does not match the reviewed Git revision.")
     _, _, tree, mlp = pickle.loads(blob)
     return {"sa_dt": tree, "sa_mlp": mlp}
+
+
+def search_failure_status(problem):
+    """Only an exhausted search over the full candidate set can prove infeasibility."""
+    route, incomplete = check_feasibility(problem)
+    if route is None and not incomplete:
+        return "NO_FEASIBLE_ROUTE"
+    return "SEARCH_FAILED"
 
 
 def format_route(problem, route, status):
@@ -157,7 +166,8 @@ def create_app():
                 problem = Problem(park, tables, start, end, park.entrance,
                                   selected, candidates, mode)
                 route = SEARCHES[algorithm](problem, DEMO_SEED, **options)
-                routes.append(format_route(problem, route, "OK" if route else "SEARCH_FAILED"))
+                status = "OK" if route else search_failure_status(problem)
+                routes.append(format_route(problem, route, status))
         return jsonify(startNodeId=ENTRANCE, dayType=day, algorithm=algorithm,
                        simulateClosure=closure, closedAttractionIds=sorted(closed_ids),
                        waitTimeSource="historical_profile_and_simulated_observations",

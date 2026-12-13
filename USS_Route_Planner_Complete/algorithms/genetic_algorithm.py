@@ -57,8 +57,8 @@ def ga(p, seed, popsize=16, generations=15):
                 seg = a[l:r + 1]
                 other = [i for i in b if i not in seg]
                 child = other[:l] + seg + other[l:]
-                if rng.random() < 0.25:
-                    x, y = rng.sample(range(n), 2)
+                if rng.random() < 0.25 and len(child) > 1:
+                    x, y = rng.sample(range(len(child)), 2)
                     child[x], child[y] = (child[y], child[x])
             else:
                 child = a.copy()

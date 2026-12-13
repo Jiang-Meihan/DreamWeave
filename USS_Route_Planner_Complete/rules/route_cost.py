@@ -83,6 +83,8 @@ class Problem:
         last = max((j for j, i in enumerate(route) if i in self.req), default=-1)
         prefix = route[:last + 1]
         finish = self.evaluate(prefix) if prefix else self.now
+        if finish is None:
+            return None
         slack = self.end - finish
         elapsed = finish - self.now
         optional = sum((i not in self.req for i in prefix))

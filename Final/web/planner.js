@@ -55,8 +55,10 @@
   let mapData;
   let defaultVisitDate = "";
   let currentDayInfo = null;
+  let dayTypeRequestId = 0;
   let response = null;
   let lastRequest = null;
+  let activeRouteRequest = null;
   let activeMode = "full";
   let selectedNodeId = null;
   let showMapBackground = true;
@@ -68,6 +70,11 @@
       throw new Error(result.error?.message || `Request failed (HTTP ${res.status}).`);
     }
     return result;
+  }
+
+  function setRouteLoading(loading) {
+    submit.disabled = loading;
+    submit.textContent = loading ? "Generating…" : "Generate Route";
   }
 
   function parseClockMinutes(value) {
@@ -123,9 +130,11 @@
   }
 
   async function refreshDayType(dateValue) {
+    const requestId = ++dayTypeRequestId;
     try {
       const qs = dateValue ? `?date=${encodeURIComponent(dateValue)}` : "";
       const info = await requestJson(`/api/v1/day-type${qs}`);
+      if (requestId !== dayTypeRequestId) return;
       if (!visitDateInput.value) {
         visitDateInput.value = info.visitDate;
       }
@@ -134,6 +143,7 @@
       }
       renderDayTypeBadge(info);
     } catch (err) {
+      if (requestId !== dayTypeRequestId) return;
       dayTypeBadgeEl.textContent = "Invalid date";
       dayTypeBadgeEl.className = "day-type-badge is-holiday";
     }
@@ -205,6 +215,11 @@
     if (!/^\d{4}-\d{2}-\d{2}$/.test(visitDateInput.value)) {
       visitDateInput.classList.add("is-invalid");
       timeErrorEl.textContent = "Please choose a valid visit date (YYYY-MM-DD).";
+      timeErrorEl.hidden = false;
+      valid = false;
+    } else if (visitDateInput.validity.rangeUnderflow || visitDateInput.validity.rangeOverflow) {
+      visitDateInput.classList.add("is-invalid");
+      timeErrorEl.textContent = `Choose a visit date from ${visitDateInput.min} through ${visitDateInput.max}.`;
       timeErrorEl.hidden = false;
       valid = false;
     }
@@ -869,6 +884,9 @@
   });
 
   resetBtn.addEventListener("click", () => {
+    activeRouteRequest?.abort();
+    activeRouteRequest = null;
+    setRouteLoading(false);
     if (defaultVisitDate) {
       visitDateInput.value = defaultVisitDate;
       refreshDayType(defaultVisitDate);
@@ -923,6 +941,7 @@
 
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
+    if (activeRouteRequest) return;
     const ids = validateInputs();
     if (!ids) {
       setFeedback("Please fix the highlighted fields before generating your route.", "error");
@@ -930,8 +949,9 @@
     }
 
     const chosenMode = getChosenFormMode();
-    submit.disabled = true;
-    submit.textContent = "Generating…";
+    const request = new AbortController();
+    activeRouteRequest = request;
+    setRouteLoading(true);
     setFeedback("Generating routes for Full Mode and Relaxed Mode…", "loading");
 
     const reqBody = {
@@ -944,13 +964,16 @@
     };
 
     try {
-      lastRequest = reqBody;
-      selectedNodeId = null;
-      response = await requestJson("/api/v1/route-recommendations", {
+      const result = await requestJson("/api/v1/route-recommendations", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(reqBody)
+        body: JSON.stringify(reqBody),
+        signal: request.signal
       });
+      if (activeRouteRequest !== request) return;
+      response = result;
+      lastRequest = reqBody;
+      selectedNodeId = null;
       modes.hidden = false;
       render(response.selectedMode || chosenMode);
       const okModes = (response.routes || []).filter((r) => r.status === "OK");
@@ -966,6 +989,7 @@
         byId("itinerary").scrollIntoView({ behavior: "smooth", block: "start" });
       }
     } catch (error) {
+      if (activeRouteRequest !== request) return;
       response = null;
       lastRequest = null;
       selectedNodeId = null;
@@ -973,8 +997,10 @@
       render(chosenMode);
       setFeedback(error.message, "error");
     } finally {
-      submit.disabled = false;
-      submit.textContent = "Generate Route";
+      if (activeRouteRequest === request) {
+        activeRouteRequest = null;
+        setRouteLoading(false);
+      }
     }
   });
 

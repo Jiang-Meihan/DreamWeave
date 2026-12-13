@@ -201,7 +201,7 @@
       selectedNodeId = null,
       onSelectNode = null,
       bgImageUrl = "/static/uss_park_bg.jpg?v=2",
-      bgOpacity = 0.54,
+      bgOpacity = 0.42,
       showBackground = true
     } = options;
 
@@ -294,8 +294,9 @@
       viewBox: "0 0 10 10",
       refX: "8",
       refY: "5",
-      markerWidth: "5",
-      markerHeight: "5",
+      markerWidth: "3.4",
+      markerHeight: "3.4",
+      markerUnits: "strokeWidth",
       orient: "auto-start-reverse"
     });
     marker.appendChild(el("path", { d: "M 0 1.5 L 9.5 5 L 0 8.5 z", fill: lineStroke }));
@@ -446,7 +447,7 @@
       });
 
       if (stops.length > 0 && !isOnRoute && !isClosed && !isSelected) {
-        g.setAttribute("opacity", "0.56");
+        g.setAttribute("opacity", "0.4");
       }
 
       if (isSelected) {
@@ -638,13 +639,15 @@
 
         const pathD = `M ${sx.toFixed(1)} ${sy.toFixed(1)} Q ${cx.toFixed(1)} ${cy.toFixed(1)} ${ex.toFixed(1)} ${ey.toFixed(1)}`;
 
+        // White casing keeps the route crisp over the illustrated park art
         routeLineGroup.appendChild(
           el("path", {
             d: pathD,
             fill: "none",
             stroke: "#ffffff",
-            "stroke-width": isHighlightedSeg ? "4.2" : "3.2",
-            opacity: "0.8"
+            "stroke-width": isHighlightedSeg ? "8" : "6.5",
+            "stroke-linecap": "round",
+            opacity: "0.95"
           })
         );
         routeLineGroup.appendChild(
@@ -652,9 +655,9 @@
             d: pathD,
             fill: "none",
             stroke: lineStroke,
-            "stroke-width": isHighlightedSeg ? "2.3" : "1.7",
-            "stroke-dasharray": isHighlightedSeg ? "none" : "5 4",
-            opacity: isHighlightedSeg ? "0.95" : "0.72",
+            "stroke-width": isHighlightedSeg ? "4" : "3.2",
+            "stroke-linecap": "round",
+            opacity: "1",
             "marker-end": `url(#${markerId})`
           })
         );

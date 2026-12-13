@@ -45,7 +45,7 @@
     },
     relaxed: {
       label: "Relaxed Mode",
-      accent: "#0d9488",
+      accent: "#0f766e",
       description:
         "Enjoy more attractions at a comfortable pace, with scheduled rest periods, shorter queues for optional attractions, and reduced unnecessary waiting and walking.",
       objectiveNote: "Primary objective: Maximize total attractions under comfort constraints (≥ 15 min rest, optional wait ≤ 20 min); tie-break by minimum waiting + walking time."

@@ -9,6 +9,7 @@ class Park:
         self.nodes = [n for n in park['nodes'] if n['nodeType'] == 'ATTRACTION'] + [n for n in park['nodes'] if n['nodeType'] == 'SHOW']
         self.ids = [n['nodeId'] for n in self.nodes]
         self.names = [n['nameEn'] for n in self.nodes]
+        self.zones = [n.get('zoneId') for n in self.nodes]
         self.n = len(self.ids)
         self.entrance = self.n
         idx = {v: i for i, v in enumerate(self.ids + ['entrance_main'])}
@@ -18,6 +19,21 @@ class Park:
                 self.walk[idx[e['fromNodeId']], idx[e['toNodeId']]] = e['walkingMinutes']
         self.duration = np.array([n['rideDurationMinutes'] for n in self.nodes])
         self.shows = [n.get('showtimes', []) for n in self.nodes]
+
+    def zone_reentries(self, route):
+        """Count each return to a previously visited zone after visiting another."""
+        seen = set()
+        previous = None
+        reentries = 0
+        for stop in route:
+            zone = self.zones[stop]
+            if zone is None or zone == previous:
+                continue
+            if zone in seen:
+                reentries += 1
+            seen.add(zone)
+            previous = zone
+        return reentries
 
     def tables(self, waits):
         arrival = self.walk[:, :, None] + MINUTES[None, None, :]
@@ -72,6 +88,14 @@ class Problem:
             origin = i
             rest = self.rest
         return t
+
+    def walking_minutes(self, route):
+        origin = self.origin
+        total = 0
+        for stop in route:
+            total += int(self.park.walk[origin, stop])
+            origin = stop
+        return total
 
     def burden(self, route):
         """Total queue/show waiting plus walking; excludes rest and experience."""

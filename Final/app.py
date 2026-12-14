@@ -225,6 +225,7 @@ def format_route(problem, route, status):
         "totalVisitingMinutes": None,
         "totalWaitingMinutes": None,
         "totalWalkingMinutes": None,
+        "zoneReentries": None,
         "totalWaitingAndWalkingMinutes": None,
         "totalExperienceMinutes": None,
         "totalRestMinutes": None,
@@ -298,6 +299,7 @@ def format_route(problem, route, status):
     payload["totalVisitingMinutes"] = total_visiting
     payload["totalWaitingMinutes"] = total_wait
     payload["totalWalkingMinutes"] = total_walk
+    payload["zoneReentries"] = park.zone_reentries(route)
     payload["totalWaitingAndWalkingMinutes"] = burden_val
     payload["totalExperienceMinutes"] = total_exp
     payload["totalRestMinutes"] = total_rest

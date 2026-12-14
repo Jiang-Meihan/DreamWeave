@@ -13,6 +13,9 @@ import random
 import math
 from algorithms.simulated_annealing import initial, neighbour
 
+ZONE_TIME_TOLERANCE = 20
+ZONE_PROPOSAL_INTERVAL = 5
+
 class Features:
     def __init__(self,p,curve):
         self.p=p; self.walk=p.park.walk.tolist(); self.dur=p.park.duration.tolist()
@@ -39,32 +42,101 @@ class Features:
         p=self.p; a,b=self.stats(c),self.stats(r)
         return [int(p.mode=='relaxed'),(p.end-p.now)/600,(t-p.now)/600,len(c)/17,len(r)-len(c),len(p.req)/17,(p.end-t)/600,p.now/1200,int(c==r),*b,*[y-x for x,y in zip(a,b)]]
 
-def guided_search(p,curve,seed,model=None,iterations=240,pool=4,explore=.25,collect=None):
-    rng=random.Random(seed); proposals=random.Random(seed+91823)
-    current=initial(p,rng)
-    if current is None: return None,0
-    t=p.evaluate(current); ce=p.energy(current,t); best=current; be=ce
-    f=Features(p,curve) if model is not None or collect is not None else None
-    temperature=50.; cooling=(.05/temperature)**(1/iterations)
-    for _ in range(iterations):
-        candidate=neighbour(current,p,rng)
-        if (model is not None) and proposals.random()>=explore:
-            choices=list(dict.fromkeys([candidate]+[neighbour(current,p,proposals) for _ in range(pool-1)]))
-            X=[f.vector(current,r,t) for r in choices]
-            scores=model.score(X)
-            candidate=choices[int(np.argmax(scores))]
-        nt=p.evaluate(candidate); e=p.energy(candidate,nt) if nt is not None else math.inf
-        if collect is not None: collect.append((f.vector(current,candidate,t),int(e<ce)))
+def group_zone_stops(route, zones, rng):
+    """Regroup a split zone at one of its existing visits."""
+    positions_by_zone = {}
+    for index, stop in enumerate(route):
+        zone = zones[stop]
+        if zone is not None:
+            positions_by_zone.setdefault(zone, []).append(index)
+
+    split_zones = [
+        positions for positions in positions_by_zone.values()
+        if positions[-1] - positions[0] + 1 > len(positions)
+    ]
+    if not split_zones:
+        return None
+
+    positions = rng.choice(split_zones)
+    anchor = rng.choice(positions)
+    insert_at = anchor - positions.index(anchor)
+    grouped = tuple(route[index] for index in positions)
+    moved = set(positions)
+    remaining = tuple(stop for index, stop in enumerate(route) if index not in moved)
+    return remaining[:insert_at] + grouped + remaining[insert_at:]
+
+
+def preferred_route(p, feasible, tolerance):
+    """Keep the most stops, then limit the trade-off against the best mode cost."""
+    most_stops = max(map(len, feasible))
+    costs = {
+        route: p.key(route, finish)[1]
+        for route, finish in feasible.items()
+        if len(route) == most_stops
+    }
+    cutoff = min(costs.values()) + tolerance
+    return min(
+        (route for route, cost in costs.items() if cost <= cutoff),
+        key=lambda route: (
+            p.park.zone_reentries(route),
+            p.walking_minutes(route),
+            costs[route],
+            route,
+        ),
+    )
+
+
+def guided_search(p, curve, seed, model=None, iterations=240, pool=4,
+                  explore=.25, collect=None, zone_tolerance=None):
+    rng = random.Random(seed)
+    proposals = random.Random(seed + 91823)
+    current = initial(p, rng)
+    if current is None:
+        return None, 0
+
+    t = p.evaluate(current)
+    ce = p.energy(current, t)
+    best, be = current, ce
+    feasible = {current: t} if zone_tolerance is not None else None
+    features = Features(p, curve) if model is not None or collect is not None else None
+    temperature = 50.
+    cooling = (.05 / temperature) ** (1 / max(iterations, 1))
+    for iteration in range(iterations):
+        candidate = None
+        if feasible is not None and (iteration + 1) % ZONE_PROPOSAL_INTERVAL == 0:
+            candidate = group_zone_stops(current, p.park.zones, proposals)
+        if candidate is None:
+            candidate = neighbour(current, p, rng)
+            if model is not None and proposals.random() >= explore:
+                choices = list(dict.fromkeys(
+                    [candidate] + [neighbour(current, p, proposals) for _ in range(pool - 1)]
+                ))
+                vectors = [features.vector(current, route, t) for route in choices]
+                candidate = choices[int(np.argmax(model.score(vectors)))]
+
+        nt = p.evaluate(candidate)
+        e = p.energy(candidate, nt) if nt is not None else math.inf
+        if collect is not None:
+            collect.append((features.vector(current, candidate, t), int(e < ce)))
         if nt is not None:
-            delta=e-ce
-            if delta<=0 or rng.random()<math.exp(-delta/temperature): current,t,ce=candidate,nt,e
-            if e<be: best,be=candidate,e
-        temperature*=cooling
-    return best,iterations
+            if feasible is not None:
+                feasible[candidate] = nt
+            delta = e - ce
+            if delta <= 0 or rng.random() < math.exp(-delta / temperature):
+                current, t, ce = candidate, nt, e
+            if e < be:
+                best, be = candidate, e
+        temperature *= cooling
+
+    if feasible is not None:
+        best = preferred_route(p, feasible, zone_tolerance)
+    return best, iterations
 
 
 def search(p, curve, seed, model, iterations=240):
-    return guided_search(p, curve, seed, model=model, iterations=iterations)[0]
+    return guided_search(
+        p, curve, seed, model=model, iterations=iterations, zone_tolerance=ZONE_TIME_TOLERANCE
+    )[0]
 
 
 def train_model(X, y, V, z):

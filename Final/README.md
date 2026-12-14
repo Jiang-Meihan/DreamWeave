@@ -17,6 +17,19 @@ Run automated tests:
 python -m unittest discover -s tests -v
 ```
 
+## Zone-aware routing
+
+SA + MLP still checks required attractions, show windows and the visit budget. Every fifth
+iteration can regroup the stops of a zone split across the itinerary. At the end, the
+planner keeps the highest feasible stop count found and considers routes within 20 minutes
+of the best cost found for that count. Full Mode uses total visiting time. Relaxed Mode
+uses waiting plus walking time. Within that window, the planner prefers fewer zone
+re-entries, then fewer walking minutes, then a lower mode cost.
+
+The route response's `zoneReentries` field counts returns to an earlier zone after
+visiting another zone. Sitting through a show or walking through a zone without making
+a stop there does not add a return on its own.
+
 ## Reproduce the ablation
 
 Run `python -m validation.ablation_study` to summarize the bundled website-reference comparison. The summary records its source in `output/sa_ablation.csv`.

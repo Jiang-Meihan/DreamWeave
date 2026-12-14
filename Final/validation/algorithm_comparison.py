@@ -223,7 +223,7 @@ def summarize(rows, names=NAMES, filename='algorithm_summary.csv', *, data_sourc
                        avg_projects=c.completed.mean(), equal_count_time_min=e[metric].mean(),
                        equal_count_walk_min=e.walking_min.mean())
             if 'zone_reentries' in e:
-                row['equal_count_zone_reentries'] = e.zone_reentries.mean()
+                row['equal_count_zone_reentries'] = pd.to_numeric(e.zone_reentries).mean()
             mode_rows.append(row)
         # Project count is primary; time only breaks a count tie.
         table = pd.DataFrame(mode_rows).sort_values(

@@ -39,16 +39,12 @@
     full: {
       label: "Full Mode",
       accent: "#2563eb",
-      description:
-        "Experience as many attractions as possible within your available time. The system prioritizes a greater number of attractions and shorter total visiting time.",
-      objectiveNote: "Primary objective: Maximize total attractions; tie-break by shortest total visiting time."
+      description: "Fit as many attractions as possible into your visit. Total visiting time guides the choice among routes with the same number of stops."
     },
     relaxed: {
       label: "Relaxed Mode",
       accent: "#0f766e",
-      description:
-        "Enjoy more attractions at a comfortable pace, with scheduled rest periods, shorter queues for optional attractions, and reduced unnecessary waiting and walking.",
-      objectiveNote: "Primary objective: Maximize total attractions under comfort constraints (≥ 15 min rest, optional wait ≤ 20 min); tie-break by minimum waiting + walking time."
+      description: "The planner first fits as many stops as possible within the comfort rules. Waiting plus walking is the time measure for routes with the same number of stops."
     }
   };
 
@@ -63,24 +59,53 @@
   let selectedNodeId = null;
   let showMapBackground = true;
 
-  const worker=new Worker('./planner-worker.js');
-  const pending=new Map();
-  let sequence=0;
-  worker.onmessage=({data:{id,result,error}})=>{
-    const [resolve,reject]=pending.get(id);
+  const worker = new Worker("./planner-worker.js?v=2");
+  const pending = new Map();
+  let sequence = 0;
+
+  worker.onmessage = ({ data: { id, result, error } }) => {
+    const handlers = pending.get(id);
+    if (!handlers) return;
     pending.delete(id);
-    const message=error||result?.error?.message;
-    if(message) reject(new Error(message)); else resolve(result);
+    const message = error || result?.error?.message;
+    if (message) {
+      handlers.reject(new Error(message));
+      return;
+    }
+    for (const route of result?.routes || []) {
+      if (route.status !== "OK" || Number.isInteger(route.zoneReentries)) continue;
+      const seen = new Set();
+      let previous = null;
+      route.zoneReentries = 0;
+      for (const stop of route.stops) {
+        const zone = projectNodes.get(stop.attractionId)?.zoneId;
+        if (!zone || zone === previous) continue;
+        if (seen.has(zone)) route.zoneReentries += 1;
+        seen.add(zone);
+        previous = zone;
+      }
+    }
+    handlers.resolve(result);
   };
-  worker.onerror=()=>{for(const [,reject] of pending.values())reject(new Error('Planner failed to load. Please reload.'));pending.clear()};
-  async function requestJson(url,options){
-    if(url==='/api/v1/map')return (await fetch('./park_map.json')).json();
-    return new Promise((resolve,reject)=>{
-      const id=++sequence;
-      pending.set(id,[resolve,reject]);
-      worker.postMessage({id,url,body:options?.body});
+
+  worker.onerror = () => {
+    for (const { reject } of pending.values()) reject(new Error("Planner failed to load. Please reload."));
+    pending.clear();
+  };
+
+  async function requestJson(url, options) {
+    if (url === "/api/v1/map") {
+      const res = await fetch("./park_map.json");
+      if (!res.ok) throw new Error("Park map unavailable.");
+      return res.json();
+    }
+    return new Promise((resolve, reject) => {
+      const id = ++sequence;
+      pending.set(id, { resolve, reject });
+      worker.postMessage({ id, url, body: options?.body });
     });
   }
+
   function setRouteLoading(loading) {
     submit.disabled = loading;
     submit.textContent = loading ? "Generating…" : "Generate Route";
@@ -419,13 +444,13 @@
       if (!btn || !metaEl) continue;
       btn.classList.remove("is-unavailable");
       if (!r) {
-        metaEl.textContent = modeKey === "full" ? "Max attractions · min total time" : "Max attractions · comfortable pace";
+        metaEl.textContent = modeKey === "full" ? "Most attractions" : "Waiting + walking";
       } else if (r.status === "OK") {
         // Strictly display backend-evaluated primary indicators per mode
         if (modeKey === "full") {
-          metaEl.textContent = `${r.totalAttractions} attractions · ${r.totalVisitingMinutes} min total`;
+          metaEl.textContent = `${r.totalAttractions} attractions`;
         } else {
-          metaEl.textContent = `${r.totalAttractions} attractions · ${r.totalWaitingAndWalkingMinutes} min wait+walk`;
+          metaEl.textContent = `${r.totalWaitingAndWalkingMinutes} min waiting + walking`;
         }
       } else {
         metaEl.textContent = "No feasible route";
@@ -592,20 +617,10 @@
             `${route.totalAttractions}`,
             "Total Number of Attractions",
             `${route.requiredCompleted} required + ${route.additionalAttractions} additional`
-          ),
-          makePrimaryCard(
-            `${route.totalVisitingMinutes} min`,
-            "Total Visiting Time",
-            `${response.startTime} → ${route.estimatedFinishTime}`
           )
         );
       } else {
         primaryGrid.append(
-          makePrimaryCard(
-            `${route.totalAttractions}`,
-            "Total Number of Attractions",
-            `${route.requiredCompleted} required + ${route.additionalAttractions} additional`
-          ),
           makePrimaryCard(
             `${route.totalWaitingAndWalkingMinutes} min`,
             "Total Waiting and Walking Time",
@@ -616,12 +631,15 @@
 
       const suppHeading = document.createElement("div");
       suppHeading.className = "kpi-section-label";
-      suppHeading.textContent = "Supplementary Evaluation Details (Backend Verified)";
+      suppHeading.textContent = "Route Details";
 
       const suppGrid = document.createElement("div");
       suppGrid.className = "supp-grid";
 
       const suppItems = [
+        ...(activeMode === "full"
+          ? [["Total Visiting Time", `${route.totalVisitingMinutes} min`]]
+          : [["Total Number of Attractions", route.totalAttractions]]),
         ["Required Completed", `${route.requiredCompleted} / ${route.requiredTotal}`],
         ["Additional Included", `${route.additionalAttractions}`],
         ["Total Waiting Time", `${route.totalWaitingMinutes} min`],
@@ -631,6 +649,10 @@
         ["Estimated Finish Time", `${route.estimatedFinishTime}`],
         ["Remaining Available Time", `${route.remainingAvailableMinutes} min`]
       ];
+
+      if (Number.isInteger(route.zoneReentries)) {
+        suppItems.push(["Returns to Earlier Zones", route.zoneReentries]);
+      }
 
       for (const [label, value] of suppItems) {
         const card = document.createElement("div");
@@ -717,6 +739,8 @@
     originBannerEl.hidden = false;
     originBannerEl.textContent = `${response.startTime} · Depart from Main Entrance → Estimated Finish ${route.estimatedFinishTime} (${route.remainingAvailableMinutes} min remaining)`;
 
+    const visitedZones = new Set();
+    let previousZone = null;
     for (const stop of stops) {
       const node = projectNodes.get(stop.attractionId);
       const isShow = stop.nodeType === "SHOW" || node?.nodeType === "SHOW";
@@ -729,6 +753,16 @@
       // Explicit Transition Periods: Scheduled Rest Period (if > 0) + Walking Period
       const transition = document.createElement("div");
       transition.className = "transition-strip";
+
+      if (node?.zoneId && node.zoneId !== previousZone) {
+        const zonePill = document.createElement("span");
+        zonePill.className = "period-pill is-zone";
+        const action = visitedZones.has(node.zoneId) ? "Return to" : "Enter";
+        zonePill.textContent = `${action} ${zoneLabel}`;
+        transition.append(zonePill);
+        visitedZones.add(node.zoneId);
+        previousZone = node.zoneId;
+      }
 
       if (stop.restMinutes > 0) {
         const restPill = document.createElement("span");

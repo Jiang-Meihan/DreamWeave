@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>DreamWeave · Universal Studios Singapore</title>
-  <link rel="icon" type="image/png" href="/static/logo.png">
-  <link rel="stylesheet" href="/static/style.css?v=4">
+  <link rel="icon" type="image/png" href="./static/logo.png">
+  <link rel="stylesheet" href="./static/style.css?v=5">
 </head>
 <body>
   <header class="shell">
@@ -13,7 +13,7 @@
       <div>
         <h1>DreamWeave · Universal Studios Singapore Route Planner</h1>
       </div>
-      <img class="header-logo" src="/static/logo.png" alt="" width="72" height="72">
+      <img class="header-logo" src="./static/logo.png" alt="" width="72" height="72">
     </div>
   </header>
 
@@ -102,9 +102,9 @@
               <div class="mode-option-body">
                 <div class="mode-option-top">
                   <strong>Full Mode</strong>
-                  <span class="mode-pill is-full">Max Attractions · Shortest Time</span>
+                  <span class="mode-pill is-full">Most Attractions</span>
                 </div>
-                <p>Experience as many attractions as possible within your available time. The system prioritizes a greater number of attractions and shorter total visiting time.</p>
+                <p>Fit as many attractions as possible into your visit. Total visiting time guides the choice among routes with the same number of stops.</p>
                 <div class="mode-rules">
                   <span>All required included</span>
                   <span>No compulsory rest</span>
@@ -118,9 +118,9 @@
               <div class="mode-option-body">
                 <div class="mode-option-top">
                   <strong>Relaxed Mode</strong>
-                  <span class="mode-pill is-relaxed">Comfortable Pace · Low Queue</span>
+                  <span class="mode-pill is-relaxed">Waiting + Walking</span>
                 </div>
-                <p>Enjoy more attractions at a comfortable pace, with scheduled rest periods, shorter queues for optional attractions, and reduced unnecessary waiting and walking.</p>
+                <p>Keep waiting and walking low while including your required stops, scheduled rests, and optional attractions with shorter queues.</p>
                 <div class="mode-rules">
                   <span>All required included</span>
                   <span>&ge; 15m rest between stops</span>
@@ -129,6 +129,7 @@
               </div>
             </label>
           </div>
+          <p class="muted map-footnote">Both modes group stops in the same zone when possible. For routes with the same number of stops, the planner can accept up to 20 extra minutes in the mode’s time measure to reduce returns to zones.</p>
         </div>
 
         <!-- Step 4 Trigger: Generate Route -->
@@ -160,11 +161,11 @@
       <div id="modes" class="modes" role="tablist" aria-label="Compare Visiting Modes" hidden>
         <button type="button" class="mode-tab" data-mode="full" role="tab" aria-pressed="true" aria-selected="true">
           <span class="mode-tab-title">Full Mode</span>
-          <span class="mode-tab-meta" data-mode-meta="full">Max attractions · min total time</span>
+          <span class="mode-tab-meta" data-mode-meta="full">Most attractions</span>
         </button>
         <button type="button" class="mode-tab" data-mode="relaxed" role="tab" aria-pressed="false" aria-selected="false">
           <span class="mode-tab-title">Relaxed Mode</span>
-          <span class="mode-tab-meta" data-mode-meta="relaxed">Max attractions · comfortable pace</span>
+          <span class="mode-tab-meta" data-mode-meta="relaxed">Waiting + walking</span>
         </button>
       </div>
 
@@ -196,7 +197,7 @@
 
         <div id="map" class="map"></div>
         <div id="map-legend" class="map-legend"></div>
-        <p class="muted map-footnote">Official visitor-perspective USS park layout (Main Entrance at bottom). Ride queue cut-off is 19:30 and live shows follow fixed schedules.</p>
+        <p class="muted map-footnote">Arrows show the order of stops. Use the park’s signs and paths for walking directions.</p>
 
         <!-- Interactive Node Detail Popover -->
         <div id="node-detail" class="node-detail" hidden></div>
@@ -214,7 +215,7 @@
     </section>
   </main>
 
-  <script src="/static/map_renderer.js?v=3"></script>
-  <script src="/static/planner.js?v=5"></script>
+  <script src="./static/map_renderer.js?v=3"></script>
+  <script src="./static/planner.js?v=6"></script>
 </body>
 </html>

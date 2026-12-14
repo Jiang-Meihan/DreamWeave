@@ -1,0 +1,47 @@
+name: Validate DreamWeave routing
+
+on:
+  push:
+    branches: [feature/park-walking-paths]
+    paths:
+      - 'Final/**'
+      - '.github/workflows/validate-routing.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  historical-comparison:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: Final
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+          cache-dependency-path: Final/requirements.txt
+      - name: Install requirements
+        run: python -m pip install -r requirements.txt
+      - name: Check route tests
+        run: python -m unittest discover -s tests -v
+      - name: Run paired historical validation
+        run: |
+          python -m validation.algorithm_comparison --workers 2
+          python -m validation.ablation_study
+      - name: Upload validation evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: routing-validation
+          path: |
+            Final/output/algorithm_comparison.csv
+            Final/output/algorithm_summary.csv
+            Final/output/historical_scenarios.csv
+            Final/output/guidance_validation.csv
+            Final/output/route_checks.csv
+            Final/output/sa_ablation.csv
+            Final/output/zone_routing_comparison.csv
+          if-no-files-found: error

@@ -19,9 +19,10 @@ from algorithms.a_star import search as a_star
 from algorithms.genetic_algorithm import ga
 from algorithms.simulated_annealing import sa
 from algorithms.sa_decision_tree import search as sa_dt, guided_search as collect_samples, train_model as train_dt, DT
-from algorithms.sa_mlp import search as sa_mlp, train_model as train_mlp, Network
+from algorithms.sa_mlp import guided_search as time_only_mlp, search as sa_mlp, train_model as train_mlp, Network
 
-NAMES = ['Greedy', 'DFS + Pruning', 'A*', 'GA', 'SA', 'SA + Decision Tree', 'SA + MLP']
+ZONE_MLP = 'SA + MLP (Zone-aware)'
+NAMES = ['Greedy', 'DFS + Pruning', 'A*', 'GA', 'SA', 'SA + Decision Tree', 'SA + MLP', ZONE_MLP]
 SEEDS = [11, 42, 101, 2026]
 SOURCE = 'heldout_historical_simulated_observations'
 MODEL_SOURCE = 'historical_profile_neighbour_improvement'
@@ -40,6 +41,8 @@ def run_algorithm(p, name, seed, dt, nn, curve):
     if name == 'SA + Decision Tree':
         return sa_dt(p, curve, seed, dt), False
     if name == 'SA + MLP':
+        return time_only_mlp(p, curve, seed, model=nn)[0], False
+    if name == ZONE_MLP:
         return sa_mlp(p, curve, seed, nn), False
     raise ValueError('Unknown algorithm: ' + name)
 
@@ -89,6 +92,7 @@ def compare_route(case, name, seed, park, tables, curve, dt, nn, meta):
                 required_count=len(must), completed=len(route), total_min=t-now,
                 optional_count=len(route)-len(must) if success else 0, waiting_min=waiting, walking_min=walking, burden_min=waiting+walking, rest_min=rest_total,
                 status='PREDICTED_FEASIBLE' if success else 'NO_FEASIBLE_ROUTE_FOUND',
+                zone_reentries=park.zone_reentries(route) if success else None,
                 search_cap_hits=int(capped), route=' -> '.join(park.names[i] for i in route),
                 steps='; '.join(steps))
 
@@ -169,6 +173,7 @@ def main():
     write('algorithm_comparison.csv', rows)
     check_routes(pd.read_csv(OUT / 'algorithm_comparison.csv', keep_default_na=False))
     summarize(rows)
+    summarize(rows, ['SA + MLP', ZONE_MLP], 'zone_routing_comparison.csv')
 
 def train_models(park, base):
     """Separate training/validation user cases; no test routes used for training."""
@@ -195,7 +200,7 @@ def train_models(park, base):
 
 
 def summarize(rows, names=NAMES, filename='algorithm_summary.csv', *, data_source=None):
-    """Compare only project count and equal-count route time on shared feasible cases."""
+    """Compare paired feasible routes and control for stop count in cost metrics."""
     df = pd.DataFrame(rows)
     summary = []
     for mode in ['full', 'relaxed']:
@@ -212,9 +217,14 @@ def summarize(rows, names=NAMES, filename='algorithm_summary.csv', *, data_sourc
         for name in names:
             c = shared[shared.algorithm == name]
             e = equal[equal.algorithm == name]
-            mode_rows.append(dict(mode=mode, algorithm=name,
-                                  avg_projects=c.completed.mean(),
-                                  equal_count_time_min=e[metric].mean()))
+            row = dict(mode=mode, algorithm=name,
+                       success_rate=g.loc[g.algorithm == name, 'success'].mean(),
+                       common_feasible_pairs=len(common), equal_count_pairs=len(e),
+                       avg_projects=c.completed.mean(), equal_count_time_min=e[metric].mean(),
+                       equal_count_walk_min=e.walking_min.mean())
+            if 'zone_reentries' in e:
+                row['equal_count_zone_reentries'] = e.zone_reentries.mean()
+            mode_rows.append(row)
         # Project count is primary; time only breaks a count tie.
         table = pd.DataFrame(mode_rows).sort_values(
             ['avg_projects', 'equal_count_time_min'], ascending=[False, True])
@@ -222,8 +232,12 @@ def summarize(rows, names=NAMES, filename='algorithm_summary.csv', *, data_sourc
         time_label = 'Total time (min)' if mode == 'full' else 'Waiting + walking (min)'
         print(f'\n{mode.title()} Mode ({len(common)} common feasible cases; '
               f'{len(equal) // len(names)} equal-count cases)')
-        display = table[['algorithm', 'avg_projects', 'equal_count_time_min']].copy()
-        display.columns = ['Algorithm', 'Avg. projects', time_label]
+        labels = {'algorithm': 'Algorithm', 'success_rate': 'Success rate',
+                  'avg_projects': 'Avg. projects', 'equal_count_time_min': time_label,
+                  'equal_count_walk_min': 'Walking (min)'}
+        if 'equal_count_zone_reentries' in table:
+            labels['equal_count_zone_reentries'] = 'Zone re-entries'
+        display = table[list(labels)].rename(columns=labels)
         print(display.to_string(index=False, float_format=lambda x: f'{x:.4f}', na_rep='N/A'))
         if len(common) == 0:
             print('Best: N/A (no common feasible cases)')

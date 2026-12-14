@@ -39,16 +39,12 @@
     full: {
       label: "Full Mode",
       accent: "#2563eb",
-      description:
-        "Experience as many attractions as possible within your available time. The system prioritizes a greater number of attractions and shorter total visiting time.",
-      objectiveNote: "Primary objective: Maximize total attractions; tie-break by shortest total visiting time."
+      description: "Fit as many attractions as possible into your visit. Total visiting time guides the choice among routes with the same number of stops."
     },
     relaxed: {
       label: "Relaxed Mode",
       accent: "#0f766e",
-      description:
-        "Enjoy more attractions at a comfortable pace, with scheduled rest periods, shorter queues for optional attractions, and reduced unnecessary waiting and walking.",
-      objectiveNote: "Primary objective: Maximize total attractions under comfort constraints (≥ 15 min rest, optional wait ≤ 20 min); tie-break by minimum waiting + walking time."
+      description: "The planner first fits as many stops as possible within the comfort rules. Waiting plus walking is the time measure for routes with the same number of stops."
     }
   };
 
@@ -410,13 +406,13 @@
       if (!btn || !metaEl) continue;
       btn.classList.remove("is-unavailable");
       if (!r) {
-        metaEl.textContent = modeKey === "full" ? "Max attractions · min total time" : "Max attractions · comfortable pace";
+        metaEl.textContent = modeKey === "full" ? "Most attractions" : "Waiting + walking";
       } else if (r.status === "OK") {
         // Strictly display backend-evaluated primary indicators per mode
         if (modeKey === "full") {
-          metaEl.textContent = `${r.totalAttractions} attractions · ${r.totalVisitingMinutes} min total`;
+          metaEl.textContent = `${r.totalAttractions} attractions`;
         } else {
-          metaEl.textContent = `${r.totalAttractions} attractions · ${r.totalWaitingAndWalkingMinutes} min wait+walk`;
+          metaEl.textContent = `${r.totalWaitingAndWalkingMinutes} min waiting + walking`;
         }
       } else {
         metaEl.textContent = "No feasible route";
@@ -583,20 +579,10 @@
             `${route.totalAttractions}`,
             "Total Number of Attractions",
             `${route.requiredCompleted} required + ${route.additionalAttractions} additional`
-          ),
-          makePrimaryCard(
-            `${route.totalVisitingMinutes} min`,
-            "Total Visiting Time",
-            `${response.startTime} → ${route.estimatedFinishTime}`
           )
         );
       } else {
         primaryGrid.append(
-          makePrimaryCard(
-            `${route.totalAttractions}`,
-            "Total Number of Attractions",
-            `${route.requiredCompleted} required + ${route.additionalAttractions} additional`
-          ),
           makePrimaryCard(
             `${route.totalWaitingAndWalkingMinutes} min`,
             "Total Waiting and Walking Time",
@@ -607,12 +593,15 @@
 
       const suppHeading = document.createElement("div");
       suppHeading.className = "kpi-section-label";
-      suppHeading.textContent = "Supplementary Evaluation Details (Backend Verified)";
+      suppHeading.textContent = "Route Details";
 
       const suppGrid = document.createElement("div");
       suppGrid.className = "supp-grid";
 
       const suppItems = [
+        ...(activeMode === "full"
+          ? [["Total Visiting Time", `${route.totalVisitingMinutes} min`]]
+          : [["Total Number of Attractions", route.totalAttractions]]),
         ["Required Completed", `${route.requiredCompleted} / ${route.requiredTotal}`],
         ["Additional Included", `${route.additionalAttractions}`],
         ["Total Waiting Time", `${route.totalWaitingMinutes} min`],
@@ -622,6 +611,10 @@
         ["Estimated Finish Time", `${route.estimatedFinishTime}`],
         ["Remaining Available Time", `${route.remainingAvailableMinutes} min`]
       ];
+
+      if (Number.isInteger(route.zoneReentries)) {
+        suppItems.push(["Returns to Earlier Zones", route.zoneReentries]);
+      }
 
       for (const [label, value] of suppItems) {
         const card = document.createElement("div");
@@ -708,6 +701,8 @@
     originBannerEl.hidden = false;
     originBannerEl.textContent = `${response.startTime} · Depart from Main Entrance → Estimated Finish ${route.estimatedFinishTime} (${route.remainingAvailableMinutes} min remaining)`;
 
+    const visitedZones = new Set();
+    let previousZone = null;
     for (const stop of stops) {
       const node = projectNodes.get(stop.attractionId);
       const isShow = stop.nodeType === "SHOW" || node?.nodeType === "SHOW";
@@ -720,6 +715,16 @@
       // Explicit Transition Periods: Scheduled Rest Period (if > 0) + Walking Period
       const transition = document.createElement("div");
       transition.className = "transition-strip";
+
+      if (node?.zoneId && node.zoneId !== previousZone) {
+        const zonePill = document.createElement("span");
+        zonePill.className = "period-pill is-zone";
+        const action = visitedZones.has(node.zoneId) ? "Return to" : "Enter";
+        zonePill.textContent = `${action} ${zoneLabel}`;
+        transition.append(zonePill);
+        visitedZones.add(node.zoneId);
+        previousZone = node.zoneId;
+      }
 
       if (stop.restMinutes > 0) {
         const restPill = document.createElement("span");

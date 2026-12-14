@@ -30,19 +30,16 @@ jobs:
         run: python -m unittest discover -s tests -v
       - name: Run paired historical validation
         run: |
-          python -m validation.algorithm_comparison --workers 2
-          python -m validation.ablation_study
+          python -m validation.algorithm_comparison --workers 2 --zones-for-all
           cat output/route_checks.csv
       - name: Upload validation evidence
         uses: actions/upload-artifact@v4
         with:
-          name: routing-validation
+          name: all-zone-routing-validation
           path: |
-            Final/output/algorithm_comparison.csv
-            Final/output/algorithm_summary.csv
+            Final/output/all_zone_algorithm_comparison.csv
+            Final/output/all_zone_algorithm_summary.csv
             Final/output/historical_scenarios.csv
             Final/output/guidance_validation.csv
             Final/output/route_checks.csv
-            Final/output/sa_ablation.csv
-            Final/output/zone_routing_comparison.csv
           if-no-files-found: error

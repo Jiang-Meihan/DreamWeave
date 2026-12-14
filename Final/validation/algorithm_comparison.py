@@ -19,11 +19,15 @@ from algorithms.a_star import search as a_star
 from algorithms.genetic_algorithm import ga
 from algorithms.simulated_annealing import sa
 from algorithms.sa_decision_tree import search as sa_dt, guided_search as collect_samples, train_model as train_dt, DT
-from algorithms.sa_mlp import guided_search as time_only_mlp, search as sa_mlp, train_model as train_mlp, Network
+from algorithms.sa_mlp import (
+    Network, ZONE_TIME_TOLERANCE, group_zone_stops, preferred_route,
+    guided_search as time_only_mlp, search as sa_mlp, train_model as train_mlp,
+)
 
 ZONE_MLP = 'SA + MLP (Zone-aware)'
 NAMES = ['Greedy', 'DFS + Pruning', 'A*', 'GA', 'SA', 'SA + Decision Tree', 'SA + MLP', ZONE_MLP]
 SEEDS = [11, 42, 101, 2026]
+ZONE_PROPOSALS = 64
 SOURCE = 'heldout_historical_simulated_observations'
 MODEL_SOURCE = 'historical_profile_neighbour_improvement'
 
@@ -61,7 +65,25 @@ def make_case(case_no, start, mode):
                 start=start, end=end, must=tuple(sorted(must)))
 
 
-def compare_route(case, name, seed, park, tables, curve, dt, nn, meta):
+def refine_zones(p, route, finish):
+    """Give every baseline the same zone regrouping budget and tolerance."""
+    rng = random.Random(2026)
+    feasible = {route: finish}
+    candidates = [route]
+    tried = {route}
+    for _ in range(ZONE_PROPOSALS):
+        proposal = group_zone_stops(rng.choice(candidates), p.park.zones, rng)
+        if proposal is None or proposal in tried:
+            continue
+        tried.add(proposal)
+        proposed_finish = p.evaluate(proposal)
+        if proposed_finish is not None:
+            feasible[proposal] = proposed_finish
+            candidates.append(proposal)
+    return preferred_route(p, feasible, ZONE_TIME_TOLERANCE)
+
+
+def compare_route(case, name, seed, park, tables, curve, dt, nn, meta, *, zones_for_all=False):
     now, end = case['start'], case['end']
     must = set(case['must'])
     candidates = select_candidates(case['mode'], must, set(), [], curve, now)
@@ -71,6 +93,8 @@ def compare_route(case, name, seed, park, tables, curve, dt, nn, meta):
     if route is not None and (finish is None or not must.issubset(route)):
         raise AssertionError(f'{name} returned an invalid route: {route}')
     success = route is not None
+    if success and zones_for_all:
+        route = refine_zones(p, route, finish)
     route = route or ()
     steps = []
     waiting = walking = rest_total = 0
@@ -108,7 +132,8 @@ def select_dates(dates, days, arr, test_start, seed):
 
 
 def run_day(job):
-    number, stamp, day, observed, base, rho, raw_map, dt, nn, cases = job
+    number, stamp, day, observed, base, rho, raw_map, dt, nn, cases, zones_for_all = job
+    names = NAMES[:-1] if zones_for_all else NAMES
     park = Park(raw_map)
     start = 660  # 11:00, current slot included
     k = (start - 600) // 30 + 1
@@ -121,16 +146,18 @@ def run_day(job):
                 data_source=SOURCE, acquisition='historical_test_observation',
                 risk_model_source=MODEL_SOURCE, matched_rides=covered,
                 missing_rides='; '.join(park.names[i] for i in range(14) if not np.isfinite(released[i]).any()),
-                operating_status='UNKNOWN_NOT_READ')
+                operating_status='UNKNOWN_NOT_READ',
+                routing_policy='shared_zone_refinement_20min' if zones_for_all else 'algorithm_default')
     for j in range(cases):
         # With eight cases per date, all 64 original cases are used twice across 16 dates.
         i = 8*((j+number)%8)+j%8 if cases == 8 else j
         for mode in ['full', 'relaxed']:
             case = make_case(i, start, mode)
-            for name in NAMES:
+            for name in names:
                 seeds = SEEDS[:1] if name in NAMES[:3] else SEEDS
                 for seed in seeds:
-                    row = compare_route(case, name, seed, park, tables, curve, dt, nn, meta)
+                    row = compare_route(case, name, seed, park, tables, curve, dt, nn, meta,
+                                        zones_for_all=zones_for_all)
                     rows.append(row)
                     if name in NAMES[:3]:
                         rows.extend(dict(row, algorithm_seed=s) for s in SEEDS[1:])
@@ -144,6 +171,8 @@ def main():
     ap.add_argument('--cases', type=int, default=8, help='User cases per historical date')
     ap.add_argument('--date-seed', type=int, default=2026)
     ap.add_argument('--workers', type=int, default=1)
+    ap.add_argument('--zones-for-all', action='store_true',
+                    help='Apply the same 20-minute zone refinement to all seven base algorithms')
     args = ap.parse_args()
     if args.cases < 1 or args.workers < 1:
         ap.error('cases and workers must be positive')
@@ -156,7 +185,7 @@ def main():
         raise ValueError('No usable held-out dates')
     dt, nn = train_models(park, base)
     jobs = [(n, str(dates[i].date()), int(days[i]), arr[i], base, rho,
-             raw_map, dt, nn, args.cases) for n,i in enumerate(selected)]
+             raw_map, dt, nn, args.cases, args.zones_for_all) for n,i in enumerate(selected)]
     rows, scenarios = [], []
     if args.workers == 1:
         for job in jobs:
@@ -170,10 +199,16 @@ def main():
                 rows.extend(r); scenarios.append(meta)
                 print('Date completed:', meta['date'], flush=True)
     write('historical_scenarios.csv', scenarios)
-    write('algorithm_comparison.csv', rows)
-    check_routes(pd.read_csv(OUT / 'algorithm_comparison.csv', keep_default_na=False))
-    summarize(rows)
-    summarize(rows, ['SA + MLP', ZONE_MLP], 'zone_routing_comparison.csv')
+    if args.zones_for_all:
+        filename = 'all_zone_algorithm_comparison.csv'
+        write(filename, rows)
+        check_routes(pd.read_csv(OUT / filename, keep_default_na=False))
+        summarize(rows, NAMES[:-1], 'all_zone_algorithm_summary.csv', rank_by_mode=True)
+    else:
+        write('algorithm_comparison.csv', rows)
+        check_routes(pd.read_csv(OUT / 'algorithm_comparison.csv', keep_default_na=False))
+        summarize(rows)
+        summarize(rows, ['SA + MLP', ZONE_MLP], 'zone_routing_comparison.csv')
 
 def train_models(park, base):
     """Separate training/validation user cases; no test routes used for training."""
@@ -199,7 +234,8 @@ def train_models(park, base):
     return dt, Network(mlp)
 
 
-def summarize(rows, names=NAMES, filename='algorithm_summary.csv', *, data_source=None):
+def summarize(rows, names=NAMES, filename='algorithm_summary.csv', *, data_source=None,
+              rank_by_mode=False):
     """Compare paired feasible routes and control for stop count in cost metrics."""
     df = pd.DataFrame(rows)
     summary = []
@@ -225,9 +261,15 @@ def summarize(rows, names=NAMES, filename='algorithm_summary.csv', *, data_sourc
             if 'zone_reentries' in e:
                 row['equal_count_zone_reentries'] = pd.to_numeric(e.zone_reentries).mean()
             mode_rows.append(row)
-        # Project count is primary; time only breaks a count tie.
-        table = pd.DataFrame(mode_rows).sort_values(
-            ['avg_projects', 'equal_count_time_min'], ascending=[False, True])
+        table = pd.DataFrame(mode_rows)
+        if rank_by_mode:
+            column = 'avg_projects' if mode == 'full' else 'equal_count_time_min'
+            ascending = mode == 'relaxed'
+            table['rank'] = table[column].rank(method='min', ascending=ascending).astype('Int64')
+            table = table.sort_values('rank', kind='stable')
+        else:
+            table = table.sort_values(['avg_projects', 'equal_count_time_min'],
+                                      ascending=[False, True])
         summary.extend(table.to_dict('records'))
         time_label = 'Total time (min)' if mode == 'full' else 'Waiting + walking (min)'
         print(f'\n{mode.title()} Mode ({len(common)} common feasible cases; '
@@ -237,15 +279,20 @@ def summarize(rows, names=NAMES, filename='algorithm_summary.csv', *, data_sourc
                   'equal_count_walk_min': 'Walking (min)'}
         if 'equal_count_zone_reentries' in table:
             labels['equal_count_zone_reentries'] = 'Zone re-entries'
+        if rank_by_mode:
+            labels = {'rank': 'Rank', **labels}
         display = table[list(labels)].rename(columns=labels)
         print(display.to_string(index=False, float_format=lambda x: f'{x:.4f}', na_rep='N/A'))
         if len(common) == 0:
             print('Best: N/A (no common feasible cases)')
             continue
-        best = table[table.avg_projects == table.avg_projects.max()]
-        if len(best) > 1 and best.equal_count_time_min.notna().all():
-            best = best[best.equal_count_time_min == best.equal_count_time_min.min()]
-        print('Best: ' + ' / '.join(best.algorithm))
+        if rank_by_mode:
+            best = table[table['rank'] == 1]
+        else:
+            best = table[table.avg_projects == table.avg_projects.max()]
+            if len(best) > 1 and best.equal_count_time_min.notna().all():
+                best = best[best.equal_count_time_min == best.equal_count_time_min.min()]
+        print('Best: ' + (' / '.join(best.algorithm) or 'N/A'))
     if data_source is not None:
         for row in summary:
             row['data_source'] = data_source

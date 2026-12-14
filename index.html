@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DreamWeave · Universal Studios Singapore</title>
+  <link rel="icon" type="image/png" href="./static/logo.png">
+  <link rel="stylesheet" href="./static/style.css?v=4">
+</head>
+<body>
+  <header class="shell">
+    <div class="header-top">
+      <div>
+        <h1>DreamWeave · Universal Studios Singapore Route Planner</h1>
+      </div>
+      <img class="header-logo" src="./static/logo.png" alt="" width="72" height="72">
+    </div>
+  </header>
+
+  <main class="shell layout">
+    <!-- Left Panel: Guided 4-Step Input Flow -->
+    <section class="panel input-panel">
+      <div class="panel-head">
+        <h2>Visit Preferences</h2>
+        <span class="badge">10:00–20:00 SGT</span>
+      </div>
+
+      <form id="plan-form" novalidate>
+        <!-- Step 1: Visit Date, Start Time and End Time -->
+        <div class="step-card">
+          <div class="step-head">
+            <span class="step-num">Step 1</span>
+            <h3>Visit Date &amp; Time Window</h3>
+          </div>
+
+          <div class="field-group">
+            <label for="visit-date">Visit Date (Singapore Time)</label>
+            <div class="date-row">
+              <input id="visit-date" name="visitDate" type="date" min="2023-01-01" max="2027-12-31" required>
+              <span id="day-type-badge" class="day-type-badge">Detecting day type…</span>
+            </div>
+            <p class="muted field-note">Automatically classifies Weekday, Weekend, and Singapore Public Holidays.</p>
+          </div>
+
+          <div class="field-group">
+            <div class="time-row">
+              <label for="start">Start Time
+                <input id="start" name="startTime" type="time" value="10:00" min="10:00" max="20:00" step="60" required>
+              </label>
+              <label for="end">End Time
+                <input id="end" name="endTime" type="time" value="16:00" min="10:00" max="20:00" step="60" required>
+              </label>
+            </div>
+            <div class="preset-row" aria-label="Quick visit window presets">
+              <button type="button" class="preset-btn" data-start="10:00" data-end="13:00">Morning 3h</button>
+              <button type="button" class="preset-btn active" data-start="10:00" data-end="16:00">Classic 6h</button>
+              <button type="button" class="preset-btn" data-start="13:00" data-end="19:00">Afternoon 6h</button>
+              <button type="button" class="preset-btn" data-start="10:00" data-end="20:00">Full Day 10h</button>
+            </div>
+            <p id="duration-hint" class="muted meta-row">Available visiting window: 6 hr (360 min)</p>
+            <p id="time-error" class="field-error" hidden></p>
+          </div>
+        </div>
+
+        <!-- Step 2: Must-Play Attractions & Shows -->
+        <div class="step-card">
+          <div class="step-head">
+            <span class="step-num">Step 2</span>
+            <h3>Must-Play Attractions &amp; Shows</h3>
+            <span id="selected-count" class="count-pill">0 selected</span>
+          </div>
+
+          <label for="zone-filter">Filter by Themed Zone
+            <select id="zone-filter">
+              <option value="">All Zones (14 Rides · 3 Shows)</option>
+            </select>
+          </label>
+
+          <fieldset id="must-fieldset">
+            <legend>Required Stops</legend>
+            <div id="selected-tags" class="selected-tags" hidden></div>
+            <div id="attractions" class="choices"></div>
+            <p id="selection-error" class="field-error" hidden></p>
+          </fieldset>
+
+          <label class="check closure-box">
+            <input id="closure" type="checkbox">
+            <span>Simulate temporary ride closure scenario</span>
+          </label>
+        </div>
+
+        <!-- Step 3: Visiting Mode Selection -->
+        <div class="step-card">
+          <div class="step-head">
+            <span class="step-num">Step 3</span>
+            <h3>Choose Visiting Mode</h3>
+          </div>
+
+          <div class="mode-selector" role="radiogroup" aria-label="Visiting Mode">
+            <label class="mode-option is-selected" data-mode-card="full">
+              <input type="radio" name="visitingMode" value="full" checked>
+              <div class="mode-option-body">
+                <div class="mode-option-top">
+                  <strong>Full Mode</strong>
+                  <span class="mode-pill is-full">Max Attractions · Shortest Time</span>
+                </div>
+                <p>Experience as many attractions as possible within your available time. The system prioritizes a greater number of attractions and shorter total visiting time.</p>
+                <div class="mode-rules">
+                  <span>All required included</span>
+                  <span>No compulsory rest</span>
+                  <span>No 20m optional wait cap</span>
+                </div>
+              </div>
+            </label>
+
+            <label class="mode-option" data-mode-card="relaxed">
+              <input type="radio" name="visitingMode" value="relaxed">
+              <div class="mode-option-body">
+                <div class="mode-option-top">
+                  <strong>Relaxed Mode</strong>
+                  <span class="mode-pill is-relaxed">Comfortable Pace · Low Queue</span>
+                </div>
+                <p>Enjoy more attractions at a comfortable pace, with scheduled rest periods, shorter queues for optional attractions, and reduced unnecessary waiting and walking.</p>
+                <div class="mode-rules">
+                  <span>All required included</span>
+                  <span>&ge; 15m rest between stops</span>
+                  <span>Optional wait &le; 20m</span>
+                </div>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <!-- Step 4 Trigger: Generate Route -->
+        <div class="step-actions-wrap">
+          <div class="step-head step-head-compact">
+            <span class="step-num">Step 4</span>
+            <h3>Generate Recommended Route</h3>
+          </div>
+          <div class="form-actions">
+            <button id="reset-btn" type="button" class="btn-secondary">Reset</button>
+            <button id="submit" type="submit">Generate Route</button>
+          </div>
+        </div>
+      </form>
+
+      <p id="feedback" class="feedback" role="status" aria-live="polite" hidden></p>
+    </section>
+
+    <!-- Right Panel: Route Results, Park Map & Detailed Timeline -->
+    <section id="itinerary" class="panel result-panel" data-active-mode="full" aria-live="polite">
+      <div class="panel-head result-head">
+        <div>
+          <h2>Recommended Route &amp; Park Map</h2>
+        </div>
+        <div id="result-badges" class="result-badges" hidden></div>
+      </div>
+
+      <!-- Switchable Mode Tabs (Full | Relaxed) -->
+      <div id="modes" class="modes" role="tablist" aria-label="Compare Visiting Modes" hidden>
+        <button type="button" class="mode-tab" data-mode="full" role="tab" aria-pressed="true" aria-selected="true">
+          <span class="mode-tab-title">Full Mode</span>
+          <span class="mode-tab-meta" data-mode-meta="full">Max attractions · min total time</span>
+        </button>
+        <button type="button" class="mode-tab" data-mode="relaxed" role="tab" aria-pressed="false" aria-selected="false">
+          <span class="mode-tab-title">Relaxed Mode</span>
+          <span class="mode-tab-meta" data-mode-meta="relaxed">Max attractions · comfortable pace</span>
+        </button>
+      </div>
+
+      <!-- Mode Context Description Banner -->
+      <div id="mode-banner" class="mode-banner" hidden></div>
+
+      <!-- Hidden screen-reader / summary line -->
+      <p id="summary" class="sr-summary" hidden></p>
+
+      <!-- Edge-Case Alert Card (Must-Play Closure / Infeasible Mode) -->
+      <div id="route-alert" class="route-alert" hidden></div>
+
+      <!-- Primary Result Indicators + Supplementary Backend Details -->
+      <div id="kpi-strip" class="kpi-strip" hidden></div>
+
+      <!-- Interactive Park Map Section -->
+      <div class="map-section">
+        <div class="section-bar">
+          <span class="section-bar-title">Universal Studios Singapore Map</span>
+          <div class="section-bar-actions">
+            <span class="muted map-hint">Click any node for schedule details</span>
+            <button id="map-bg-btn" type="button" class="map-ctrl-btn" aria-pressed="true">Map Art: On</button>
+            <button id="map-zoom-btn" type="button" class="map-ctrl-btn map-zoom-btn" aria-pressed="false">Zoom Map</button>
+          </div>
+        </div>
+
+        <!-- Visit Order Breadcrumb Bar -->
+        <div id="order-strip" class="order-strip" hidden></div>
+
+        <div id="map" class="map"></div>
+        <div id="map-legend" class="map-legend"></div>
+        <p class="muted map-footnote">Official visitor-perspective USS park layout (Main Entrance at bottom). Ride queue cut-off is 19:30 and live shows follow fixed schedules.</p>
+
+        <!-- Interactive Node Detail Popover -->
+        <div id="node-detail" class="node-detail" hidden></div>
+      </div>
+
+      <!-- Stop-by-Stop Structured Timeline -->
+      <div id="stops-section" class="stops-section" hidden>
+        <div class="section-bar">
+          <span id="stops-title" class="section-bar-title">Route Timeline</span>
+          <span class="muted">Distinguishes required/additional stops, rest, walking, waiting &amp; experience</span>
+        </div>
+        <div id="origin-banner" class="origin-banner" hidden></div>
+        <ol id="stops" class="stops"></ol>
+      </div>
+    </section>
+  </main>
+
+  <script src="./static/map_renderer.js?v=3"></script>
+  <script src="./static/planner.js?v=5"></script>
+</body>
+</html>

@@ -4,10 +4,10 @@ on:
   push:
     branches: [feature/park-walking-paths]
     paths:
-      - 'Final/web/**'
-      - 'Final/validation/build_static_site.py'
-      - 'Final/algorithms/**'
-      - 'Final/rules/**'
+      - 'code/web/**'
+      - 'code/validation/build_static_site.py'
+      - 'code/algorithms/**'
+      - 'code/rules/**'
       - '.github/workflows/build-dreamweave-site.yml'
 
 permissions:
@@ -32,8 +32,8 @@ jobs:
           python-version: '3.11'
       - name: Assemble the browser planner
         run: |
-          python Final/validation/build_static_site.py ../prior-site ../site-build
-          node --check Final/web/planner.js
+          python code/validation/build_static_site.py ../prior-site ../site-build
+          node --check code/web/planner.js
           node --check ../site-build/dist/static/planner.js
           node --check ../site-build/dist/planner-worker.js
       - name: Exercise both modes in a browser

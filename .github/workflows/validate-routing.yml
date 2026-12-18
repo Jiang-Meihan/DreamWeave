@@ -4,7 +4,7 @@ on:
   push:
     branches: [feature/park-walking-paths]
     paths:
-      - 'Final/**'
+      - 'code/**'
       - '.github/workflows/validate-routing.yml'
 
 permissions:
@@ -16,14 +16,14 @@ jobs:
     timeout-minutes: 30
     defaults:
       run:
-        working-directory: Final
+        working-directory: code
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
           cache: pip
-          cache-dependency-path: Final/requirements.txt
+          cache-dependency-path: code/requirements.txt
       - name: Install requirements
         run: python -m pip install -r requirements.txt
       - name: Check route tests
@@ -37,9 +37,9 @@ jobs:
         with:
           name: all-zone-routing-validation
           path: |
-            Final/output/all_zone_algorithm_comparison.csv
-            Final/output/all_zone_algorithm_summary.csv
-            Final/output/historical_scenarios.csv
-            Final/output/guidance_validation.csv
-            Final/output/route_checks.csv
+            code/output/all_zone_algorithm_comparison.csv
+            code/output/all_zone_algorithm_summary.csv
+            code/output/historical_scenarios.csv
+            code/output/guidance_validation.csv
+            code/output/route_checks.csv
           if-no-files-found: error

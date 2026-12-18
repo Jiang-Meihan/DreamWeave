@@ -1,0 +1,79 @@
+name: Build DreamWeave site
+
+on:
+  push:
+    branches: [feature/park-walking-paths]
+    paths:
+      - 'code/web/**'
+      - 'code/validation/build_static_site.py'
+      - 'code/algorithms/**'
+      - 'code/rules/**'
+      - '.github/workflows/build-dreamweave-site.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  browser-planner:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: source
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: source
+      - uses: actions/checkout@v4
+        with:
+          ref: 86ae1e71ce9991fea4a2b3171366e8e781fca88b
+          path: prior-site
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Assemble the browser planner
+        run: |
+          python code/validation/build_static_site.py ../prior-site ../site-build
+          node --check code/web/planner.js
+          node --check ../site-build/dist/static/planner.js
+          node --check ../site-build/dist/planner-worker.js
+      - name: Exercise both modes in a browser
+        run: |
+          mkdir -p /tmp/dreamweave-smoke
+          npm install --prefix /tmp/dreamweave-smoke playwright
+          /tmp/dreamweave-smoke/node_modules/.bin/playwright install chromium
+          python -m http.server 8392 --directory ../site-build/dist &
+          server_pid=$!
+          trap 'kill "$server_pid"' EXIT
+          NODE_PATH=/tmp/dreamweave-smoke/node_modules node <<'JS'
+          const assert = require("node:assert/strict");
+          const { chromium } = require("playwright");
+
+          (async () => {
+            const browser = await chromium.launch({headless: true});
+            try {
+              const page = await browser.newPage();
+              await page.goto("http://localhost:8392/");
+              await page.locator('input[name="attraction"][value="revenge_of_the_mummy"]').check();
+              await page.locator('#visit-date').fill('2026-11-24');
+              await page.locator('#submit').click();
+              await page.getByText("Returns to Earlier Zones", {exact: true}).waitFor({timeout: 60000});
+              assert.equal(await page.locator('.primary-kpi-label').allTextContents().then(x => x.join()), "Total Number of Attractions");
+              await page.locator('button[data-mode="relaxed"]').click();
+              assert.equal(await page.locator('.primary-kpi-label').allTextContents().then(x => x.join()), "Total Waiting and Walking Time");
+              assert.ok(await page.locator(".period-pill.is-zone").count());
+              console.log("Full and Relaxed routes rendered with the expected primary metrics and zone details.");
+            } finally {
+              await browser.close();
+            }
+          })().catch((error) => {
+            console.error(error);
+            process.exitCode = 1;
+          });
+          JS
+      - name: Package the tested site
+        run: tar -C ../site-build -cf ../dreamweave-site.tar .openai dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dreamweave-site
+          path: dreamweave-site.tar
+          if-no-files-found: error

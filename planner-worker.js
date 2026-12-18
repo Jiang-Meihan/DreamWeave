@@ -2,7 +2,7 @@ importScripts('./runtime/pyodide.js');
 const engine=(async()=>{
  const py=await loadPyodide({indexURL:new URL('./runtime/',location.href).href});
  await py.loadPackage('numpy');
- const zip=await fetch('./engine.zip?v=2');
+ const zip=await fetch('./engine.zip?v=2edf093');
  if(!zip.ok)throw Error('Planner data unavailable');
  py.unpackArchive(await zip.arrayBuffer(),'zip');
  py.runPython("import sys,os; sys.path.insert(0,os.getcwd()); import engine,json");

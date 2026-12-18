@@ -204,6 +204,7 @@
     }
   }
 
+  // 提交前检查日期、时间和必玩项目
   function validateInputs() {
     clearValidationErrors();
     let valid = true;
@@ -408,7 +409,6 @@
       if (!r) {
         metaEl.textContent = modeKey === "full" ? "Most attractions" : "Waiting + walking";
       } else if (r.status === "OK") {
-        // Strictly display backend-evaluated primary indicators per mode
         if (modeKey === "full") {
           metaEl.textContent = `${r.totalAttractions} attractions`;
         } else {
@@ -445,6 +445,7 @@
     if (response.simulateClosure) addBadge("Closure Simulated", "is-warn");
   }
 
+  // 按当前模式刷新结果区（指标、地图、时间轴）
   function render(mode) {
     if (mode && MODE_META[mode]) {
       activeMode = mode;
@@ -483,7 +484,6 @@
       modeBannerEl.hidden = true;
     }
 
-    // Reset dynamic containers
     routeAlertEl.hidden = true;
     routeAlertEl.className = "route-alert";
     routeAlertEl.replaceChildren();
@@ -541,7 +541,6 @@
         routeAlertEl.append(switchBtn);
       }
     } else if (route?.status === "OK") {
-      // ALL metrics below are read directly from backend route evaluation JSON — zero frontend math
       const stops = route.stops || [];
       summary.textContent =
         activeMode === "full"
@@ -631,7 +630,6 @@
 
       kpiStripEl.append(primaryHeading, primaryGrid, suppHeading, suppGrid);
 
-      // Render Visit Order Breadcrumb Bar
       orderStripEl.hidden = false;
       const prefix = document.createElement("span");
       prefix.className = "order-prefix";
@@ -712,7 +710,6 @@
       const wrapper = document.createElement("li");
       wrapper.className = "timeline-step";
 
-      // Explicit Transition Periods: Scheduled Rest Period (if > 0) + Walking Period
       const transition = document.createElement("div");
       transition.className = "transition-strip";
 
@@ -739,7 +736,6 @@
       transition.append(walkPill);
       wrapper.append(transition);
 
-      // Stop Card distinguishing Required vs Additional + Waiting vs Experience Periods
       const card = document.createElement("div");
       card.className = "stop-card";
       card.classList.add(stop.isRequired ? "is-required-stop" : "is-additional-stop");
@@ -796,7 +792,6 @@
         card.append(showNote);
       }
 
-      // Explicit Waiting Period & Experience Period Boxes
       const periods = document.createElement("div");
       periods.className = "stop-periods-grid";
 
@@ -851,7 +846,6 @@
     }
   }
 
-  // Event listeners
   visitDateInput.addEventListener("change", () => {
     clearValidationErrors();
     if (visitDateInput.value) {

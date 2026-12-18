@@ -1,4 +1,3 @@
-"""Shared rules, retaining original map, modes, show windows and buffers."""
 import numpy as np
 from rules.data_loader import MINUTES
 from rules.route_rules import OPEN_TIME, QUEUE_CUTOFF, RIDE_COUNT, MODE_REST, RELAXED_OPTIONAL_WAIT
@@ -20,8 +19,8 @@ class Park:
         self.duration = np.array([n['rideDurationMinutes'] for n in self.nodes])
         self.shows = [n.get('showtimes', []) for n in self.nodes]
 
+    # 统计离开一个区后又返回的次数
     def zone_reentries(self, route):
-        """Count each return to a previously visited zone after visiting another."""
         seen = set()
         previous = None
         reentries = 0
@@ -35,6 +34,7 @@ class Park:
             previous = zone
         return reentries
 
+    # 预先算好不同出发时刻对应的抵达、等待和结束时间
     def tables(self, waits):
         arrival = self.walk[:, :, None] + MINUTES[None, None, :]
         w = np.zeros_like(arrival)
@@ -98,7 +98,6 @@ class Problem:
         return total
 
     def burden(self, route):
-        """Total queue/show waiting plus walking; excludes rest and experience."""
         t, origin, rest = self.now, self.origin, self.first_rest
         cost = 0
         for i in route:
@@ -107,10 +106,9 @@ class Problem:
             origin, rest = i, self.rest
         return cost
 
+    # 比较两条路线：先看项目数量，再看时间成本
     def key(self, route, t):
-        # Lexicographic: more projects first, then mode-specific cost.
         return (-len(route), t-self.now if self.mode == 'full' else self.burden(route))
 
     def energy(self, route, t):
-        # One extra project outweighs every possible secondary cost difference.
         return self.key(route, t)[1] - (self.end-self.now+1)*len(route)

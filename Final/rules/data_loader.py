@@ -1,4 +1,3 @@
-"""Load the original park map and chronological historical data."""
 from pathlib import Path
 import numpy as np
 import pandas as pd

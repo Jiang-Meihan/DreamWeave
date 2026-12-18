@@ -1,6 +1,3 @@
-"""A* best-first search using an optimistic bound and priority queue.
-The 1200-state limit and tie-breaking order are unchanged.
-"""
 import math
 import heapq
 import itertools

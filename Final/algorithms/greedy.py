@@ -1,5 +1,3 @@
-"""Greedy route construction and insertion."""
-
 def greedy(p):
     route = ()
     t = p.now

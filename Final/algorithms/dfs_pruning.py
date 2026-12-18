@@ -1,6 +1,3 @@
-"""DFS + Pruning: optimistic bounds and a depth-first stack search.
-The 1200-state limit is unchanged; capped results are not proofs of optimality.
-"""
 import math
 from algorithms.greedy import greedy
 
@@ -19,7 +16,6 @@ def bound(p, route, t):
     return (-upper, t-p.now if p.mode == 'full' else p.burden(route))
 
 def search(p, limit=1200):
-    # Use the same greedy initial solution as the original experiment.
     best = greedy(p)
     bestkey = p.key(best, p.evaluate(best)) if best is not None else (math.inf, math.inf)
     stack = [((), p.now, p.origin, p.first_rest)]
@@ -44,7 +40,6 @@ def search(p, limit=1200):
                 cb = bound(p, child[0], nt)
                 if cb is not None and cb < bestkey:
                     children.append((i not in p.req, nt, child, cb))
-        # Reverse insertion: required and earlier finishing children pop first.
         children.sort(key=lambda x: (x[0], x[1]), reverse=True)
         for _, __, child, cb in children:
             stack.append(child)

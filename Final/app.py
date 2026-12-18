@@ -1,4 +1,3 @@
-"""Flask entry point for the Final Universal Studios Singapore Route Planner (SA + MLP)."""
 import hashlib
 import json
 import pickle
@@ -38,9 +37,7 @@ GUIDANCE_MODEL_GIT_BLOB = "3d8cc592f98b4b1173dd4d77a724169c7f32d171"
 FIRST_HOLIDAY_YEAR = 2023
 LAST_HOLIDAY_YEAR = 2027
 
-# Official Singapore public holidays for automatic visit-date classification.
 SG_PUBLIC_HOLIDAYS = {
-    # 2023
     "2023-01-01": "New Year's Day",
     "2023-01-02": "New Year's Day (Observed)",
     "2023-01-22": "Chinese New Year",
@@ -56,7 +53,6 @@ SG_PUBLIC_HOLIDAYS = {
     "2023-11-12": "Deepavali",
     "2023-11-13": "Deepavali (Observed)",
     "2023-12-25": "Christmas Day",
-    # 2024
     "2024-01-01": "New Year's Day",
     "2024-02-10": "Chinese New Year",
     "2024-02-11": "Chinese New Year",
@@ -69,7 +65,6 @@ SG_PUBLIC_HOLIDAYS = {
     "2024-08-09": "National Day",
     "2024-10-31": "Deepavali",
     "2024-12-25": "Christmas Day",
-    # 2025
     "2025-01-01": "New Year's Day",
     "2025-01-29": "Chinese New Year",
     "2025-01-30": "Chinese New Year",
@@ -81,7 +76,6 @@ SG_PUBLIC_HOLIDAYS = {
     "2025-08-09": "National Day",
     "2025-10-20": "Deepavali",
     "2025-12-25": "Christmas Day",
-    # 2026
     "2026-01-01": "New Year's Day",
     "2026-02-17": "Chinese New Year",
     "2026-02-18": "Chinese New Year",
@@ -96,7 +90,6 @@ SG_PUBLIC_HOLIDAYS = {
     "2026-11-08": "Deepavali",
     "2026-11-09": "Deepavali (Observed)",
     "2026-12-25": "Christmas Day",
-    # 2027: https://www.mom.gov.sg/newsroom/press-releases/2026/0618-public-holidays-for-2027
     "2027-01-01": "New Year's Day",
     "2027-02-06": "Chinese New Year",
     "2027-02-07": "Chinese New Year",
@@ -114,8 +107,8 @@ SG_PUBLIC_HOLIDAYS = {
 WEEKDAY_NAMES = ("Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday")
 
 
+# 根据日期判断是工作日、周末还是公共假期
 def classify_visit_date(date_text):
-    """Automatically classify YYYY-MM-DD using Singapore public holidays and day of week."""
     if not date_text:
         d = datetime.now(SGT).date()
     else:
@@ -127,7 +120,7 @@ def classify_visit_date(date_text):
             f"Choose a visit date from {FIRST_HOLIDAY_YEAR} through {LAST_HOLIDAY_YEAR}."
         )
     iso = d.isoformat()
-    dow = d.weekday()  # 0=Mon .. 6=Sun
+    dow = d.weekday()
     holiday_name = SG_PUBLIC_HOLIDAYS.get(iso)
     if holiday_name:
         return {
@@ -188,14 +181,13 @@ def mlp_network():
     return Network(mlp_model)
 
 
+# 生成每个时间点的预计排队时间
 def build_wait_curve(park, day_info):
-    """Build per-minute wait-time curve for the classified visit date (works 24/7)."""
     base, _ = forecast_base()
     day_idx = day_info["dayCode"]
     today_sgt = datetime.now(SGT).date().isoformat()
     snapshot_path = OUTPUT / "website_usual_waittimes.csv"
 
-    # Use saved website reference snapshot only when planning for the same day within 10:00–20:00
     if day_info["visitDate"] == today_sgt and snapshot_path.is_file():
         try:
             rides, stamp = read_reference_snapshot(snapshot_path)
@@ -210,8 +202,8 @@ def build_wait_curve(park, day_info):
     return minute_curve(base[day_idx]), "historical_day_type_profile"
 
 
+# 整理每站时间和路线统计，返回给前端
 def format_route(problem, route, status):
-    """Evaluate route strictly via Problem methods and emit complete backend metrics."""
     available_minutes = problem.end - problem.now
     payload = {
         "mode": problem.mode,

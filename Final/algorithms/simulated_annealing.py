@@ -1,8 +1,8 @@
-"""SA baseline and shared neighbourhood operations."""
 import random
 import math
 from algorithms.greedy import greedy
 
+# 先用贪心找初始路线，失败后尝试打乱必玩项目
 def initial(p, rng):
     r = greedy(p)
     if r is not None:
@@ -15,6 +15,7 @@ def initial(p, rng):
             return r
     return None
 
+# 通过交换、移动、插入、删除或替换生成候选路线
 def neighbour(route, p, rng):
     r = list(route)
     unused = [i for i in p.candidates if i not in r]

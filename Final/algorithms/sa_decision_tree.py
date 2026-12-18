@@ -1,4 +1,3 @@
-"""SA + Decision Tree: categorical ID3 and neighbour-improvement guidance."""
 import numpy as np
 import math
 from collections import Counter, defaultdict

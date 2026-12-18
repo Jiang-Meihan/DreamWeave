@@ -1,4 +1,3 @@
-"""Rebuild the browser distribution using the existing Pyodide runtime."""
 import json
 import re
 import shutil

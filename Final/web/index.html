@@ -18,7 +18,6 @@
   </header>
 
   <main class="shell layout">
-    <!-- Left Panel: Guided 4-Step Input Flow -->
     <section class="panel input-panel">
       <div class="panel-head">
         <h2>Visit Preferences</h2>
@@ -26,7 +25,6 @@
       </div>
 
       <form id="plan-form" novalidate>
-        <!-- Step 1: Visit Date, Start Time and End Time -->
         <div class="step-card">
           <div class="step-head">
             <span class="step-num">Step 1</span>
@@ -62,7 +60,6 @@
           </div>
         </div>
 
-        <!-- Step 2: Must-Play Attractions & Shows -->
         <div class="step-card">
           <div class="step-head">
             <span class="step-num">Step 2</span>
@@ -89,7 +86,6 @@
           </label>
         </div>
 
-        <!-- Step 3: Visiting Mode Selection -->
         <div class="step-card">
           <div class="step-head">
             <span class="step-num">Step 3</span>
@@ -132,7 +128,6 @@
           <p class="muted map-footnote">Both modes group stops in the same zone when possible. For routes with the same number of stops, the planner can accept up to 20 extra minutes in the mode’s time measure to reduce returns to zones.</p>
         </div>
 
-        <!-- Step 4 Trigger: Generate Route -->
         <div class="step-actions-wrap">
           <div class="step-head step-head-compact">
             <span class="step-num">Step 4</span>
@@ -148,7 +143,6 @@
       <p id="feedback" class="feedback" role="status" aria-live="polite" hidden></p>
     </section>
 
-    <!-- Right Panel: Route Results, Park Map & Detailed Timeline -->
     <section id="itinerary" class="panel result-panel" data-active-mode="full" aria-live="polite">
       <div class="panel-head result-head">
         <div>
@@ -157,7 +151,6 @@
         <div id="result-badges" class="result-badges" hidden></div>
       </div>
 
-      <!-- Switchable Mode Tabs (Full | Relaxed) -->
       <div id="modes" class="modes" role="tablist" aria-label="Compare Visiting Modes" hidden>
         <button type="button" class="mode-tab" data-mode="full" role="tab" aria-pressed="true" aria-selected="true">
           <span class="mode-tab-title">Full Mode</span>
@@ -169,19 +162,14 @@
         </button>
       </div>
 
-      <!-- Mode Context Description Banner -->
       <div id="mode-banner" class="mode-banner" hidden></div>
 
-      <!-- Hidden screen-reader / summary line -->
       <p id="summary" class="sr-summary" hidden></p>
 
-      <!-- Edge-Case Alert Card (Must-Play Closure / Infeasible Mode) -->
       <div id="route-alert" class="route-alert" hidden></div>
 
-      <!-- Primary Result Indicators + Supplementary Backend Details -->
       <div id="kpi-strip" class="kpi-strip" hidden></div>
 
-      <!-- Interactive Park Map Section -->
       <div class="map-section">
         <div class="section-bar">
           <span class="section-bar-title">Universal Studios Singapore Map</span>
@@ -192,18 +180,15 @@
           </div>
         </div>
 
-        <!-- Visit Order Breadcrumb Bar -->
         <div id="order-strip" class="order-strip" hidden></div>
 
         <div id="map" class="map"></div>
         <div id="map-legend" class="map-legend"></div>
         <p class="muted map-footnote">Arrows show the order of stops. Use the park’s signs and paths for walking directions.</p>
 
-        <!-- Interactive Node Detail Popover -->
         <div id="node-detail" class="node-detail" hidden></div>
       </div>
 
-      <!-- Stop-by-Stop Structured Timeline -->
       <div id="stops-section" class="stops-section" hidden>
         <div class="section-bar">
           <span id="stops-title" class="section-bar-title">Route Timeline</span>

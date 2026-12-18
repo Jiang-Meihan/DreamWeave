@@ -1,4 +1,3 @@
-"""Genetic Algorithm: selection, crossover and mutation."""
 import math, random
 from algorithms.greedy import greedy
 

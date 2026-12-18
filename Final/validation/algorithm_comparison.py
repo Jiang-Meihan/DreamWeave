@@ -1,4 +1,3 @@
-"""Experiment 2: paired route comparison with historical simulated observations."""
 import argparse
 import random
 import sys
@@ -52,7 +51,6 @@ def run_algorithm(p, name, seed, dt, nn, curve):
 
 
 def make_case(case_no, start, mode):
-    # Random user preferences only, never random waiting-time data.
     case_seed = 300000 + case_no * 137
     rng = random.Random(case_seed)
     budget = [180, 240, 300, 360, 420, 480, 540, 600][case_no % 8]
@@ -65,8 +63,8 @@ def make_case(case_no, start, mode):
                 start=start, end=end, must=tuple(sorted(must)))
 
 
+# 对比时给各算法相同的分区优化机会
 def refine_zones(p, route, finish):
-    """Give every baseline the same zone regrouping budget and tolerance."""
     rng = random.Random(2026)
     feasible = {route: finish}
     candidates = [route]
@@ -135,7 +133,7 @@ def run_day(job):
     number, stamp, day, observed, base, rho, raw_map, dt, nn, cases, zones_for_all = job
     names = NAMES[:-1] if zones_for_all else NAMES
     park = Park(raw_map)
-    start = 660  # 11:00, current slot included
+    start = 660
     k = (start - 600) // 30 + 1
     released = observed[:, :k].copy()
     curve = minute_curve(forecast(base[day], released, rho, k))
@@ -149,7 +147,6 @@ def run_day(job):
                 operating_status='UNKNOWN_NOT_READ',
                 routing_policy='shared_zone_refinement_20min' if zones_for_all else 'algorithm_default')
     for j in range(cases):
-        # With eight cases per date, all 64 original cases are used twice across 16 dates.
         i = 8*((j+number)%8)+j%8 if cases == 8 else j
         for mode in ['full', 'relaxed']:
             case = make_case(i, start, mode)
@@ -167,7 +164,7 @@ def run_day(job):
 
 
 def main():
-    ap = argparse.ArgumentParser(description=__doc__)
+    ap = argparse.ArgumentParser(description="Experiment 2: paired route comparison with historical simulated observations.")
     ap.add_argument('--cases', type=int, default=8, help='User cases per historical date')
     ap.add_argument('--date-seed', type=int, default=2026)
     ap.add_argument('--workers', type=int, default=1)
@@ -211,7 +208,6 @@ def main():
         summarize(rows, ['SA + MLP', ZONE_MLP], 'zone_routing_comparison.csv')
 
 def train_models(park, base):
-    """Separate training/validation user cases; no test routes used for training."""
     print('Training DT and MLP...', flush=True)
     tr, va = [], []
     for day in range(8):
@@ -236,7 +232,6 @@ def train_models(park, base):
 
 def summarize(rows, names=NAMES, filename='algorithm_summary.csv', *, data_source=None,
               rank_by_mode=False):
-    """Compare paired feasible routes and control for stop count in cost metrics."""
     df = pd.DataFrame(rows)
     summary = []
     for mode in ['full', 'relaxed']:
@@ -300,7 +295,6 @@ def summarize(rows, names=NAMES, filename='algorithm_summary.csv', *, data_sourc
 
 
 def check_routes(df):
-    """Verify the recorded route constraints; not an optimality proof."""
     park = load_park_map()
     nodes = {n['nameEn']: n for n in park['nodes']}
     errors = []

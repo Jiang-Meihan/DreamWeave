@@ -1,4 +1,3 @@
-"""Experiment 3: compare SA with its DT and MLP variants on paired cases."""
 import sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -23,7 +22,6 @@ def main():
     if 'scenario' not in df.columns:
         if source != WEBSITE_SNAPSHOT_SOURCE or df.snapshot_time.nunique() != 1:
             raise ValueError('This comparison requires a scenario column.')
-        # The bundled comparison has one website snapshot for all cases.
         df['scenario'] = df.snapshot_time
 
     keys = ['mode', 'scenario', 'case', 'algorithm_seed']

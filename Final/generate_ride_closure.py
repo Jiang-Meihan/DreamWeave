@@ -1,4 +1,3 @@
-"""Create a simulated all-day closure without changing the map."""
 import json
 from pathlib import Path
 

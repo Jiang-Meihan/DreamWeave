@@ -15,6 +15,7 @@ OUT = Path(__file__).resolve().parent / "output"
 MODEL = OUT / "forecast_model.npz"
 SGT = timezone(timedelta(hours=8))
 
+# 按日期类型和半小时时段统计历史等待时间
 def fit_profiles(arr, weekdays):
     fallback = np.nanmean(arr, axis=0)
     allride = np.nanmean(arr, axis=(0, 2))[:, None]
@@ -22,8 +23,8 @@ def fit_profiles(arr, weekdays):
     base = np.array([np.nanmean(arr[weekdays == d], axis=0) for d in range(8)])
     return np.where(np.isfinite(base), base, fallback)
 
+# 根据最近观测与历史平均的差值修正之后的预测
 def forecast(base, released, rho, k):
-    """k=number of completed half-hour slots. No access to later observations."""
     pred = base.copy()
     residual = np.zeros(14)
     last = np.full(14, -1)
@@ -37,6 +38,7 @@ def forecast(base, released, rho, k):
         pred[valid, j] += residual[valid] * rho ** (j - last[valid])
     return np.clip(pred, 0, 180)
 
+# 把半小时预测值插值成逐分钟数据
 def minute_curve(points):
     return np.array([np.ceil(np.interp(MINUTES, SLOTS, row)).astype(int) for row in points])
 
@@ -75,7 +77,6 @@ def save_usual_waittimes(rides, collected_at=None):
     OUT.mkdir(exist_ok=True)
     path = OUT / "website_usual_waittimes.csv"
     now = (collected_at or datetime.now(SGT)).isoformat(timespec="seconds")
-    # Collection time is not the timestamp of a live queue observation.
     with path.open("w", newline="", encoding="utf-8-sig") as f:
         writer = csv.writer(f)
         writer.writerow(["collected_at_sgt", "ride", "usual_wait_minutes", "data_type"])
@@ -85,13 +86,12 @@ def save_usual_waittimes(rides, collected_at=None):
 
 
 def load_forecast_model():
-    # Reuse the previous historical profiles and selected rho, not the noise bank.
     if MODEL.exists():
         with np.load(MODEL) as data:
             return data["base"], float(data["rho"])
     _, _, days, arr, a, _ = load()
     base = fit_profiles(arr[:a], days[:a])
-    rho = 0.85  # Previously selected on the historical validation set.
+    rho = 0.85
     OUT.mkdir(exist_ok=True)
     np.savez(MODEL, base=base, rho=rho)
     return base, rho
@@ -99,7 +99,6 @@ def load_forecast_model():
 
 
 def read_reference_snapshot(path):
-    """Read ONE saved website reference snapshot, not a historical queue replay."""
     with Path(path).open(encoding="utf-8-sig", newline="") as f:
         rows = list(csv.DictReader(f))
     if not rows:
@@ -127,12 +126,8 @@ def normalize_ride(name):
                     .replace("’", "'").lower().split())
 
 
+# 符合日期条件时用网站的典型等待时间作参考
 def reference_curve(base, ride_names, rides, collected_at, day_category=None):
-    """Use website typical values for its current hour, CSV profiles otherwise.
-
-    This is a reference-based estimate, NOT live dynamic correction. There is
-    no actual observed residual, and the WAIT/Closed column is not read.
-    """
     stamp = collected_at.astimezone(SGT)
     day = day_code(stamp.date()) if day_category is None else day_category
     if not 0 <= day < 8:

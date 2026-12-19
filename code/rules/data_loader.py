@@ -7,8 +7,6 @@ SLOTS = np.arange(600, 1201, 30)
 MINUTES = np.arange(600, 1201)
 HOLIDAYS = {2023: '01-01 01-02 01-22 01-23 01-24 04-07 04-22 05-01 06-02 06-29 08-09 09-01 11-12 11-13 12-25'.split(), 2024: '01-01 02-10 02-11 02-12 03-29 04-10 05-01 05-22 06-17 08-09 10-31 12-25'.split()}
 
-
-
 def day_code(date):
     d = pd.Timestamp(date)
     return 7 if d.strftime('%m-%d') in HOLIDAYS.get(d.year, []) else d.dayofweek

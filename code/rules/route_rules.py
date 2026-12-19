@@ -23,8 +23,8 @@ def valid_visit(start, end):
 def valid_required(must, closed):
     return bool(must) and (must | closed) <= set(range(PROJECT_COUNT)) and not (must & closed)
 
-# 排除已关闭或已安排的项目
 def select_candidates(mode, required, closed, done, curve, now):
+    # Check optional queue limits at the planned arrival, not the starting time.
     if mode not in MODES:
         raise ValueError('Only full and relaxed modes are supported')
     return [i for i in range(PROJECT_COUNT) if i not in done and i not in closed]

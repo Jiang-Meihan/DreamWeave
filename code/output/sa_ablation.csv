@@ -1,7 +1,7 @@
-﻿mode,algorithm,avg_projects,equal_count_time_min,data_source
-full,SA + MLP,13.352459016393443,297.7391304347826,website_hourly_reference_and_historical_profile
-full,SA + Decision Tree,13.12704918032787,297.5304347826087,website_hourly_reference_and_historical_profile
-full,SA,13.077868852459016,301.1217391304348,website_hourly_reference_and_historical_profile
-relaxed,SA + MLP,9.013953488372094,141.10714285714286,website_hourly_reference_and_historical_profile
-relaxed,SA + Decision Tree,8.893023255813954,141.14285714285714,website_hourly_reference_and_historical_profile
-relaxed,SA,8.604651162790697,144.54464285714286,website_hourly_reference_and_historical_profile
+﻿mode,algorithm,success_rate,avg_projects,avg_total_time_min,avg_waiting_walking_min
+full,SA + MLP,0.865234375,13.521444695259593,392.3308270676692,
+full,SA + Decision Tree,0.865234375,13.372460496613995,393.31954887218046,
+full,SA,0.865234375,13.352144469525959,396.9398496240602,
+relaxed,SA + MLP,0.78125,9.715,,191.43542435424354
+relaxed,SA,0.78125,9.5475,,192.78228782287823
+relaxed,SA + Decision Tree,0.78125,9.52,,191.15129151291512

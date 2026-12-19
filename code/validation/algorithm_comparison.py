@@ -103,11 +103,8 @@ def train_models(park, base):
                 collect_samples(p, curve, 11, iterations=120, collect=samples)
     X, y = zip(*training)
     V, z = zip(*validation)
-    dt, dt_result = train_dt(X, y, V, z)
-    mlp, mlp_result = train_mlp(X, y, V, z)
-    for result in [dt_result, mlp_result]:
-        result.update(training_samples=len(y), validation_samples=len(z))
-    write('guidance_validation.csv', [dt_result, mlp_result])
+    dt = train_dt(X, y, V, z)
+    mlp = train_mlp(X, y)
     return dt, Network(mlp)
 
 

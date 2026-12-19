@@ -2,7 +2,7 @@ name: Build DreamWeave site
 
 on:
   push:
-    branches: [feature/park-walking-paths, feature/sync-teammate-code]
+    branches: [main, 'feature/**']
     paths:
       - 'code/web/**'
       - 'code/build_static_site.py'

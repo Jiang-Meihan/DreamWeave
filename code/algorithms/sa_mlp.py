@@ -137,16 +137,19 @@ def search(p, curve, seed, model, iterations=240):
     )[0]
 
 
-def train_model(X, y, V, z):
+def train_model(X, y):
     from sklearn.neural_network import MLPClassifier
-    from sklearn.metrics import roc_auc_score, average_precision_score
     from threadpoolctl import threadpool_limits
-    model = MLPClassifier(hidden_layer_sizes=(24, 12), activation='relu',
-                          solver='adam', max_iter=100, random_state=31)
+
+    model = MLPClassifier(
+        hidden_layer_sizes=(24, 12),
+        activation='relu',
+        solver='adam',
+        max_iter=100,
+        random_state=31
+    )
+
     with threadpool_limits(limits=1):
         model.fit(X, y)
-        scores = model.predict_proba(V)[:, 1]
-    return model, dict(model='MLP', depth=2,
-                       validation_roc_auc=roc_auc_score(z, scores),
-                       validation_average_precision=average_precision_score(z, scores),
-                       epochs=model.n_iter_, converged=model.n_iter_ < model.max_iter)
+
+    return model

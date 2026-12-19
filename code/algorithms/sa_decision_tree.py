@@ -109,15 +109,21 @@ def search(p, curve, seed, model, iterations=240):
     return guided_search(p, curve, seed, model=model, iterations=iterations)[0]
 
 def train_model(X, y, V, z):
-    from sklearn.metrics import roc_auc_score, average_precision_score
+    from sklearn.metrics import roc_auc_score
+
     choices = []
+
     for depth in [2, 3, 4, 5]:
-        tree = induce_tree(DT.bins(X).tolist(), list(y), max_depth=depth,
-                           min_samples=30, min_gain=.002)
+        tree = induce_tree(
+            DT.bins(X).tolist(), list(y),
+            max_depth=depth,
+            min_samples=30,
+            min_gain=.002
+        )
+
         dt = DT(tree)
         scores = dt.score(V)
-        choices.append((roc_auc_score(z, scores), depth, dt,
-                        average_precision_score(z, scores)))
-    auc, depth, model, ap = max(choices, key=lambda x: x[0])
-    return model, dict(model='ID3', depth=depth, validation_roc_auc=auc,
-                       validation_average_precision=ap)
+        auc = roc_auc_score(z, scores)
+        choices.append((auc, dt))
+
+    return max(choices, key=lambda x: x[0])[1]

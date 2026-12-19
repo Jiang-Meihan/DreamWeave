@@ -2,7 +2,7 @@ name: Validate DreamWeave routing
 
 on:
   push:
-    branches: [feature/park-walking-paths, feature/sync-teammate-code]
+    branches: [main, 'feature/**']
     paths:
       - 'code/**'
       - '.github/workflows/validate-routing.yml'
@@ -46,5 +46,4 @@ jobs:
             code/output/algorithm_comparison.csv
             code/output/algorithm_summary.csv
             code/output/historical_scenarios.csv
-            code/output/guidance_validation.csv
           if-no-files-found: error

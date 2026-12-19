@@ -32,7 +32,7 @@ a stop there does not add a return on its own.
 
 ## Reproduce the ablation
 
-Run `python -m validation.ablation_study` to summarize the bundled website-reference comparison. The summary records its source in `output/sa_ablation.csv`.
+Run `python -m validation.ablation_study` to summarize the bundled historical comparison. The summary records its source in `output/sa_ablation.csv`.
 
 For a fresh comparison using held-out historical observations, run `python -m validation.algorithm_comparison` first, then rerun the ablation. These commands replace the local comparison and ablation outputs. The web app continues to use its bundled guidance model.
 

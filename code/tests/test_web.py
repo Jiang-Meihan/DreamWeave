@@ -7,7 +7,7 @@ class FinalPlannerWebTest(unittest.TestCase):
     def setUp(self):
         self.client = create_app().test_client()
         self.payload = dict(
-            visitDate="2026-12-16",
+            visitDate="2026-12-16",  # Wednesday (Weekday)
             startTime="10:00",
             endTime="16:00",
             mode="full",

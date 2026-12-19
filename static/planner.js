@@ -59,7 +59,7 @@
   let selectedNodeId = null;
   let showMapBackground = true;
 
-  const worker = new Worker("./planner-worker.js?v=2edf093");
+  const worker = new Worker("./planner-worker.js?v=ef4efb9");
   const pending = new Map();
   let sequence = 0;
 
@@ -95,14 +95,37 @@
 
   async function requestJson(url, options) {
     if (url === "/api/v1/map") {
-      const res = await fetch("./park_map.json");
+      const res = await fetch("./park_map.json?v=ef4efb9");
       if (!res.ok) throw new Error("Park map unavailable.");
       return res.json();
+    }
+    let body = options?.body;
+    if (url === "/api/v1/route-recommendations" && body) {
+      const payload = JSON.parse(body);
+      // Singapore is UTC+8; only today's actual observations are relevant.
+      const now = new Date(Date.now() + 8 * 60 * 60 * 1000);
+      const minute = now.getUTCHours() * 60 + now.getUTCMinutes();
+      if (payload.visitDate === now.toISOString().slice(0, 10) && minute >= 600 && minute < 1200) {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 5000);
+        try {
+          const live = await fetch(
+            "https://api.themeparks.wiki/v1/entity/f95d7f76-2024-4510-b799-26e122d0e448/live",
+            { signal: controller.signal, cache: "no-store" }
+          );
+          if (live.ok) payload.liveData = await live.json();
+        } catch (_) {
+          // A failed request falls back to the historical day-type profile.
+        } finally {
+          clearTimeout(timer);
+        }
+      }
+      body = JSON.stringify(payload);
     }
     return new Promise((resolve, reject) => {
       const id = ++sequence;
       pending.set(id, { resolve, reject });
-      worker.postMessage({ id, url, body: options?.body });
+      worker.postMessage({ id, url, body });
     });
   }
 
@@ -242,7 +265,6 @@
     }
   }
 
-  // 提交前检查日期、时间和必玩项目
   function validateInputs() {
     clearValidationErrors();
     let valid = true;
@@ -447,6 +469,7 @@
       if (!r) {
         metaEl.textContent = modeKey === "full" ? "Most attractions" : "Waiting + walking";
       } else if (r.status === "OK") {
+        // Strictly display backend-evaluated primary indicators per mode
         if (modeKey === "full") {
           metaEl.textContent = `${r.totalAttractions} attractions`;
         } else {
@@ -483,7 +506,6 @@
     if (response.simulateClosure) addBadge("Closure Simulated", "is-warn");
   }
 
-  // 按当前模式刷新结果区（指标、地图、时间轴）
   function render(mode) {
     if (mode && MODE_META[mode]) {
       activeMode = mode;
@@ -522,6 +544,7 @@
       modeBannerEl.hidden = true;
     }
 
+    // Reset dynamic containers
     routeAlertEl.hidden = true;
     routeAlertEl.className = "route-alert";
     routeAlertEl.replaceChildren();
@@ -579,6 +602,7 @@
         routeAlertEl.append(switchBtn);
       }
     } else if (route?.status === "OK") {
+      // ALL metrics below are read directly from backend route evaluation JSON — zero frontend math
       const stops = route.stops || [];
       summary.textContent =
         activeMode === "full"
@@ -668,6 +692,7 @@
 
       kpiStripEl.append(primaryHeading, primaryGrid, suppHeading, suppGrid);
 
+      // Render Visit Order Breadcrumb Bar
       orderStripEl.hidden = false;
       const prefix = document.createElement("span");
       prefix.className = "order-prefix";
@@ -748,6 +773,7 @@
       const wrapper = document.createElement("li");
       wrapper.className = "timeline-step";
 
+      // Explicit Transition Periods: Scheduled Rest Period (if > 0) + Walking Period
       const transition = document.createElement("div");
       transition.className = "transition-strip";
 
@@ -774,6 +800,7 @@
       transition.append(walkPill);
       wrapper.append(transition);
 
+      // Stop Card distinguishing Required vs Additional + Waiting vs Experience Periods
       const card = document.createElement("div");
       card.className = "stop-card";
       card.classList.add(stop.isRequired ? "is-required-stop" : "is-additional-stop");
@@ -830,6 +857,7 @@
         card.append(showNote);
       }
 
+      // Explicit Waiting Period & Experience Period Boxes
       const periods = document.createElement("div");
       periods.className = "stop-periods-grid";
 
@@ -884,6 +912,7 @@
     }
   }
 
+  // Event listeners
   visitDateInput.addEventListener("change", () => {
     clearValidationErrors();
     if (visitDateInput.value) {

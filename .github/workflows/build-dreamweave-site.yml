@@ -41,9 +41,10 @@ jobs:
           mkdir -p /tmp/dreamweave-smoke
           npm install --prefix /tmp/dreamweave-smoke playwright
           /tmp/dreamweave-smoke/node_modules/.bin/playwright install chromium
-          python -m http.server 8392 --directory ../site-build/dist &
+          python -m http.server 8392 --bind 127.0.0.1 --directory ../site-build/dist &
           server_pid=$!
           trap 'kill "$server_pid"' EXIT
+          curl --fail --silent --show-error --retry 10 --retry-connrefused --retry-delay 1 http://127.0.0.1:8392/ -o /dev/null
           NODE_PATH=/tmp/dreamweave-smoke/node_modules node <<'JS'
           const assert = require("node:assert/strict");
           const { chromium } = require("playwright");
@@ -52,7 +53,11 @@ jobs:
             const browser = await chromium.launch({headless: true});
             try {
               const page = await browser.newPage();
-              await page.goto("http://localhost:8392/");
+              page.on("pageerror", error => console.error(error));
+              page.on("console", message => {
+                if (message.type() === "error") console.error(message.text());
+              });
+              await page.goto("http://127.0.0.1:8392/");
               await page.locator('input[name="attraction"][value="revenge_of_the_mummy"]').check();
               await page.locator('#visit-date').fill('2026-11-24');
               await page.locator('#submit').click();

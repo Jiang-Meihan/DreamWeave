@@ -14,6 +14,7 @@ SHOW_BUFFER = 10
 ENTRANCE = 'entrance_main'
 SGT = timezone(timedelta(hours=8))
 
+# Fixed project labels: ID, English name, zone, IP, theatre.
 RIDES = [
     ('revenge_of_the_mummy', 'Revenge of the Mummy', 'ancient_egypt', 'mummy', False),
     ('battlestar_human', 'Battlestar Galactica: HUMAN', 'sci_fi_city', 'battlestar_galactica', False),
@@ -31,6 +32,7 @@ RIDES = [
     ('lights_camera_action', 'Lights, Camera, Action! Hosted by Steven Spielberg', 'new_york', 'film', True),
 ]
 
+# ID, source UUID, zone, IP, duration (min), capacity.
 SHOWS = [
     ('waterworld', '980ecb1a-e0ee-475d-91a5-487c9a550927', 'lost_world', 'waterworld', 20, 3500),
     ('trolls', '74626398-1bc1-46c0-ab7f-cbfd3addc89f', 'hollywood', 'trolls', 25, 1500),
@@ -68,6 +70,7 @@ def clock(minutes):
     return f'{minutes // 60:02d}:{minutes % 60:02d}'
 
 
+# 1. Read ride coordinates, distances and walking times.
 def load_ride_data():
     names = {}
     for ride_id, en, zone, ip, theatre in RIDES:
@@ -112,6 +115,7 @@ def load_ride_data():
     return coordinates, distances, walking, durations
 
 
+# 2. Build the 14 ride nodes.
 def build_ride_nodes(coordinates, durations):
     nodes = []
     for ride_id, en, zone, ip, theatre in RIDES:
@@ -128,6 +132,7 @@ def build_ride_nodes(coordinates, durations):
     return nodes
 
 
+# 3. Read show coordinates and fixed showtimes from the JSON snapshots.
 def build_show_nodes():
     entities, live = {}, {}
     for item in read_json('uss_entities.json')['children']:
@@ -160,6 +165,7 @@ def build_show_nodes():
     return nodes
 
 
+# 4. Convert geographic coordinates into map display coordinates (0.05 to 0.95).
 def set_display_coordinates(nodes):
     lats, lons = [], []
     for node in nodes:
@@ -172,6 +178,7 @@ def set_display_coordinates(nodes):
         node['y'] = round(0.05 + 0.9 * y, 6)
 
 
+# 5. Create directed edges; use the source walking times without recalculating them.
 def build_edges(nodes, distances, walking):
     show_edges = {}
     for row in read_csv('uss_show_walktime.csv'):
@@ -201,6 +208,7 @@ def build_edges(nodes, distances, walking):
     return edges
 
 
+# 6. Combine the map data.
 def build_map():
     coordinates, distances, walking, durations = load_ride_data()
     visits = build_ride_nodes(coordinates, durations) + build_show_nodes()
@@ -231,7 +239,6 @@ def build_map():
 def main():
     park_map = build_map()
     OUTPUT.mkdir(exist_ok=True)
-    # 保存设施、演出和步行连接数据
     with open(OUTPUT / 'park_map.json', 'w', encoding='utf-8') as file:
         json.dump(park_map, file, ensure_ascii=False, indent=2)
     print('Map generated:', OUTPUT / 'park_map.json')

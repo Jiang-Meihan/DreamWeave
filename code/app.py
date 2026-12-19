@@ -8,14 +8,15 @@ from pathlib import Path
 
 import numpy as np
 from flask import Flask, jsonify, request
+import requests
 
 from algorithms.sa_mlp import Network, search as search_mlp
 from calculate_wait_times import (
     SGT,
     load_forecast_model,
     minute_curve,
-    read_reference_snapshot,
-    reference_curve,
+    forecast,
+    normalize_ride,
 )
 from rules.data_loader import load_park_map
 from rules.route_cost import Park, Problem
@@ -37,7 +38,9 @@ GUIDANCE_MODEL_GIT_BLOB = "3d8cc592f98b4b1173dd4d77a724169c7f32d171"
 FIRST_HOLIDAY_YEAR = 2023
 LAST_HOLIDAY_YEAR = 2027
 
+# Official Singapore public holidays for automatic visit-date classification.
 SG_PUBLIC_HOLIDAYS = {
+    # 2023
     "2023-01-01": "New Year's Day",
     "2023-01-02": "New Year's Day (Observed)",
     "2023-01-22": "Chinese New Year",
@@ -53,6 +56,7 @@ SG_PUBLIC_HOLIDAYS = {
     "2023-11-12": "Deepavali",
     "2023-11-13": "Deepavali (Observed)",
     "2023-12-25": "Christmas Day",
+    # 2024
     "2024-01-01": "New Year's Day",
     "2024-02-10": "Chinese New Year",
     "2024-02-11": "Chinese New Year",
@@ -65,6 +69,7 @@ SG_PUBLIC_HOLIDAYS = {
     "2024-08-09": "National Day",
     "2024-10-31": "Deepavali",
     "2024-12-25": "Christmas Day",
+    # 2025
     "2025-01-01": "New Year's Day",
     "2025-01-29": "Chinese New Year",
     "2025-01-30": "Chinese New Year",
@@ -76,6 +81,7 @@ SG_PUBLIC_HOLIDAYS = {
     "2025-08-09": "National Day",
     "2025-10-20": "Deepavali",
     "2025-12-25": "Christmas Day",
+    # 2026
     "2026-01-01": "New Year's Day",
     "2026-02-17": "Chinese New Year",
     "2026-02-18": "Chinese New Year",
@@ -90,6 +96,7 @@ SG_PUBLIC_HOLIDAYS = {
     "2026-11-08": "Deepavali",
     "2026-11-09": "Deepavali (Observed)",
     "2026-12-25": "Christmas Day",
+    # 2027: https://www.mom.gov.sg/newsroom/press-releases/2026/0618-public-holidays-for-2027
     "2027-01-01": "New Year's Day",
     "2027-02-06": "Chinese New Year",
     "2027-02-07": "Chinese New Year",
@@ -107,8 +114,8 @@ SG_PUBLIC_HOLIDAYS = {
 WEEKDAY_NAMES = ("Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday")
 
 
-# 根据日期判断是工作日、周末还是公共假期
 def classify_visit_date(date_text):
+    """Automatically classify YYYY-MM-DD using Singapore public holidays and day of week."""
     if not date_text:
         d = datetime.now(SGT).date()
     else:
@@ -120,7 +127,7 @@ def classify_visit_date(date_text):
             f"Choose a visit date from {FIRST_HOLIDAY_YEAR} through {LAST_HOLIDAY_YEAR}."
         )
     iso = d.isoformat()
-    dow = d.weekday()
+    dow = d.weekday()  # 0=Mon .. 6=Sun
     holiday_name = SG_PUBLIC_HOLIDAYS.get(iso)
     if holiday_name:
         return {
@@ -181,29 +188,74 @@ def mlp_network():
     return Network(mlp_model)
 
 
-# 生成每个时间点的预计排队时间
-def build_wait_curve(park, day_info):
-    base, _ = forecast_base()
-    day_idx = day_info["dayCode"]
-    today_sgt = datetime.now(SGT).date().isoformat()
-    snapshot_path = OUTPUT / "website_usual_waittimes.csv"
+def get_live_data(day_info):
+    """Fetch actual posted standby waits only for today's visit during park hours."""
+    now = datetime.now(SGT)
+    minute = now.hour * 60 + now.minute
+    if day_info["visitDate"] != now.date().isoformat() or not 600 <= minute < 1200:
+        return None
+    # WaitTimeReport uses this same live data provider. Unlike hourly averages,
+    # these observations contain the actual posted queue and its update time.
+    url = "https://api.themeparks.wiki/v1/entity/f95d7f76-2024-4510-b799-26e122d0e448/live"
+    try:
+        response = requests.get(url, timeout=5)
+        response.raise_for_status()
+        return response.json()
+    except (requests.RequestException, ValueError):
+        return None
 
-    if day_info["visitDate"] == today_sgt and snapshot_path.is_file():
+
+def build_wait_curve(park, day_info, live_data=None):
+    """Use the existing validated forecast with fresh same-day observations."""
+    base, rho = forecast_base()
+    profile = base[day_info["dayCode"]]
+    now = datetime.now(SGT)
+    minute = now.hour * 60 + now.minute
+    if day_info["visitDate"] != now.date().isoformat() or not 600 <= minute < 1200:
+        return minute_curve(profile), "historical_day_type_profile"
+    if not isinstance(live_data, dict) or not isinstance(live_data.get("liveData"), list):
+        return minute_curve(profile), "historical_day_type_profile"
+
+    # Match park attractions by normalized name, ignoring shows and closed rides.
+    ride_index = {normalize_ride(name): i for i, name in enumerate(park.names[:14])}
+    released = np.full((14, 21), np.nan)
+    latest = {}
+    for ride in live_data["liveData"]:
         try:
-            rides, stamp = read_reference_snapshot(snapshot_path)
-            if stamp.date().isoformat() == today_sgt:
-                curve, _, _, _ = reference_curve(
-                    base, park.names[:14], rides, stamp, day_category=day_idx
-                )
-                return curve, "website_hourly_reference_and_historical_profile"
-        except (OSError, ValueError):
-            pass
+            if ride["entityType"] != "ATTRACTION" or ride["status"] != "OPERATING":
+                continue
+            i = ride_index.get(normalize_ride(ride["name"]))
+            wait = ride["queue"]["STANDBY"]["waitTime"]
+            stamp = datetime.fromisoformat(ride["lastUpdated"].replace("Z", "+00:00"))
+            if stamp.tzinfo is None:
+                continue
+            stamp = stamp.astimezone(SGT)
+            age = (now - stamp).total_seconds()
+            observed_minute = stamp.hour * 60 + stamp.minute
+            # Reject stale, future, previous-day, negative and missing observations.
+            if (i is None or type(wait) is not int or wait < 0
+                    or not 0 <= age <= 1800 or stamp.date() != now.date()
+                    or not 600 <= observed_minute < 1200):
+                continue
+            slot = (observed_minute - 600) // 30
+            if i not in latest or stamp > latest[i][0]:
+                latest[i] = (stamp, slot, wait)
+        except (KeyError, TypeError, ValueError, AttributeError):
+            continue
 
-    return minute_curve(base[day_idx]), "historical_day_type_profile"
+    if not latest:
+        return minute_curve(profile), "historical_day_type_profile"
+    for i, (_, slot, wait) in latest.items():
+        released[i, slot] = wait
+    # Only already observed slots are released. The existing forecast() applies
+    # the learned rho to the residual and clips the estimate to 0–180 minutes.
+    k = max(slot for _, slot, _ in latest.values()) + 1
+    points = forecast(profile, released[:, :k], rho, k)
+    return minute_curve(points), "dynamic_live_observations"
 
 
-# 整理每站时间和路线统计，返回给前端
 def format_route(problem, route, status):
+    """Evaluate route strictly via Problem methods and emit complete backend metrics."""
     available_minutes = problem.end - problem.now
     payload = {
         "mode": problem.mode,
@@ -383,7 +435,7 @@ def create_app():
             ]
         else:
             try:
-                curve, wait_source = build_wait_curve(park, day_info)
+                curve, wait_source = build_wait_curve(park, day_info, get_live_data(day_info))
                 tables = park.tables(curve)
                 nn = mlp_network()
             except (OSError, ValueError, ImportError, pickle.PickleError, EOFError):

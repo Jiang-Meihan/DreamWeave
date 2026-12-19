@@ -7,7 +7,6 @@ class Network:
         for w,b in zip(self.w[:-1],self.b[:-1]): a=np.maximum(0,a@w+b)
         return (a@self.w[-1]+self.b[-1]).ravel()
 
-
 import random
 import math
 from algorithms.simulated_annealing import initial, neighbour
@@ -41,8 +40,8 @@ class Features:
         p=self.p; a,b=self.stats(c),self.stats(r)
         return [int(p.mode=='relaxed'),(p.end-p.now)/600,(t-p.now)/600,len(c)/17,len(r)-len(c),len(p.req)/17,(p.end-t)/600,p.now/1200,int(c==r),*b,*[y-x for x,y in zip(a,b)]]
 
-# 尝试把分散的同区项目放在一起
 def group_zone_stops(route, zones, rng):
+    """Regroup a split zone at one of its existing visits."""
     positions_by_zone = {}
     for index, stop in enumerate(route):
         zone = zones[stop]
@@ -65,8 +64,8 @@ def group_zone_stops(route, zones, rng):
     return remaining[:insert_at] + grouped + remaining[insert_at:]
 
 
-# 在时间容差内优先选分区折返和步行更少的路线
 def preferred_route(p, feasible, tolerance):
+    """Keep the most stops, then limit the trade-off against the best mode cost."""
     most_stops = max(map(len, feasible))
     costs = {
         route: p.key(route, finish)[1]
@@ -85,7 +84,6 @@ def preferred_route(p, feasible, tolerance):
     )
 
 
-# 用模型引导邻居选择的模拟退火
 def guided_search(p, curve, seed, model=None, iterations=240, pool=4,
                   explore=.25, collect=None, zone_tolerance=None):
     rng = random.Random(seed)
@@ -139,7 +137,6 @@ def search(p, curve, seed, model, iterations=240):
     )[0]
 
 
-# 训练模型判断路线改动是否可能降低代价
 def train_model(X, y, V, z):
     from sklearn.neural_network import MLPClassifier
     from sklearn.metrics import roc_auc_score, average_precision_score

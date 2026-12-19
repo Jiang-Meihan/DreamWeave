@@ -105,10 +105,8 @@ def guided_search(p,curve,seed,model=None,iterations=240,pool=4,explore=.25,coll
         temperature*=cooling
     return best,iterations
 
-
 def search(p, curve, seed, model, iterations=240):
     return guided_search(p, curve, seed, model=model, iterations=iterations)[0]
-
 
 def train_model(X, y, V, z):
     from sklearn.metrics import roc_auc_score, average_precision_score

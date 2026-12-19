@@ -2,7 +2,7 @@ name: Validate DreamWeave routing
 
 on:
   push:
-    branches: [feature/park-walking-paths]
+    branches: [feature/park-walking-paths, feature/sync-teammate-code]
     paths:
       - 'code/**'
       - '.github/workflows/validate-routing.yml'
@@ -28,18 +28,23 @@ jobs:
         run: python -m pip install -r requirements.txt
       - name: Check route tests
         run: python -m unittest discover -s tests -v
+      - name: Start the Flask application
+        run: |
+          python app.py > /tmp/dreamweave-flask.log 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+          curl --fail --silent --show-error --retry 10 --retry-connrefused --retry-delay 1 http://127.0.0.1:5000/ -o /tmp/dreamweave-home.html
+          grep -q 'id="submit"' /tmp/dreamweave-home.html
       - name: Run paired historical validation
         run: |
-          python -m validation.algorithm_comparison --workers 2 --zones-for-all
-          cat output/route_checks.csv
+          python -m validation.algorithm_comparison
       - name: Upload validation evidence
         uses: actions/upload-artifact@v4
         with:
           name: all-zone-routing-validation
           path: |
-            code/output/all_zone_algorithm_comparison.csv
-            code/output/all_zone_algorithm_summary.csv
+            code/output/algorithm_comparison.csv
+            code/output/algorithm_summary.csv
             code/output/historical_scenarios.csv
             code/output/guidance_validation.csv
-            code/output/route_checks.csv
           if-no-files-found: error

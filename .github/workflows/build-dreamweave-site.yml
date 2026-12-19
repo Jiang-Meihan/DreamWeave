@@ -2,10 +2,10 @@ name: Build DreamWeave site
 
 on:
   push:
-    branches: [feature/park-walking-paths]
+    branches: [feature/park-walking-paths, feature/sync-teammate-code]
     paths:
       - 'code/web/**'
-      - 'code/validation/build_static_site.py'
+      - 'code/build_static_site.py'
       - 'code/algorithms/**'
       - 'code/rules/**'
       - '.github/workflows/build-dreamweave-site.yml'
@@ -32,7 +32,7 @@ jobs:
           python-version: '3.11'
       - name: Assemble the browser planner
         run: |
-          python code/validation/build_static_site.py ../prior-site ../site-build
+          python code/build_static_site.py ../prior-site ../site-build
           node --check code/web/planner.js
           node --check ../site-build/dist/static/planner.js
           node --check ../site-build/dist/planner-worker.js

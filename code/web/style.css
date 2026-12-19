@@ -46,6 +46,7 @@ body {
   margin: auto;
 }
 
+/* USS Starry-Blue Header Banner */
 header.shell {
   margin-top: 1rem;
   margin-bottom: 1.15rem;
@@ -131,6 +132,7 @@ h3 { font-size: .96rem; font-weight: 800; color: var(--text-main); margin: 0; }
   font-weight: 700;
 }
 
+/* Guided 4-Step Cards */
 form { display: grid; gap: .9rem; }
 label { display: grid; gap: .38rem; font-size: .88rem; font-weight: 600; color: #334155; }
 
@@ -277,6 +279,7 @@ button:disabled { opacity: .55; cursor: wait; }
   color: #ffffff;
 }
 
+/* Step 2: Must-Play Attractions & Shows */
 fieldset {
   margin: 0;
   min-width: 0;
@@ -376,6 +379,7 @@ legend {
   font-weight: 600;
 }
 
+/* Step 3: Visiting Mode Radio Cards */
 .mode-selector {
   display: grid;
   gap: .6rem;
@@ -493,6 +497,7 @@ legend {
   border-color: #cbd5e1;
 }
 
+/* Validation & Feedback */
 .is-invalid { border-color: var(--danger) !important; background: var(--danger-bg) !important; }
 .field-error { margin: .25rem 0 0; font-size: .8rem; color: var(--danger); font-weight: 600; }
 
@@ -508,6 +513,9 @@ legend {
 .feedback.is-loading { background: var(--primary-soft); color: var(--primary-dark); border-color: var(--primary-border); }
 .feedback.is-success { background: #ecfdf5; color: #065f46; border-color: #a7f3d0; }
 
+/* ==========================================================================
+   Right Panel: Route Evaluation Results, USS Map & Structured Timeline
+   ========================================================================== */
 .result-panel {
   --mode-accent: var(--relaxed-accent);
   --mode-accent-soft: var(--relaxed-soft);
@@ -563,6 +571,7 @@ legend {
   border-color: #fde68a;
 }
 
+/* Segmented Mode Tabs */
 .modes:not([hidden]) {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -626,6 +635,7 @@ legend {
   color: var(--mode-accent);
 }
 
+/* Alert Card */
 .route-alert {
   border-radius: 14px;
   padding: .9rem 1rem;
@@ -664,6 +674,7 @@ legend {
 }
 .alert-switch-btn:hover { background: #1e293b; }
 
+/* Primary KPI Indicators (2 Mode-Specific Cards) + Supplementary Details Grid */
 .kpi-strip {
   background: #ffffff;
   border: 1px solid var(--border);
@@ -742,6 +753,7 @@ legend {
   color: var(--text-main);
 }
 
+/* Section Bars & Visit Order Strip */
 .section-bar {
   display: flex;
   align-items: center;
@@ -852,6 +864,7 @@ legend {
   place-items: center;
 }
 
+/* Interactive Map Canvas & Legend */
 .map {
   overflow-x: auto;
   overflow-y: hidden;
@@ -911,6 +924,7 @@ legend {
 
 .map-footnote { margin: .4rem 0 0; font-size: .76rem; }
 
+/* Node Detail Popover */
 .node-detail {
   margin-top: .7rem;
   padding: .75rem .9rem;
@@ -961,6 +975,7 @@ legend {
   padding: .36rem .56rem;
 }
 
+/* Structured Timeline distinguishing Rest, Walking, Waiting, Experience, Required & Additional */
 .stops-section {
   margin-top: 1.15rem;
   padding-top: 1rem;
@@ -1162,6 +1177,7 @@ legend {
   color: var(--text-main);
 }
 
+/* Mobile Portrait Optimization (<= 640px) */
 @media (max-width: 640px) {
   .shell { width: calc(100% - 1rem); }
   .date-row { grid-template-columns: 1fr; }

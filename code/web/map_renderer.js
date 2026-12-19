@@ -1,6 +1,18 @@
+/**
+ * Member 6 · Interactive SVG Park Map Renderer for Universal Studios Singapore (USS)
+ * Features:
+ * - Official visitor-perspective USS orientation (Main Entrance & Hollywood at bottom-center,
+ *   Far Far Away on left, Lost World & WaterWorld at top, Ancient Egypt upper-right,
+ *   Sci-Fi City coasters mid-right, New York lower-right)
+ * - Exact landmark-anchored node coordinates aligned directly to the illustrated USS buildings
+ * - Clean, lightweight zone-colored attraction cards (each zone keeps its own fresh pastel color,
+ *   thin airy borders, zero cluttered walk-time pill stickers)
+ * - Smooth, delicate directional route curves and bidirectional selection callbacks
+ */
 (function (global) {
   const SVG_NS = "http://www.w3.org/2000/svg";
 
+  // Fresh, airy zone palette inspired by the official USS park map
   const ZONE_STYLE_PALETTE = {
     hollywood: { color: "#7e22ce", bg: "rgba(250, 245, 255, 0.94)", border: "#d8b4fe", label: "Hollywood" },
     new_york: { color: "#0f766e", bg: "rgba(240, 253, 250, 0.94)", border: "#99f6e4", label: "New York" },
@@ -21,6 +33,7 @@
     puss_in_boots: { color: "#0369a1", bg: "#f0f9ff", border: "#7dd3fc" },
     film: { color: "#0f766e", bg: "#f0fdfa", border: "#5eead4" },
     trolls: { color: "#7e22ce", bg: "#faf5ff", border: "#d8b4fe" },
+    // Legacy fallback
     adventure: { color: "#ea580c", bg: "#fff7ed", border: "#fdba74" },
     space: { color: "#2563eb", bg: "#eff6ff", border: "#93c5fd" },
     prehistoric: { color: "#0284c7", bg: "#f0f9ff", border: "#7dd3fc" },
@@ -30,6 +43,7 @@
     fantasy: { color: "#0d9488", bg: "#f0fdfa", border: "#5eead4" }
   };
 
+  // Landmark-verified positions on the 980 x 653 (3:2) official-style USS illustration
   const USS_OFFICIAL_ANCHORS = {
     entrance_main: { px: 478, py: 608, pinned: true },
     trolls: { px: 556, py: 514 },
@@ -51,6 +65,7 @@
     enchanted_airways: { px: 368, py: 294 }
   };
 
+  // Subtle zone watermarks placed in clean open areas around each zone
   const USS_ZONE_WATERMARKS = [
     { text: "THE LOST WORLD", x: 512, y: 38, color: "#166534" },
     { text: "ANCIENT EGYPT", x: 822, y: 128, color: "#92400e" },
@@ -174,7 +189,6 @@
     }
   }
 
-  // 按路线顺序绘制地图上的站点和连线
   function renderParkMap(container, options) {
     const {
       mapData,
@@ -324,6 +338,7 @@
 
     svg.appendChild(defs);
 
+    // 0. Base Canvas + Official-Style Illustrated USS Map Background
     svg.appendChild(el("rect", { width: W, height: H, fill: "#f4f7fb" }));
 
     if (showBackground && isUssMap && bgImageUrl) {
@@ -365,6 +380,7 @@
       svg.appendChild(el("rect", { width: W, height: H, fill: "url(#park-grid)" }));
     }
 
+    // Subtle orientation pill in top-right corner
     const orient = el("g", { opacity: "0.8" });
     orient.appendChild(
       el("rect", {
@@ -394,6 +410,7 @@
     );
     svg.appendChild(orient);
 
+    // 1. Base roads (non-complete graphs only)
     const roadGroup = el("g", { stroke: "#cbd5e1", "stroke-width": "1.6", fill: "none" });
     (mapData.graphType === "DIRECTED_WEIGHTED_PAIRWISE" ? [] : edges).forEach((edge) => {
       const a = nodeById[edge.fromNodeId];
@@ -403,6 +420,7 @@
     });
     svg.appendChild(roadGroup);
 
+    // Clean, lightweight zone-colored attraction card
     function buildProjectNode(n, isOnRoute) {
       const pt = nodeById[n.nodeId];
       const zoneStyle = getZoneMeta(mapData, n.zoneId);
@@ -572,6 +590,7 @@
       return g;
     }
 
+    // 2. Layer A: Ambient (unvisited) attractions & shows
     const ambientGroup = el("g");
     nodes
       .filter((n) => ["ATTRACTION", "SHOW"].includes(n.nodeType) && nodeById[n.nodeId] && !stopByNodeId[n.nodeId])
@@ -580,6 +599,7 @@
       });
     svg.appendChild(ambientGroup);
 
+    // 3. Layer B: Delicate directional route curves (clean, zero cluttered floating stickers)
     const routeLineGroup = el("g");
     if (stops.length > 0) {
       const sequencePoints = [];
@@ -619,6 +639,7 @@
 
         const pathD = `M ${sx.toFixed(1)} ${sy.toFixed(1)} Q ${cx.toFixed(1)} ${cy.toFixed(1)} ${ex.toFixed(1)} ${ey.toFixed(1)}`;
 
+        // White casing keeps the route crisp over the illustrated park art
         routeLineGroup.appendChild(
           el("path", {
             d: pathD,
@@ -677,6 +698,7 @@
     }
     svg.appendChild(routeLineGroup);
 
+    // 4. Layer C: Main Entrance (Bottom-Center Universal Globe) & Active Route Stop Cards
     const activeGroup = el("g");
     nodes
       .filter((n) => n.nodeType === "PUBLIC" && nodeById[n.nodeId])
